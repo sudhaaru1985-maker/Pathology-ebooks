@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Respiratory Pathology — Interactive Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F4;
+    --paper-card:#FFFFFF;
+    --ink:#182528;
+    --ink-soft:#4C5B5E;
+    --line:#C9D2D1;
+    --line-soft:#DEE4E3;
+    --good:#227A5B;
+    --bad:#B8433C;
+    --accent:#3A6EA5;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    padding-bottom:60px;
+    min-height:100vh;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  header.top{
+    background:var(--ink);
+    color:#F3F5F4;
+    padding:22px 18px 20px;
+    position:sticky;
+    top:0;
+    z-index:30;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+  header.top .wrap{max-width:1040px;margin:0 auto;}
+  header.top .eyebrow{color:#9FB0AE;}
+  header.top h1{
+    font-size:clamp(22px,4.4vw,32px);
+    margin:4px 0 4px;
+    color:#fff;
+  }
+  header.top p{margin:0;color:#C4CFCD;font-size:14.5px;max-width:640px;}
+  #progress-strip{
+    margin-top:14px;
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .prog-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    padding:5px 9px;
+    border-radius:20px;
+    border:1.5px solid rgba(255,255,255,0.25);
+    color:#D8E0DE;
+    background:rgba(255,255,255,0.05);
+    white-space:nowrap;
+  }
+  .prog-chip.done{
+    background:#2E8B7A;
+    border-color:#2E8B7A;
+    color:#fff;
+  }
+
+  nav#topic-nav{
+    max-width:1040px;
+    margin:18px auto 0;
+    padding:0 16px;
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    padding-bottom:8px;
+  }
+  nav#topic-nav::-webkit-scrollbar{height:5px;}
+  nav#topic-nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+  .tab{
+    flex:0 0 auto;
+    min-width:128px;
+    background:var(--paper-card);
+    border:2px solid var(--line);
+    border-left:6px solid var(--tcolor,#999);
+    border-radius:8px;
+    padding:9px 12px 8px;
+    cursor:pointer;
+    text-align:left;
+    font-family:inherit;
+    color:var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease;
+    min-height:56px;
+  }
+  .tab:active{transform:scale(0.97);}
+  .tab .tnum{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    color:var(--tcolor,#999);
+    display:block;
+  }
+  .tab .tname{
+    font-size:13.5px;
+    font-weight:600;
+    display:block;
+    margin-top:2px;
+    line-height:1.25;
+  }
+  .tab.active{
+    border-color:var(--tcolor,#999);
+    box-shadow:0 3px 0 var(--tcolor,#999);
+  }
+
+  main{
+    max-width:1040px;
+    margin:22px auto;
+    padding:0 16px;
+  }
+  section.panel{display:none;}
+  section.panel.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  .topic-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .topic-head h2{
+    font-size:clamp(20px,4vw,27px);
+    margin:0;
+    color:var(--tcolor);
+  }
+  .topic-head .eyebrow{color:var(--tcolor);}
+  .topic-sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 20px;}
+
+  .block-label{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:30px 0 12px;
+    flex-wrap:wrap;
+  }
+  .block-label .num{
+    width:26px;height:26px;
+    border-radius:50%;
+    border:2px solid var(--tcolor);
+    color:var(--tcolor);
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:12px;
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+  }
+  .block-label h3{
+    margin:0;
+    font-size:18px;
+    color:var(--ink);
+  }
+  .block-label .count{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-left:auto;
+  }
+
+  .keypoints{
+    background:var(--paper-card);
+    border:2px solid var(--line);
+    border-left:6px solid var(--tcolor);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+  }
+  .keypoints ul{margin:0;padding-left:0;list-style:none;}
+  .keypoints li{
+    position:relative;
+    padding:9px 0 9px 24px;
+    border-bottom:1px dashed var(--line-soft);
+    font-size:15px;
+  }
+  .keypoints li:last-child{border-bottom:none;}
+  .keypoints li::before{
+    content:'';
+    position:absolute;
+    left:2px;top:16px;
+    width:8px;height:8px;
+    border-radius:2px;
+    background:var(--tcolor);
+  }
+  .keypoints li b{color:var(--ink);}
+
+  .flash-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+  }
+  .flash{
+    perspective:1200px;
+    height:150px;
+    cursor:pointer;
+  }
+  .flash-inner{
+    position:relative;
+    width:100%;height:100%;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flash.flipped .flash-inner{transform:rotateY(180deg);}
+  .flash-face{
+    position:absolute;inset:0;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    border-radius:var(--radius);
+    border:2px solid var(--tcolor);
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    font-size:14.5px;
+  }
+  .flash-face.front{background:var(--paper-card);color:var(--ink);}
+  .flash-face.front .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    font-weight:700;
+    color:var(--tcolor);
+    letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+  .flash-face.back{
+    background:var(--tcolor);
+    color:#fff;
+    transform:rotateY(180deg);
+    font-weight:500;
+  }
+  .flash-face.back .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    font-weight:700;
+    opacity:0.85;
+    margin-bottom:6px;
+  }
+  .flash-hint{
+    position:absolute;bottom:8px;right:12px;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  .level-toggle{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .level-btn{
+    flex:1;
+    max-width:220px;
+    border:2px solid var(--line);
+    background:var(--paper-card);
+    color:var(--ink-soft);
+    border-radius:8px;
+    padding:10px 14px;
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    text-align:left;
+    min-height:44px;
+  }
+  .level-btn .lv-tag{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    opacity:0.75;
+    margin-bottom:2px;
+  }
+  .level-btn.active{
+    border-color:var(--tcolor);
+    background:var(--tcolor);
+    color:#fff;
+  }
+  .level-btn.active .lv-tag{opacity:0.9;}
+
+  .mcq-card{
+    background:var(--paper-card);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px 14px;
+    margin-bottom:16px;
+  }
+  .mcq-card.answered{border-color:var(--tcolor);}
+  .mcq-q{
+    font-size:15.5px;
+    font-weight:600;
+    margin:0 0 12px;
+    line-height:1.45;
+  }
+  .mcq-q .qnum{color:var(--tcolor);font-family:'IBM Plex Mono',monospace;margin-right:6px;}
+  .mcq-options{display:flex;flex-direction:column;gap:9px;}
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    border:2px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    background:#fff;
+    cursor:pointer;
+    font-size:14.5px;
+    min-height:44px;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .opt:active{background:var(--paper);}
+  .opt .letter{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:12px;
+    width:20px;height:20px;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+    margin-top:1px;
+  }
+  .mcq-options.locked .opt{cursor:default;}
+  .opt.correct{border-color:var(--good);background:#EAF6F1;}
+  .opt.correct .letter{border-color:var(--good);background:var(--good);color:#fff;}
+  .opt.wrong{border-color:var(--bad);background:#FBEDEC;}
+  .opt.wrong .letter{border-color:var(--bad);background:var(--bad);color:#fff;}
+  .opt.dim{opacity:0.55;}
+  .explain{
+    margin-top:11px;
+    border:2px dashed var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:13.8px;
+    color:var(--ink-soft);
+    display:none;
+  }
+  .explain.show{display:block;}
+  .explain b{color:var(--ink);}
+
+  .score-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--tcolor);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:12px 16px;
+    margin-top:6px;
+    font-size:14px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .score-bar .sc-label{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:0.03em;}
+  .score-bar .sc-val{font-size:16px;font-weight:700;font-family:'Fraunces',serif;}
+  .reset-btn{
+    background:rgba(255,255,255,0.15);
+    border:1.5px solid rgba(255,255,255,0.5);
+    color:#fff;
+    border-radius:20px;
+    padding:6px 13px;
+    font-size:12.5px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:'IBM Plex Sans',sans-serif;
+  }
+  .reset-btn:active{background:rgba(255,255,255,0.3);}
+
+  footer{
+    max-width:1040px;
+    margin:30px auto 10px;
+    padding:0 16px;
+    color:var(--ink-soft);
+    font-size:12px;
+    text-align:center;
+  }
+
+  @media (max-width:480px){
+    .tab{min-width:112px;}
+    .flash-grid{grid-template-columns:1fr;}
+    .level-toggle{flex-direction:column;}
+    .level-btn{max-width:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="eyebrow">MBBS Year 1 · Pathology · Respiratory System Module</span>
+    <h1>Respiratory Pathology — Revision Deck</h1>
+    <p>Seven core topics. Each one carries key points, flip flashcards, and two quiz levels — Easy and Challenging. Tap a specimen tab to begin — your quiz scores are saved on this device.</p>
+    <div id="progress-strip"></div>
+  </div>
+</header>
+
+<nav id="topic-nav"></nav>
+
+<main id="main"></main>
+
+<footer>Dr Sudha Arumugam · Department of Pathology &amp; Forensic Medicine · For undergraduate revision use</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const TOPICS = [
+{
+  id:'pneumonia', color:'#C1443C', name:'Pneumonia', sub:'',
+  keypoints:[
+    "<b>Definition:</b> acute inflammation of lung parenchyma, most often infectious in origin.",
+    "<b>Classification:</b> community-acquired vs hospital-acquired (nosocomial) vs aspiration vs pneumonia in the immunocompromised host.",
+    "<b>Anatomic patterns:</b> Lobar pneumonia (confluent consolidation of an entire lobe) vs Bronchopneumonia (patchy, multifocal, centred on bronchioles) vs Interstitial/atypical pneumonia.",
+    "<b>Lobar pneumonia — four classic stages:</b> Congestion → Red hepatization → Grey hepatization → Resolution.",
+    "<b>Streptococcus pneumoniae</b> is the single most common cause of community-acquired lobar pneumonia.",
+    "<b>Klebsiella pneumoniae</b> — seen in alcoholics/debilitated patients; thick, blood-tinged 'currant jelly' sputum; can cause a bulging fissure sign.",
+    "<b>Bronchopneumonia</b> is typically caused by Staph. aureus, H. influenzae, Klebsiella and is often multilobar/bilateral.",
+    "<b>Aspiration pneumonia:</b> follows aspiration of gastric contents or oropharyngeal secretions; classic setting — unconsciousness, stroke, alcoholism, dysphagia.",
+    "Right lower lobe is most frequently involved in aspiration, because the right main bronchus is wider, shorter and more vertical.",
+    "Aspiration pneumonia is often a mixed anaerobic + aerobic infection and can progress to lung abscess.",
+    "<b>Complications:</b> abscess formation, empyema, organizing pneumonia, bacteraemia/sepsis, pleuritis."
+  ],
+  flashcards:[
+    {q:"Most common organism causing community-acquired lobar pneumonia?", a:"Streptococcus pneumoniae"},
+    {q:"Four stages of lobar pneumonia, in order?", a:"Congestion → Red hepatization → Grey hepatization → Resolution"},
+    {q:"Which lobe is most commonly affected in aspiration pneumonia, and why?", a:"Right lower lobe — the right main bronchus is wider, shorter and more vertical"},
+    {q:"Organism classically producing 'currant jelly' sputum?", a:"Klebsiella pneumoniae"},
+    {q:"Histological pattern of bronchopneumonia?", a:"Patchy, multifocal consolidation centred on bronchioles, often multilobar/bilateral"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"A 65-year-old man with a history of alcohol excess presents with cough and thick, blood-tinged sputum. CXR shows a bulging fissure sign in the right upper lobe. The most likely organism is:",
+       opts:["Streptococcus pneumoniae","Klebsiella pneumoniae","Mycoplasma pneumoniae","Pneumocystis jirovecii"], correct:1,
+       explain:"The bulging fissure sign reflects a bulky, mucoid, expansile exudate — a hallmark of Klebsiella pneumoniae, classically seen in alcoholics and debilitated patients."},
+      {q:"Which stage of lobar pneumonia is characterised by a neutrophil-rich fibrinous exudate that gives the lung a firm, liver-like grey consistency?",
+       opts:["Congestion","Red hepatization","Grey hepatization","Resolution"], correct:2,
+       explain:"In grey hepatization, red cells disintegrate while fibrin and neutrophils persist, producing a firm, grey-brown, liver-like lung."},
+      {q:"A patient recovering from a stroke, with known dysphagia, develops fever and foul-smelling sputum two days after admission. The most likely diagnosis is:",
+       opts:["Lobar pneumonia","Aspiration pneumonia","Viral pneumonia","Pulmonary embolism"], correct:1,
+       explain:"Dysphagia after stroke predisposes to aspiration of oropharyngeal contents; foul-smelling sputum suggests anaerobic involvement typical of aspiration pneumonia."},
+      {q:"Which pattern of pneumonia shows patchy consolidation centred around bronchioles and often involves multiple lobes?",
+       opts:["Lobar pneumonia","Bronchopneumonia","Interstitial pneumonia","Caseating pneumonia"], correct:1,
+       explain:"Bronchopneumonia is defined by patchy, multifocal, bronchiole-centred consolidation, frequently bilateral."},
+      {q:"Atypical (interstitial) pneumonia is most classically caused by:",
+       opts:["Streptococcus pneumoniae","Staphylococcus aureus","Mycoplasma pneumoniae","Klebsiella pneumoniae"], correct:2,
+       explain:"Mycoplasma pneumoniae is the prototypical cause of atypical pneumonia, with interstitial inflammation rather than alveolar consolidation."}
+    ],
+    challenging:[
+      {q:"A ventilated ICU patient develops new fever and a fresh infiltrate on chest X-ray on day 5 of admission; sputum grows Pseudomonas aeruginosa. This pattern of pneumonia is classified as:",
+       opts:["Community-acquired pneumonia","Hospital-acquired pneumonia","Aspiration pneumonia","Atypical pneumonia"], correct:1,
+       explain:"Onset beyond 48 hours after admission, especially in a ventilated patient, defines hospital-acquired/ventilator-associated pneumonia, commonly due to gram-negative organisms such as Pseudomonas."},
+      {q:"Three weeks into treatment for pneumonia, a patient has persistent spiking fever and a new cavity with an air-fluid level on CXR. This most strongly suggests which complication?",
+       opts:["Empyema","Lung abscess","Organizing pneumonia","Bronchiectasis"], correct:1,
+       explain:"An air-fluid level within a cavity is the classic radiological sign of a lung abscess, formed when necrotic lung tissue liquefies within a fibrous wall."},
+      {q:"In aspiration of acidic gastric contents (as opposed to aspiration of oropharyngeal bacteria alone), an important additional mechanism of lung injury is:",
+       opts:["Type IV hypersensitivity reaction","Chemical injury from acidic gastric contents","IgE-mediated bronchospasm","Non-caseating granulomatous inflammation"], correct:1,
+       explain:"Low pH gastric contents cause direct chemical injury to alveolar epithelium (chemical pneumonitis, classically termed Mendelson syndrome), in addition to any bacterial component."},
+      {q:"Which statement best distinguishes the gross pathology of bronchopneumonia from lobar pneumonia?",
+       opts:["Bronchopneumonia is confluent within one lobe; lobar pneumonia is patchy and multifocal","Bronchopneumonia is patchy and multifocal; lobar pneumonia is confluent within one lobe","Both patterns are identical on gross examination","Lobar pneumonia is confined to bronchioles only"], correct:1,
+       explain:"Lobar pneumonia produces confluent, homogeneous consolidation of an entire lobe, while bronchopneumonia produces patchy, bronchiole-centred foci that are frequently bilateral."},
+      {q:"On histological examination, a lung biopsy in the red hepatization stage of lobar pneumonia would most likely show:",
+       opts:["Congestion with intra-alveolar fluid, few cells","Alveoli packed with red cells, neutrophils and fibrin","Neutrophils and fibrin without red cells, grey and firm","Macrophages clearing debris, alveoli reaerating"], correct:1,
+       explain:"Red hepatization follows congestion and shows alveoli filled with red cells, neutrophils and fibrin, giving the lung a red, firm, liver-like texture."}
+    ]
+  }
+},
+{
+  id:'tb', color:'#B8860B', name:'Tuberculosis', sub:'Primary, secondary and miliary TB',
+  keypoints:[
+    "Caused by <b>Mycobacterium tuberculosis</b>, an acid-fast, aerobic bacillus.",
+    "Immune response is <b>cell-mediated (Type IV hypersensitivity)</b>, producing granulomatous inflammation.",
+    "Granuloma composition: epithelioid histiocytes, <b>Langhans giant cells</b>, surrounding lymphocytes, and central <b>caseous necrosis</b>.",
+    "<b>Primary TB:</b> Ghon focus (subpleural, mid-to-lower upper lobe or upper lower lobe) plus involved hilar lymph nodes = <b>Ghon complex</b>.",
+    "<b>Secondary (reactivation) TB:</b> classically involves the <b>apex of the upper lobe</b>, favoured by high local oxygen tension.",
+    "<b>Progressive primary / miliary TB:</b> haematogenous dissemination producing numerous tiny, yellow-white 'millet seed' granulomas.",
+    "Clinical features: chronic cough >2 weeks, low-grade evening fever, night sweats, weight loss, haemoptysis.",
+    "Diagnosis: sputum AFB smear, culture (gold standard), Mantoux (PPD) test, GeneXpert/NAAT, CXR showing cavitation/upper lobe infiltrates.",
+    "Complications: cavitation, fibrosis, bronchiectasis, cor pulmonale, TB pleuritis, extrapulmonary spread (miliary, Pott's spine, TB meningitis)."
+  ],
+  flashcards:[
+    {q:"What is the Ghon complex?", a:"The Ghon focus (primary parenchymal lesion) plus the involved hilar lymph nodes"},
+    {q:"Type of hypersensitivity reaction underlying TB granuloma formation?", a:"Type IV (delayed-type, cell-mediated)"},
+    {q:"Site classically involved in secondary/reactivation TB?", a:"Apex of the upper lobe"},
+    {q:"Name of the characteristic giant cell in TB granulomas?", a:"Langhans giant cell"},
+    {q:"Term for haematogenous dissemination producing tiny granulomas throughout the lung?", a:"Miliary tuberculosis"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"The central necrosis within a TB granuloma is best described as:",
+       opts:["Coagulative necrosis","Liquefactive necrosis","Caseous necrosis","Fat necrosis"], correct:2,
+       explain:"TB granulomas are typified by caseous ('cheese-like') necrosis — soft, friable, cheesy-white necrotic material."},
+      {q:"Reactivation (secondary) tuberculosis classically first involves:",
+       opts:["The base of the lower lobe","The apex of the upper lobe","Hilar lymph nodes alone","The pleura alone"], correct:1,
+       explain:"High oxygen tension at the apex favours the strictly aerobic M. tuberculosis, making it the classic site for reactivation disease."},
+      {q:"A granuloma with epithelioid macrophages, Langhans giant cells, and prominent central caseation surrounded by lymphocytes is most typical of:",
+       opts:["Sarcoidosis","Tuberculosis","Foreign body reaction","Granulomatosis with polyangiitis"], correct:1,
+       explain:"Caseating granulomas with Langhans giant cells are classic for TB; sarcoidosis, by contrast, shows non-caseating granulomas."},
+      {q:"Miliary tuberculosis results from:",
+       opts:["Direct bronchogenic spread","Lymphatic spread alone","Haematogenous dissemination","Aspiration of infected material"], correct:2,
+       explain:"Miliary TB arises from erosion of infection into the bloodstream, seeding numerous organs with millet-seed-sized granulomas."},
+      {q:"In primary tuberculosis, the Ghon focus most commonly forms at which site?",
+       opts:["Apex of the upper lobe","Subpleural mid-zone of the lung","The hilum only","The visceral pleura only"], correct:1,
+       explain:"The Ghon focus is typically subpleural, in the lower part of the upper lobe or upper part of the lower lobe — the best-aerated regions in a first infection."}
+    ],
+    challenging:[
+      {q:"In an HIV-positive patient with a low CD4 count, reactivation TB often presents atypically compared with an immunocompetent patient. Which pattern is more typical in this setting?",
+       opts:["Apical cavitation with well-formed granulomas","Diffuse infiltrates with poorly formed granulomas","No pulmonary involvement at all","Always miliary, sparing the lung parenchyma"], correct:1,
+       explain:"Reduced CD4+ T-cell function impairs granuloma formation, so HIV-positive patients more often show atypical, lower-zone or diffuse disease with poorly formed granulomas rather than classic apical cavitation."},
+      {q:"A patient with confirmed disseminated active tuberculosis has a negative Mantoux (PPD) test. This is best explained by:",
+       opts:["The organism elicits no immune response at all","Anergy from impaired cell-mediated immunity","No prior exposure to M. tuberculosis","Permanent neutralisation by BCG vaccination"], correct:1,
+       explain:"Severe or disseminated TB, and other causes of impaired cell-mediated immunity, can produce anergy — a false-negative PPD despite active infection."},
+      {q:"A healed primary TB complex that has undergone fibrosis and calcification is referred to as a:",
+       opts:["Ranke complex","Simon focus","Aschoff body","Assmann focus"], correct:0,
+       explain:"A calcified, healed Ghon complex (parenchymal focus plus hilar nodes) is termed a Ranke complex."},
+      {q:"Cavitation in secondary TB occurs preferentially at the lung apex primarily because:",
+       opts:["Lower oxygen tension favouring bacillary growth","Higher oxygen tension favouring this aerobic organism","Richest blood supply promoting dissemination","Gravity delivering more inhaled bacilli"], correct:1,
+       explain:"The apex is well-ventilated with high oxygen tension, favouring the obligate aerobe M. tuberculosis, while relatively poor lymphatic clearance there also contributes."},
+      {q:"A patient with miliary tuberculosis develops choroidal tubercles and meningitis. This distribution of spread occurs because:",
+       opts:["Direct extension from a pleural focus","Lymphatic spread confined to mediastinal nodes","Haematogenous dissemination via the pulmonary vein","Spread through the bronchial tree alone"], correct:2,
+       explain:"Erosion of a caseous focus into a pulmonary vein allows bacilli to enter the systemic (rather than only pulmonary) circulation, seeding distant organs such as the eye and meninges."}
+    ]
+  }
+},
+{
+  id:'copd', color:'#3A6EA5', name:'COPD', sub:'Chronic bronchitis and emphysema',
+  keypoints:[
+    "COPD spans a spectrum of <b>chronic bronchitis</b> and <b>emphysema</b>, with airflow limitation that is not fully reversible.",
+    "<b>Chronic bronchitis</b> is a clinical diagnosis: productive cough for at least 3 months in each of 2 consecutive years.",
+    "Chronic bronchitis pathology: mucous gland hyperplasia and goblet cell hyperplasia; measured by the <b>Reid index</b> (gland:wall thickness), abnormal if >0.4.",
+    "<b>Emphysema:</b> permanent enlargement of airspaces distal to the terminal bronchiole, with destruction of alveolar walls, without fibrosis.",
+    "<b>Centriacinar (centrilobular)</b> emphysema — proximal acinus, upper lobes, strongly linked to smoking; most common type.",
+    "<b>Panacinar</b> emphysema — whole acinus involved, lower lobe predominant; classic for <b>alpha-1 antitrypsin deficiency</b>.",
+    "<b>Paraseptal</b> emphysema — distal acinus, subpleural, forms bullae; linked to spontaneous pneumothorax in young adults.",
+    "Pathogenesis: <b>protease–antiprotease imbalance</b> — neutrophil/macrophage elastase overwhelms alpha-1 antitrypsin, worsened by oxidative stress from smoking.",
+    "'Pink puffer' = emphysema-predominant phenotype (dyspnoeic, thin); 'Blue bloater' = chronic-bronchitis-predominant phenotype (cyanosed, cor pulmonale).",
+    "Complications: cor pulmonale, respiratory failure, pneumothorax from ruptured bullae."
+  ],
+  flashcards:[
+    {q:"What does the Reid index measure, and what value is abnormal?", a:"Ratio of mucous gland thickness to bronchial wall thickness; abnormal if greater than 0.4"},
+    {q:"Type of emphysema linked to alpha-1 antitrypsin deficiency?", a:"Panacinar emphysema (lower lobe predominant)"},
+    {q:"Most common type of emphysema, linked to smoking, affecting the upper lobes?", a:"Centriacinar (centrilobular) emphysema"},
+    {q:"'Pink puffer' describes which COPD phenotype?", a:"Emphysema-predominant phenotype"},
+    {q:"Which emphysema subtype is linked to spontaneous pneumothorax in young adults?", a:"Paraseptal emphysema"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"A 45-year-old non-smoker presents with emphysema and liver cirrhosis. This is most likely due to:",
+       opts:["Centriacinar emphysema from smoking","Alpha-1 antitrypsin deficiency","Chronic bronchitis","Bronchiectasis"], correct:1,
+       explain:"Alpha-1 antitrypsin deficiency causes panacinar emphysema (often lower-lobe predominant) plus liver disease from misfolded protein accumulation in hepatocytes."},
+      {q:"The Reid index is used in the diagnosis of:",
+       opts:["Emphysema","Chronic bronchitis","Asthma","Bronchiectasis"], correct:1,
+       explain:"The Reid index quantifies mucous gland hyperplasia relative to bronchial wall thickness, supporting a diagnosis of chronic bronchitis."},
+      {q:"Centriacinar emphysema predominantly affects:",
+       opts:["Upper lobes","Lower lobes","The whole lung uniformly","Subpleural regions only"], correct:0,
+       explain:"Centriacinar emphysema, driven by smoking, characteristically affects the upper lobes/proximal acinus first."},
+      {q:"The key enzyme–inhibitor imbalance implicated in the pathogenesis of emphysema is:",
+       opts:["Collagenase excess","Elastase–antielastase imbalance","Lipase deficiency","Amylase excess"], correct:1,
+       explain:"Excess neutrophil/macrophage elastase relative to alpha-1 antitrypsin destroys elastin in alveolar walls, producing emphysema."},
+      {q:"A 'blue bloater' clinical phenotype is most associated with:",
+       opts:["Panacinar emphysema","Chronic-bronchitis-predominant COPD","Paraseptal emphysema","Pulmonary fibrosis"], correct:1,
+       explain:"Blue bloaters are cyanotic and oedematous from chronic bronchitis with hypoxaemia/hypercapnia and cor pulmonale."}
+    ],
+    challenging:[
+      {q:"A COPD patient's post-bronchodilator FEV1/FVC remains below 0.7 with minimal improvement. This fixed pattern, as opposed to asthma, best reflects:",
+       opts:["Fully reversible airway obstruction","Largely fixed, irreversible airflow limitation","Pure restrictive lung disease","Normal spirometry findings"], correct:1,
+       explain:"COPD is defined by airflow limitation that is not fully reversible, distinguishing it from the substantial reversibility seen in asthma."},
+      {q:"In emphysema, small airways tend to collapse during expiration mainly because:",
+       opts:["Increased airway smooth muscle tone","Loss of radial traction from alveolar wall destruction","Mucus plugging obstructing the airway alone","Bronchial wall fibrosis stiffening the airway"], correct:1,
+       explain:"Loss of elastic alveolar attachments (radial traction) in emphysema allows small airways to collapse during expiration, contributing to airflow limitation."},
+      {q:"A patient with severe COPD develops secondary polycythaemia. The most likely underlying mechanism is:",
+       opts:["Bone marrow suppression","Chronic hypoxaemia stimulating erythropoietin","Iron overload from recurrent infections","Increased plasma volume"], correct:1,
+       explain:"Chronic hypoxaemia drives increased erythropoietin secretion, raising red cell mass as a compensatory response."},
+      {q:"A patient with panacinar emphysema and low serum alpha-1 antitrypsin is at additional risk of disease in which other organ, due to the same underlying protein defect?",
+       opts:["Kidney","Liver","Pancreas","Spleen"], correct:1,
+       explain:"In alpha-1 antitrypsin deficiency, the abnormal protein polymerises and accumulates within hepatocytes, which can progress to cirrhosis."},
+      {q:"Compared with predominant emphysema, chronic bronchitis leads more directly to hypoxaemia and early cor pulmonale mainly because:",
+       opts:["Loss of alveolar-capillary surface area","Airway obstruction causing marked ventilation-perfusion mismatch","Overall increase in alveolar ventilation","Decreased pulmonary vascular resistance"], correct:1,
+       explain:"In chronic bronchitis, obstructed airways ventilate poorly while the capillary bed is relatively preserved, producing marked V/Q mismatch, hypoxaemia and hypoxic pulmonary vasoconstriction that drives cor pulmonale."}
+    ]
+  }
+},
+{
+  id:'asthma', color:'#2E8B7A', name:'Bronchial Asthma', sub:'Atopic and non-atopic asthma',
+  keypoints:[
+    "Chronic inflammatory airway disorder with <b>reversible</b> airflow obstruction and bronchial hyperresponsiveness.",
+    "<b>Atopic (extrinsic) asthma:</b> IgE-mediated, Type I hypersensitivity, often childhood-onset, allergen-triggered.",
+    "<b>Non-atopic (intrinsic) asthma:</b> triggered by infection, cold air, exercise or stress; no IgE sensitisation.",
+    "Early-phase response (minutes): mast-cell degranulation releases <b>histamine and leukotrienes</b> → bronchospasm.",
+    "Late-phase response (4–8 hours later): recruitment of <b>eosinophils</b> and other inflammatory cells → sustained inflammation.",
+    "Airway remodelling: smooth muscle hypertrophy, goblet cell hyperplasia, and <b>subepithelial fibrosis</b> (basement membrane thickening).",
+    "<b>Curschmann spirals</b> — whorled mucus plugs containing shed epithelium.",
+    "<b>Charcot-Leyden crystals</b> — crystals derived from eosinophil granule protein (galectin-10).",
+    "<b>Creola bodies</b> — clusters of shed, sloughed bronchial epithelial cells seen in sputum.",
+    "Clinical: episodic wheeze, dyspnoea, cough, chest tightness; <b>status asthmaticus</b> = severe, prolonged, life-threatening attack."
+  ],
+  flashcards:[
+    {q:"Type of hypersensitivity reaction in atopic asthma?", a:"Type I (IgE-mediated)"},
+    {q:"Whorled mucus plugs with shed epithelium seen in asthma?", a:"Curschmann spirals"},
+    {q:"Crystals derived from eosinophil breakdown in asthma sputum?", a:"Charcot-Leyden crystals"},
+    {q:"Term for basement membrane thickening in chronic asthma?", a:"Subepithelial fibrosis (airway remodelling)"},
+    {q:"Difference between the early- and late-phase asthmatic response?", a:"Early phase: immediate bronchospasm from mast-cell mediators (minutes). Late phase: eosinophil-rich inflammation (4–8 hours later)"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"Charcot-Leyden crystals found in asthmatic sputum are derived from:",
+       opts:["Neutrophils","Eosinophils","Mast cells","Lymphocytes"], correct:1,
+       explain:"Charcot-Leyden crystals form from galectin-10, a protein released from breakdown of eosinophil granules."},
+      {q:"The early-phase response in atopic asthma is mediated primarily by:",
+       opts:["Eosinophil infiltration","Mast cell degranulation","Neutrophil recruitment","T-cell cytotoxicity"], correct:1,
+       explain:"IgE cross-linking on mast cells triggers immediate degranulation, releasing histamine and leukotrienes that cause bronchospasm within minutes."},
+      {q:"Airway remodelling in chronic asthma includes all of the following EXCEPT:",
+       opts:["Smooth muscle hypertrophy","Subepithelial fibrosis","Goblet cell hyperplasia","Centriacinar airspace destruction"], correct:3,
+       explain:"Centriacinar airspace destruction is a feature of emphysema, not asthma — asthma remodelling thickens rather than destroys the airway wall."},
+      {q:"Which hypersensitivity mechanism underlies extrinsic (atopic) asthma?",
+       opts:["Type I","Type II","Type III","Type IV"], correct:0,
+       explain:"Atopic asthma is a classic Type I (immediate, IgE-mediated) hypersensitivity reaction."},
+      {q:"Whorled mucus plugs containing shed epithelium, classically seen in asthma, are called:",
+       opts:["Charcot-Leyden crystals","Curschmann spirals","Psammoma bodies","Mallory bodies"], correct:1,
+       explain:"Curschmann spirals are mucus casts of small airways containing shed epithelial cells, classic in asthmatic sputum."}
+    ],
+    challenging:[
+      {q:"A patient with asthma develops bronchospasm, nasal polyps and facial flushing after taking an NSAID. This clinical triad reflects:",
+       opts:["IgE-mediated allergic reaction to the drug","Aspirin-exacerbated respiratory disease","A Type III hypersensitivity reaction","A bacterial superinfection"], correct:1,
+       explain:"Samter's triad (asthma, nasal polyps, NSAID sensitivity) arises because COX-1 inhibition diverts arachidonic acid toward the lipoxygenase pathway, increasing bronchoconstrictive leukotrienes."},
+      {q:"Which spirometric finding best supports a diagnosis of asthma rather than COPD?",
+       opts:["Persistently reduced FEV1/FVC despite bronchodilator","Significant FEV1 improvement after bronchodilator","Reduced diffusion capacity (DLCO)","Increased TLC and residual volume"], correct:1,
+       explain:"Significant bronchodilator reversibility is a defining feature of asthma, whereas COPD shows persistent, largely fixed airflow limitation."},
+      {q:"In status asthmaticus, a patient who initially hyperventilates (low PaCO2) begins to show a rising PaCO2 toward normal despite ongoing severe wheeze. This is an ominous sign because it indicates:",
+       opts:["Clinical recovery and improving ventilation","Respiratory muscle fatigue and impending failure","A normal, expected part of recovery","No relation to disease severity"], correct:1,
+       explain:"A rising PaCO2 during a severe asthma attack signals that the patient can no longer sustain the work of breathing needed to hyperventilate — a warning sign of impending respiratory failure."},
+      {q:"Inhaled corticosteroids improve long-term asthma control mainly through which mechanism?",
+       opts:["Direct bronchodilation via beta-2 stimulation","Suppression of late-phase eosinophilic inflammation","Blocking histamine receptors","Inhibiting vagal acetylcholine release"], correct:1,
+       explain:"Corticosteroids act as anti-inflammatory agents, dampening eosinophilic late-phase inflammation and airway hyperresponsiveness rather than providing direct bronchodilation."},
+      {q:"A child develops wheeze and breathlessness only during exercise, with no evidence of allergen sensitisation and normal IgE levels. This most likely represents:",
+       opts:["Atopic (extrinsic) asthma","Non-atopic (intrinsic) asthma","Allergic bronchopulmonary aspergillosis","Vocal cord dysfunction only"], correct:1,
+       explain:"Exercise-induced bronchospasm without atopic sensitisation is a classic trigger of non-atopic (intrinsic) asthma, related to airway cooling/drying rather than IgE-mediated allergy."}
+    ]
+  }
+},
+{
+  id:'ild', color:'#7B4B94', name:'Interstitial Lung Disease', sub:'Fibrosing and granulomatous ILDs',
+  keypoints:[
+    "Heterogeneous group of diffuse parenchymal diseases affecting the <b>interstitium</b>, producing a <b>restrictive</b> pattern: ↓FVC, ↓TLC, normal/↑ FEV1/FVC ratio.",
+    "<b>Idiopathic Pulmonary Fibrosis (IPF):</b> the most common ILD; histological pattern is <b>Usual Interstitial Pneumonia (UIP)</b>.",
+    "UIP pattern: patchy, temporally heterogeneous fibrosis with fibroblastic foci and <b>honeycombing</b>, subpleural/basal predominant.",
+    "<b>Sarcoidosis:</b> multisystem disease (lung, lymph nodes, skin, eyes) with <b>non-caseating granulomas</b>; bilateral hilar lymphadenopathy; Th1-driven, cause unknown.",
+    "<b>Pneumoconioses</b> (occupational): Coal worker's pneumoconiosis, Silicosis, Asbestosis.",
+    "<b>Silicosis:</b> upper lobe nodules, 'eggshell' calcification of hilar nodes, increased susceptibility to TB.",
+    "<b>Asbestosis:</b> lower lobe, subpleural fibrosis; <b>ferruginous bodies</b> on histology; increased risk of mesothelioma and bronchogenic carcinoma.",
+    "<b>Hypersensitivity pneumonitis:</b> Type III/IV reaction to inhaled organic antigens (e.g. 'farmer's lung').",
+    "End result of progressive ILD: honeycomb lung, restrictive physiology, pulmonary hypertension and cor pulmonale."
+  ],
+  flashcards:[
+    {q:"Classic histological pattern of Idiopathic Pulmonary Fibrosis?", a:"Usual Interstitial Pneumonia (UIP) — patchy fibrosis with fibroblastic foci and honeycombing"},
+    {q:"Type of granuloma seen in sarcoidosis?", a:"Non-caseating granuloma"},
+    {q:"Occupational lung disease with ferruginous bodies and raised mesothelioma risk?", a:"Asbestosis"},
+    {q:"Pulmonary function pattern typical of ILD?", a:"Restrictive — decreased FVC and TLC, with a normal or increased FEV1/FVC ratio"},
+    {q:"What does silicosis classically cause in hilar lymph nodes?", a:"'Eggshell' calcification"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"The characteristic histopathological pattern of idiopathic pulmonary fibrosis is:",
+       opts:["Diffuse alveolar damage","Usual interstitial pneumonia (UIP)","Non-caseating granulomas","Bronchiolitis obliterans"], correct:1,
+       explain:"IPF is defined by the UIP pattern — patchy, temporally heterogeneous fibrosis with honeycombing, worst at the subpleural bases."},
+      {q:"Non-caseating granulomas in the lung and hilar lymph nodes are characteristic of:",
+       opts:["Tuberculosis","Sarcoidosis","Silicosis","Histoplasmosis"], correct:1,
+       explain:"Sarcoidosis produces non-caseating granulomas, distinguishing it from the caseating granulomas of TB."},
+      {q:"Ferruginous bodies in lung tissue are a histological hallmark of:",
+       opts:["Silicosis","Coal worker's pneumoconiosis","Asbestosis","Berylliosis"], correct:2,
+       explain:"Ferruginous bodies are asbestos fibres coated with iron-protein complexes — the histological signature of asbestos exposure."},
+      {q:"Pulmonary function tests in interstitial lung disease typically show:",
+       opts:["An obstructive pattern with increased TLC","A restrictive pattern with decreased TLC","Normal spirometry","An isolated fall in FEV1/FVC ratio"], correct:1,
+       explain:"ILD reduces lung compliance, producing a restrictive pattern with reduced TLC and FVC but a preserved or increased FEV1/FVC ratio."},
+      {q:"Which occupational exposure is most associated with upper lobe nodular fibrosis and increased tuberculosis susceptibility?",
+       opts:["Asbestos","Silica","Coal dust","Beryllium"], correct:1,
+       explain:"Silica impairs macrophage function, predisposing to TB, and classically produces upper-lobe nodular fibrosis (silicosis)."}
+    ],
+    challenging:[
+      {q:"A patient has progressive dyspnoea, an HRCT showing subpleural honeycombing and traction bronchiectasis, and a biopsy confirming temporally heterogeneous fibrosis with fibroblastic foci, with no identifiable secondary cause. The most likely diagnosis is:",
+       opts:["Sarcoidosis","Idiopathic pulmonary fibrosis","Hypersensitivity pneumonitis","Silicosis"], correct:1,
+       explain:"The combination of a UIP pattern on imaging and biopsy, without an identifiable cause, defines idiopathic pulmonary fibrosis."},
+      {q:"A construction worker with 20 years of silica exposure develops progressive massive fibrosis. The underlying pathogenesis primarily involves:",
+       opts:["IgE-mediated hypersensitivity to silica","Chronic macrophage activation and death releasing fibrogenic cytokines","Direct bacterial infection of alveoli","Eosinophilic infiltration of the interstitium"], correct:1,
+       explain:"Silica particles are cytotoxic to macrophages; repeated ingestion and macrophage death release fibrogenic mediators that drive progressive nodular and eventually massive fibrosis."},
+      {q:"Which feature best distinguishes sarcoidosis from tuberculosis when both present with granulomatous lung disease and hilar lymphadenopathy?",
+       opts:["Sarcoid granulomas are caseating, TB granulomas are not","Sarcoid granulomas are non-caseating, TB granulomas are caseating","Both are always microscopically identical","Only TB can involve lymph nodes"], correct:1,
+       explain:"The key histological distinguishing feature is caseation — present in TB granulomas and characteristically absent in sarcoid granulomas."},
+      {q:"A farmer develops recurrent fever, dyspnoea and malaise several hours after working in a hay barn, resolving after leaving the environment. Chronic, repeated exposure can progress to fibrosis through which mechanisms?",
+       opts:["Type I hypersensitivity alone","Combined Type III and Type IV hypersensitivity","Type II hypersensitivity alone","A purely toxic, non-immune mechanism"], correct:1,
+       explain:"Hypersensitivity pneumonitis ('farmer's lung') involves both immune-complex-mediated (Type III) and delayed cell-mediated/granulomatous (Type IV) responses to inhaled organic antigens."},
+      {q:"Regarding cancer risk in asbestos-exposed individuals, which statement is correct?",
+       opts:["Smoking has no effect on asbestos-related cancer risk","Smoking synergistically raises carcinoma risk but not mesothelioma risk","Smoking reduces asbestos-related cancer risk","Mesothelioma risk depends only on smoking"], correct:1,
+       explain:"Asbestos and smoking multiply bronchogenic carcinoma risk synergistically, whereas mesothelioma risk is driven by asbestos exposure itself and is not similarly potentiated by smoking."}
+    ]
+  }
+},
+{
+  id:'tumours', color:'#B5541F', name:'Lung Tumours', sub:'Primary bronchogenic carcinoma and metastases',
+  keypoints:[
+    "Bronchogenic carcinoma is broadly split into <b>Non-Small Cell Lung Cancer (NSCLC)</b> — adenocarcinoma, squamous cell carcinoma, large cell carcinoma — and <b>Small Cell Lung Cancer (SCLC)</b>.",
+    "<b>Adenocarcinoma:</b> most common subtype overall, especially in non-smokers and women; typically peripheral; glandular pattern, mucin production.",
+    "<b>Squamous cell carcinoma:</b> strongest association with smoking; central/hilar location; arises via squamous metaplasia → dysplasia → carcinoma in situ; keratin pearls and intercellular bridges; can cavitate.",
+    "Squamous cell carcinoma is linked to <b>paraneoplastic hypercalcaemia</b> via PTHrP secretion.",
+    "<b>Small cell carcinoma:</b> highly aggressive, neuroendocrine origin, central location, early metastasis; strongly smoking-associated.",
+    "Small cell carcinoma paraneoplastic syndromes: <b>SIADH</b>, ectopic ACTH (Cushing syndrome), <b>Lambert-Eaton myasthenic syndrome</b>.",
+    "<b>Large cell carcinoma:</b> undifferentiated, poor prognosis, a diagnosis of exclusion.",
+    "<b>Pancoast tumour:</b> apical tumour invading the brachial plexus/sympathetic chain → Horner syndrome, shoulder/arm pain.",
+    "<b>Metastatic tumours</b> to the lung are more common than primary lung cancer overall — typically multiple, well-circumscribed 'cannonball' nodules (breast, colon, kidney, and others).",
+    "Key risk factors: smoking (strongest for squamous cell and small cell), radon exposure, asbestos exposure."
+  ],
+  flashcards:[
+    {q:"Most common histological subtype of lung cancer overall, especially in non-smokers?", a:"Adenocarcinoma"},
+    {q:"Lung cancer subtype most strongly linked to smoking, central, with keratin pearls?", a:"Squamous cell carcinoma"},
+    {q:"Paraneoplastic hypercalcaemia via PTHrP is linked to which lung cancer subtype?", a:"Squamous cell carcinoma"},
+    {q:"Which lung cancer type is neuroendocrine and linked to SIADH and Lambert-Eaton syndrome?", a:"Small cell carcinoma"},
+    {q:"What is an apical lung tumour causing Horner syndrome called?", a:"Pancoast tumour"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"A heavy smoker presents with a central lung mass and hypercalcaemia, with normal ADH levels. Biopsy is most likely to show:",
+       opts:["Adenocarcinoma","Squamous cell carcinoma","Small cell carcinoma","Carcinoid tumour"], correct:1,
+       explain:"PTHrP-driven hypercalcaemia in a centrally located tumour points to squamous cell carcinoma."},
+      {q:"Which lung cancer subtype is most likely to present as a peripheral nodule in a non-smoking woman?",
+       opts:["Squamous cell carcinoma","Small cell carcinoma","Adenocarcinoma","Large cell carcinoma"], correct:2,
+       explain:"Adenocarcinoma is the most common lung cancer in non-smokers and typically arises peripherally."},
+      {q:"SIADH and Lambert-Eaton myasthenic syndrome, as paraneoplastic manifestations, are most characteristic of:",
+       opts:["Adenocarcinoma","Squamous cell carcinoma","Small cell carcinoma","Large cell carcinoma"], correct:2,
+       explain:"Small cell carcinoma's neuroendocrine origin underlies its classic paraneoplastic syndromes, including SIADH and Lambert-Eaton syndrome."},
+      {q:"A Pancoast tumour causing Horner syndrome invades which structure?",
+       opts:["The vagus nerve","The sympathetic chain at the lung apex","The phrenic nerve at the lung base","The recurrent laryngeal nerve"], correct:1,
+       explain:"Apical Pancoast tumours invade the sympathetic chain, producing Horner syndrome (ptosis, miosis, anhidrosis)."},
+      {q:"The most common malignant tumour found in the lung overall is:",
+       opts:["Primary adenocarcinoma","Primary squamous cell carcinoma","Metastatic tumour from another primary site","Bronchial carcinoid"], correct:2,
+       explain:"Metastases to the lung (from breast, colon, kidney and other primaries) outnumber primary lung cancers overall."}
+    ],
+    challenging:[
+      {q:"A 70-year-old smoker with a central lung mass has a low serum sodium with inappropriately concentrated urine and no signs of volume depletion. Which tumour type and mechanism best fit?",
+       opts:["Squamous cell carcinoma via PTHrP secretion","Small cell carcinoma via ectopic ADH secretion","Adenocarcinoma via ectopic ACTH secretion","Large cell carcinoma via calcitonin secretion"], correct:1,
+       explain:"Euvolaemic hyponatraemia with concentrated urine reflects SIADH, a classic paraneoplastic feature of small cell (neuroendocrine) lung carcinoma."},
+      {q:"A patient with lung cancer develops proximal muscle weakness that improves, rather than worsens, with repeated muscle use. This is most consistent with:",
+       opts:["Myasthenia gravis","Lambert-Eaton myasthenic syndrome","Peripheral neuropathy from vitamin deficiency","Guillain-Barré syndrome"], correct:1,
+       explain:"Improvement of weakness with repeated use (post-tetanic facilitation) distinguishes Lambert-Eaton myasthenic syndrome from myasthenia gravis; it is a classic paraneoplastic feature of small cell carcinoma."},
+      {q:"Histology of a peripheral lung nodule shows glandular structures with mucin production and tumour cells growing along intact alveolar walls (lepidic pattern) without stromal invasion. This is most consistent with:",
+       opts:["Squamous cell carcinoma in situ","Adenocarcinoma, lepidic growth pattern","Small cell carcinoma","Large cell carcinoma"], correct:1,
+       explain:"A lepidic growth pattern — tumour cells lining pre-existing alveolar walls without invasion — is characteristic of adenocarcinoma, ranging from in-situ to invasive forms."},
+      {q:"A centrally arising tumour shows nests of cells with keratinisation and intercellular bridges, developing through recognisable stepwise epithelial changes before becoming invasive. This carcinogenic sequence is best described as:",
+       opts:["Sudden transformation with no preceding changes","Stepwise metaplasia, dysplasia, then invasive carcinoma","Viral transformation unrelated to smoking","Direct metastasis from another primary site"], correct:1,
+       explain:"Squamous cell carcinoma classically arises through a stepwise sequence: squamous metaplasia → dysplasia → carcinoma in situ → invasive carcinoma, driven by chronic smoking-related injury."},
+      {q:"A solitary pulmonary nodule found incidentally is more likely to represent metastatic disease than a primary lung tumour if it is:",
+       opts:["Solitary and spiculated with irregular margins","Multiple, well-circumscribed, bilateral nodules","Centrally located with cavitation","Associated with hilar lymphadenopathy alone"], correct:1,
+       explain:"Multiple, well-circumscribed, bilateral 'cannonball' nodules in a patient with a known extrathoracic malignancy are classic for pulmonary metastases, rather than a solitary primary lung cancer."}
+    ]
+  }
+},
+{
+  id:'vascular', color:'#A13D63', name:'Pulmonary Vascular Disorders', sub:'Embolism, hypertension and oedema',
+  keypoints:[
+    "<b>Pulmonary embolism (PE)</b> most commonly arises from a <b>deep vein thrombosis (DVT)</b> of the lower limbs.",
+    "<b>Virchow's triad</b> — stasis, hypercoagulability, endothelial injury — underlies thrombus formation (immobilisation, surgery, malignancy, pregnancy, OCPs, inherited thrombophilias).",
+    "Small emboli are often clinically silent; medium emboli may cause <b>pulmonary infarction</b> (wedge-shaped, haemorrhagic, especially with pre-existing cardiopulmonary compromise).",
+    "A large or <b>saddle embolus</b> can cause sudden death from acute right heart strain (acute cor pulmonale).",
+    "<b>Pulmonary hypertension:</b> mean pulmonary arterial pressure >20 mmHg; primary/idiopathic (rare, BMPR2 mutations) vs secondary (COPD, ILD, recurrent PE, left heart disease, congenital shunts).",
+    "Pathology of pulmonary hypertension: medial hypertrophy of pulmonary arteries, intimal fibrosis, and — in severe/idiopathic disease — <b>plexiform lesions</b>.",
+    "<b>Cor pulmonale:</b> right ventricular hypertrophy/failure secondary to pulmonary hypertension from primary lung disease.",
+    "<b>Pulmonary oedema:</b> haemodynamic (left heart failure, ↑hydrostatic pressure) vs microvascular injury pattern (ARDS).",
+    "<b>ARDS:</b> acute diffuse alveolar damage with <b>hyaline membrane</b> formation; causes include sepsis, trauma, aspiration, severe infection."
+  ],
+  flashcards:[
+    {q:"Most common source of pulmonary emboli?", a:"Deep vein thrombosis (DVT) of the lower limbs"},
+    {q:"Three components of Virchow's triad?", a:"Stasis, hypercoagulability, endothelial injury"},
+    {q:"What can a large saddle embolus cause?", a:"Sudden death / acute cor pulmonale from acute right heart strain"},
+    {q:"Hallmark histological finding of ARDS / diffuse alveolar damage?", a:"Hyaline membranes lining the alveoli"},
+    {q:"What is right ventricular hypertrophy secondary to chronic lung disease called?", a:"Cor pulmonale"}
+  ],
+  mcqs:{
+    easy:[
+      {q:"The most common origin of pulmonary thromboemboli is:",
+       opts:["The right atrium","Deep veins of the lower limb","Pulmonary veins","Hepatic veins"], correct:1,
+       explain:"The vast majority of pulmonary emboli arise from deep venous thrombi in the lower extremities."},
+      {q:"Virchow's triad for thrombosis includes all of the following EXCEPT:",
+       opts:["Endothelial injury","Stasis of blood flow","Hypercoagulability","Increased fibrinolysis"], correct:3,
+       explain:"Increased fibrinolysis would oppose thrombosis, not promote it — it is not part of Virchow's triad."},
+      {q:"Plexiform lesions in the pulmonary vasculature are most characteristic of:",
+       opts:["Acute pulmonary embolism","Severe/idiopathic pulmonary arterial hypertension","Pulmonary oedema","Bronchopneumonia"], correct:1,
+       explain:"Plexiform lesions — complex vascular tufts within dilated small arteries — are a hallmark of severe pulmonary arterial hypertension."},
+      {q:"Right ventricular hypertrophy secondary to chronic lung disease is termed:",
+       opts:["Left heart failure","Cor pulmonale","Eisenmenger syndrome","Constrictive pericarditis"], correct:1,
+       explain:"Cor pulmonale is right ventricular enlargement/failure resulting from pulmonary hypertension driven by lung disease."},
+      {q:"The characteristic histological finding in ARDS (diffuse alveolar damage) is:",
+       opts:["Caseous necrosis","Hyaline membrane formation","Non-caseating granulomas","Curschmann spirals"], correct:1,
+       explain:"Diffuse alveolar damage in ARDS produces protein-rich hyaline membranes lining the alveolar walls."}
+    ],
+    challenging:[
+      {q:"A postoperative patient develops sudden dyspnoea, tachycardia and hypotension five days after hip surgery, with ECG showing right heart strain. The most likely diagnosis and immediate concern is:",
+       opts:["Myocardial infarction from coronary thrombosis","Acute pulmonary embolism with right ventricular strain","Aortic dissection","Simple pneumothorax"], correct:1,
+       explain:"Sudden dyspnoea, tachycardia, hypotension and right heart strain after a major immobilising surgery are classic for acute pulmonary embolism causing acute cor pulmonale."},
+      {q:"A patient with long-standing COPD develops right ventricular hypertrophy with elevated pulmonary artery pressure on echocardiography. The most likely underlying vascular mechanism is:",
+       opts:["Chronic hypoxic vasoconstriction and vascular remodelling","A primary idiopathic BMPR2 mutation","Left ventricular failure alone","Isolated pulmonary vein stenosis"], correct:0,
+       explain:"Chronic alveolar hypoxia in COPD drives sustained hypoxic pulmonary vasoconstriction and vascular remodelling, producing secondary pulmonary hypertension and eventual cor pulmonale."},
+      {q:"A critically ill patient has bilateral pulmonary infiltrates and hypoxaemia, but a normal pulmonary capillary wedge pressure. This is most consistent with:",
+       opts:["Cardiogenic pulmonary oedema from raised hydrostatic pressure","Non-cardiogenic oedema from increased capillary permeability","Pulmonary embolism","Simple pneumothorax"], correct:1,
+       explain:"A normal wedge pressure with bilateral infiltrates and hypoxaemia points away from a hydrostatic (cardiogenic) cause and toward increased-permeability oedema, as in ARDS."},
+      {q:"A small, sub-segmental pulmonary embolus in a patient with otherwise normal cardiopulmonary reserve is most likely to:",
+       opts:["Cause a large haemorrhagic wedge-shaped infarct","Resolve without infarction via dual blood supply","Cause sudden death","Immediately produce chronic thromboembolic hypertension"], correct:1,
+       explain:"Because the lung is supplied by both pulmonary and bronchial arteries, small emboli in patients with normal cardiopulmonary function often resolve without infarction; infarction is more likely when there is pre-existing vascular or cardiac compromise."},
+      {q:"Repeated, incompletely resolved pulmonary emboli over months to years can lead to which chronic vascular complication?",
+       opts:["Acute cor pulmonale only","Chronic thromboembolic pulmonary hypertension","Aortic aneurysm","Mitral stenosis"], correct:1,
+       explain:"Unresolved or recurrent thromboemboli can organise within the pulmonary arteries, progressively obstructing the vascular bed and causing chronic thromboembolic pulmonary hypertension."}
+    ]
+  }
+}
+];
+
+/* ===================== STATE ===================== */
+const STORE_KEY = 'resp_revision_progress_v2';
+let progress = loadProgress();
+let activeTopic = TOPICS[0].id;
+let activeLevel = {}; // per topic: 'easy' | 'challenging'
+TOPICS.forEach(t => activeLevel[t.id] = 'easy');
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(progress)); }catch(e){}
+}
+function blankLevel(){ return { answers:{}, score:0, best:0 }; }
+function getTopicProgress(id){
+  if(!progress[id]) progress[id] = { easy: blankLevel(), challenging: blankLevel() };
+  if(!progress[id].easy) progress[id].easy = blankLevel();
+  if(!progress[id].challenging) progress[id].challenging = blankLevel();
+  return progress[id];
+}
+
+/* ===================== RENDER: NAV + PROGRESS ===================== */
+function renderNav(){
+  const nav = document.getElementById('topic-nav');
+  nav.innerHTML = '';
+  TOPICS.forEach((t,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (t.id===activeTopic ? ' active':'');
+    btn.style.setProperty('--tcolor', t.color);
+    btn.innerHTML = '<span class="tnum">SPECIMEN ' + String(i+1).padStart(2,'0') + '</span><span class="tname">' + t.name + '</span>';
+    btn.onclick = function(){ activeTopic = t.id; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); };
+    nav.appendChild(btn);
+  });
+}
+
+function renderProgressStrip(){
+  const strip = document.getElementById('progress-strip');
+  strip.innerHTML = '';
+  TOPICS.forEach(t=>{
+    const p = getTopicProgress(t.id);
+    const eDone = Object.keys(p.easy.answers).length >= t.mcqs.easy.length;
+    const cDone = Object.keys(p.challenging.answers).length >= t.mcqs.challenging.length;
+    const chip = document.createElement('span');
+    chip.className = 'prog-chip' + ((eDone && cDone) ? ' done':'');
+    let label = t.name + ' · E ' + p.easy.score + '/' + t.mcqs.easy.length + ' · C ' + p.challenging.score + '/' + t.mcqs.challenging.length;
+    chip.textContent = label;
+    strip.appendChild(chip);
+  });
+}
+
+/* ===================== RENDER: MAIN PANEL ===================== */
+function renderAll(){
+  renderNav();
+  renderProgressStrip();
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  TOPICS.forEach(t=>{
+    const panel = document.createElement('section');
+    panel.className = 'panel' + (t.id===activeTopic ? ' active':'');
+    panel.style.setProperty('--tcolor', t.color);
+    panel.dataset.topic = t.id;
+    panel.innerHTML = buildPanelHTML(t);
+    main.appendChild(panel);
+  });
+  attachHandlers();
+}
+
+function buildPanelHTML(t){
+  const idx = TOPICS.findIndex(function(x){return x.id===t.id;})+1;
+  const kp = t.keypoints.map(function(k){return '<li>' + k + '</li>';}).join('');
+  const flash = t.flashcards.map(function(f,i){
+    return '<div class="flash" data-topic="' + t.id + '" data-idx="' + i + '">' +
+      '<div class="flash-inner">' +
+        '<div class="flash-face front"><div class="tag">Q · card ' + (i+1) + '</div><div>' + f.q + '</div><div class="flash-hint">tap to flip</div></div>' +
+        '<div class="flash-face back"><div class="tag">Answer</div><div>' + f.a + '</div></div>' +
+      '</div></div>';
+  }).join('');
+
+  const p = getTopicProgress(t.id);
+  const level = activeLevel[t.id];
+  const levelData = p[level];
+  const qset = t.mcqs[level];
+
+  const levelToggle =
+    '<div class="level-toggle">' +
+      '<button class="level-btn ' + (level==='easy'?'active':'') + '" data-leveltab="easy" data-topic="' + t.id + '"><span class="lv-tag">LEVEL 1</span>Easy</button>' +
+      '<button class="level-btn ' + (level==='challenging'?'active':'') + '" data-leveltab="challenging" data-topic="' + t.id + '"><span class="lv-tag">LEVEL 2</span>Challenging</button>' +
+    '</div>';
+
+  const mcqs = qset.map(function(m,i){
+    const answered = levelData.answers[i];
+    const lockedClass = answered!==undefined ? 'locked' : '';
+    const cardAnswered = answered!==undefined ? 'answered':'';
+    const opts = m.opts.map(function(o,oi){
+      let cls='opt';
+      if(answered!==undefined){
+        if(oi===m.correct) cls+=' correct';
+        else if(oi===answered) cls+=' wrong';
+        else cls+=' dim';
+      }
+      return '<div class="' + cls + '" data-topic="' + t.id + '" data-level="' + level + '" data-q="' + i + '" data-opt="' + oi + '">' +
+        '<span class="letter">' + String.fromCharCode(65+oi) + '</span><span>' + o + '</span></div>';
+    }).join('');
+    return '<div class="mcq-card ' + cardAnswered + '" id="mcq-' + t.id + '-' + level + '-' + i + '">' +
+      '<p class="mcq-q"><span class="qnum">Q' + (i+1) + '.</span>' + m.q + '</p>' +
+      '<div class="mcq-options ' + lockedClass + '">' + opts + '</div>' +
+      '<div class="explain ' + (answered!==undefined?'show':'') + '"><b>Explanation:</b> ' + m.explain + '</div>' +
+    '</div>';
+  }).join('');
+
+  const subLine = t.sub ? '<p class="topic-sub">' + t.sub + '</p>' : '';
+
+  return (
+    '<div class="topic-head"><span class="eyebrow">Specimen ' + String(idx).padStart(2,'0') + '</span><h2>' + t.name + '</h2></div>' +
+    subLine +
+    '<div class="block-label"><span class="num">1</span><h3>Key points</h3></div>' +
+    '<div class="keypoints"><ul>' + kp + '</ul></div>' +
+    '<div class="block-label"><span class="num">2</span><h3>Flashcards</h3><span class="count">' + t.flashcards.length + ' cards</span></div>' +
+    '<div class="flash-grid">' + flash + '</div>' +
+    '<div class="block-label"><span class="num">3</span><h3>Quiz</h3><span class="count">' + level + ' · ' + qset.length + ' questions</span></div>' +
+    levelToggle +
+    mcqs +
+    '<div class="score-bar">' +
+      '<span class="sc-label">SCORE — ' + t.name.toUpperCase() + ' (' + level.toUpperCase() + ')</span>' +
+      '<span class="sc-val">' + Object.keys(levelData.answers).length + '/' + qset.length + ' answered · ' + levelData.score + '/' + qset.length + ' correct</span>' +
+      '<button class="reset-btn" data-reset="' + t.id + '" data-resetlevel="' + level + '">Reset this level</button>' +
+    '</div>'
+  );
+}
+
+/* ===================== HANDLERS ===================== */
+function attachHandlers(){
+  document.querySelectorAll('.flash').forEach(function(el){
+    el.addEventListener('click', function(){ el.classList.toggle('flipped'); });
+  });
+
+  document.querySelectorAll('[data-leveltab]').forEach(function(el){
+    el.addEventListener('click', function(){
+      activeLevel[el.dataset.topic] = el.dataset.leveltab;
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('.opt').forEach(function(el){
+    el.addEventListener('click', function(){
+      const topicId = el.dataset.topic;
+      const level = el.dataset.level;
+      const qi = parseInt(el.dataset.q);
+      const oi = parseInt(el.dataset.opt);
+      const p = getTopicProgress(topicId);
+      const levelData = p[level];
+      if(levelData.answers[qi] !== undefined) return;
+      levelData.answers[qi] = oi;
+      const topic = TOPICS.find(function(x){return x.id===topicId;});
+      const qset = topic.mcqs[level];
+      let scoreCount = 0;
+      Object.keys(levelData.answers).forEach(function(k){
+        if(levelData.answers[k] === qset[k].correct) scoreCount++;
+      });
+      levelData.score = scoreCount;
+      if(Object.keys(levelData.answers).length === qset.length){
+        levelData.best = Math.max(levelData.best||0, levelData.score);
+      }
+      saveProgress();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-reset]').forEach(function(el){
+    el.addEventListener('click', function(){
+      const topicId = el.dataset.reset;
+      const level = el.dataset.resetlevel;
+      const p = getTopicProgress(topicId);
+      const prevBest = p[level].best || 0;
+      p[level] = blankLevel();
+      p[level].best = prevBest;
+      saveProgress();
+      renderAll();
+    });
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>
