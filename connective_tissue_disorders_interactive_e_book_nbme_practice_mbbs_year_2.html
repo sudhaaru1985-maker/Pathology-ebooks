@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connective Tissue Disorders | MBBS Year 2 | MAHSA University</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       Zero external dependencies for reliable offline/iFrame/LMS rendering.
+       ========================================================================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-50: #f0fdfa;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+
+      /* Distinct Accent Borders */
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-crimson: #dc2626;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER & STICKY PROGRESS BAR
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, #312e81 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(20, 184, 166, 0.55);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .app-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(220, 38, 38, 0.88);
+      border-color: #ef4444;
+    }
+
+    /* Sticky Progress Strip */
+    .sticky-progress {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.6rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .progress-track {
+      width: 130px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-600), var(--accent-indigo));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* =========================================================================
+       NAVIGATION TABS (Responsive)
+       ========================================================================= */
+    .app-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 265px 1fr;
+        align-items: start;
+      }
+    }
+
+    .nav-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 960px) {
+      .nav-panel {
+        flex-direction: column;
+        position: sticky;
+        top: 64px;
+        padding: 1rem;
+      }
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--navy-700);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+      color: var(--navy-900);
+    }
+
+    .nav-tab.active {
+      background: var(--teal-50);
+      color: #0f766e;
+      border-color: #99f6e4;
+      border-left: 4px solid var(--teal-600);
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .nav-tab.active .nav-num {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .nav-done {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--accent-emerald);
+      display: none;
+    }
+
+    .nav-tab.completed .nav-done {
+      display: inline;
+    }
+
+    /* =========================================================================
+       TAB SECTIONS & CARDS
+       ========================================================================= */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      font-size: 1.45rem;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-banner p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .card-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-grid.three-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-grid .card {
+      margin-bottom: 0;
+    }
+
+    /* Distinct Colored Borders */
+    .border-teal { border-left: 6px solid var(--accent-teal); }
+    .border-indigo { border-left: 6px solid var(--accent-indigo); }
+    .border-amber { border-left: 6px solid var(--accent-amber); }
+    .border-crimson { border-left: 6px solid var(--accent-crimson); }
+    .border-emerald { border-left: 6px solid var(--accent-emerald); }
+    .border-purple { border-left: 6px solid var(--accent-purple); }
+    .border-blue { border-left: 6px solid var(--accent-blue); }
+    .border-rose { border-left: 6px solid var(--accent-rose); }
+
+    .top-teal { border-top: 5px solid var(--accent-teal); }
+    .top-indigo { border-top: 5px solid var(--accent-indigo); }
+    .top-amber { border-top: 5px solid var(--accent-amber); }
+    .top-crimson { border-top: 5px solid var(--accent-crimson); }
+    .top-purple { border-top: 5px solid var(--accent-purple); }
+    .top-rose { border-top: 5px solid var(--accent-rose); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.55rem 0 0.85rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-indigo { background: #e0e7ff; color: #3730a3; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-crimson { background: #fee2e2; color: #991b1b; }
+    .pill-emerald { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-rose { background: #ffe4e6; color: #9f1239; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--navy-900);
+      margin-bottom: 0.3rem;
+    }
+
+    .card h4 {
+      font-size: 1rem;
+      color: var(--navy-800);
+      margin: 0.8rem 0 0.35rem;
+    }
+
+    .card ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .pearl-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+      color: #134e4a;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+      color: #7f1d1d;
+    }
+
+    .category-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-800);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 1.4rem 0 0.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    /* =========================================================================
+       TABLES & FILTERS
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--navy-700);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .filter-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    /* =========================================================================
+       PREVALENCE BARS (SLE Clinical Manifestations)
+       ========================================================================= */
+    .prev-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 48px;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    .prev-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prev-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-teal));
+    }
+
+    /* =========================================================================
+       SVG FIGURES & ANA GALLERY
+       ========================================================================= */
+    .ana-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .ana-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .ana-card svg {
+      display: block;
+      margin: 0 auto 0.5rem;
+      border-radius: 6px;
+    }
+
+    .ana-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.25rem;
+    }
+
+    .ana-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       ACCORDIONS / FLASHCARDS
+       ========================================================================= */
+    .accordion-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      background: #f8fafc;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-header:hover {
+      background: #f1f5f9;
+    }
+
+    .accordion-icon {
+      color: var(--teal-600);
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0.95rem 1.1rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.94rem;
+      background: #ffffff;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* Buttons */
+    .mark-complete-wrap {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      background: var(--teal-600);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #0f766e; }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--navy-900); }
+
+    /* =========================================================================
+       NBME MCQ CARDS
+       ========================================================================= */
+    .mcq-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mcq-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mcq-qnum {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-700);
+    }
+
+    .mcq-stem {
+      font-size: 1rem;
+      color: var(--navy-900);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.18s ease;
+    }
+
+    .mcq-option:hover:not(:disabled) {
+      border-color: var(--teal-500);
+      background: var(--teal-50);
+    }
+
+    .mcq-option:disabled { cursor: default; }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--navy-800);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .mcq-option.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #064e3b;
+      font-weight: 600;
+    }
+
+    .mcq-option.correct .opt-letter {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .mcq-option.incorrect {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
+    .mcq-option.incorrect .opt-letter {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .mcq-rationale {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy-800);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .mcq-rationale.show { display: block; }
+
+    .score-summary-card {
+      background: linear-gradient(135deg, var(--navy-900), #312e81);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .score-big {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0.4rem 0;
+    }
+
+    .mastery-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 0.6rem 0 1rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      margin-top: 2rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="brand-badge">MAHSA University &bull; MBBS Year 2 Pathology</span>
+        <h1 class="app-title">Connective Tissue Disorders</h1>
+        <p class="app-subtitle">MBBS Year 2 | MAHSA University | Robbins &amp; Cotran 10th Edition</p>
+      </div>
+      <button class="btn-reset" id="btnResetAll" type="button">Reset All Progress</button>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS BAR -->
+  <div class="sticky-progress">
+    <div class="progress-inner">
+      <div class="progress-group">
+        <span>Reading Progress:</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="readingProgressBar"></div>
+        </div>
+        <span id="readingProgressText">0 / 4 Sections</span>
+      </div>
+      <div class="progress-group">
+        <span>NBME Quiz Score:</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar"></div>
+        </div>
+        <span id="quizProgressText">0 / 12 Answered (0%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="app-shell">
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-panel" aria-label="E-book Sections">
+      <button class="nav-tab active" data-tab="tab-overview" type="button">
+        <span class="nav-num">1</span>
+        <span>Overview &amp; Matrix</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-sle" type="button">
+        <span class="nav-num">2</span>
+        <span>SLE (Lupus)</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-sjogren-ssc" type="button">
+        <span class="nav-num">3</span>
+        <span>Sj&ouml;gren &amp; Scleroderma</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-review" type="button">
+        <span class="nav-num">4</span>
+        <span>High-Yield Review</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-quiz" type="button">
+        <span class="nav-num">5</span>
+        <span>NBME-Style MCQs (12)</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+
+      <!-- =================================================================
+           TAB 1: OVERVIEW & COMPARISON MATRIX
+           ================================================================= -->
+      <section id="tab-overview" class="tab-section active">
+        <div class="section-banner top-teal">
+          <h2>1. Overview &amp; Comparison Matrix</h2>
+          <p>Systemic autoimmune connective tissue disorders (CTDs) share loss of self-tolerance, autoantibody production, and multi-organ injury. Compare <strong>SLE</strong>, <strong>Sj&ouml;gren syndrome</strong>, <strong>Systemic Sclerosis</strong>, and overlap/myopathy syndromes.</p>
+        </div>
+
+        <div class="card border-teal">
+          <h3>Desired Learning Outcomes</h3>
+          <ul>
+            <li>List the common connective tissue disorders.</li>
+            <li>Describe the <strong>etiopathogenesis</strong>, <strong>morphology</strong>, <strong>clinical features</strong>, <strong>laboratory diagnosis</strong>, and <strong>complications</strong> of:
+              <ul>
+                <li>Systemic lupus erythematosus (SLE)</li>
+                <li>Sj&ouml;gren syndrome</li>
+                <li>Systemic scleroderma (Systemic sclerosis)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card border-indigo">
+          <h3>Interactive CTD Comparison Matrix</h3>
+          <p style="font-size:0.92rem; color:var(--text-muted);">Filter by disorder to compare demographics, autoantibodies, hallmark features, histopathology, and major complications.</p>
+
+          <div class="filter-bar" id="ctdFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="sle" type="button">SLE</button>
+            <button class="filter-btn" data-filter="sjogren" type="button">Sj&ouml;gren</button>
+            <button class="filter-btn" data-filter="ssc" type="button">Systemic Sclerosis</button>
+            <button class="filter-btn" data-filter="other" type="button">Other CTDs</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="ctdTable">
+              <thead>
+                <tr>
+                  <th>Disorder</th>
+                  <th>Demographics / F:M</th>
+                  <th>Key Autoantibodies</th>
+                  <th>Hallmark Clinical Features</th>
+                  <th>Histopathology</th>
+                  <th>Major Complications</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="sle">
+                  <td><strong>Systemic Lupus Erythematosus (SLE)</strong></td>
+                  <td>Females 20–40 yrs</td>
+                  <td>ANA (95–100%), <strong>anti-dsDNA</strong>, <strong>anti-Sm</strong>, anti-histone (drug-induced), anti-Ro, anti-PL</td>
+                  <td>Malar butterfly rash, photosensitivity, nonerosive arthritis, serositis, lupus nephritis, cytopenias</td>
+                  <td>Interface dermatitis (DEJ granular IgG/C3 band), LE bodies, glomerulonephritis (Classes I–V)</td>
+                  <td>Renal failure, infection, CAD, diffuse CNS lupus</td>
+                </tr>
+                <tr data-cat="sjogren">
+                  <td><strong>Sj&ouml;gren Syndrome</strong></td>
+                  <td>90% women, 50–60 yrs (<strong>F:M = 9:1</strong>)</td>
+                  <td><strong>Anti-SSA (Ro)</strong> &amp; <strong>anti-SSB (La)</strong> (~90%), ANA (50–80%), RF (75%)</td>
+                  <td>Sicca complex: xerophthalmia, xerostomia, parotid enlargement (50%), poor dentition, corneal ulcers</td>
+                  <td>Lip/salivary gland biopsy: intense lymphocytic infiltrate + acinar atrophy</td>
+                  <td><strong>40-fold increased risk of lymphoma</strong></td>
+                </tr>
+                <tr data-cat="ssc">
+                  <td><strong>Diffuse Systemic Sclerosis</strong></td>
+                  <td>Women 50–60 yrs (<strong>F:M = 3:1</strong>)</td>
+                  <td><strong>Anti-Scl-70</strong> (DNA topoisomerase I, 28–70%), RNA pol III (15–20%)</td>
+                  <td>Widespread skin fibrosis, rapid visceral progression (lung, GI, heart, kidney)</td>
+                  <td>Thickened/packed dermal collagen bundles, obliterative vasculopathy, intimal thickening</td>
+                  <td>Interstitial lung fibrosis, pulmonary hypertension, renal crisis</td>
+                </tr>
+                <tr data-cat="ssc">
+                  <td><strong>Limited Systemic Sclerosis (CREST)</strong></td>
+                  <td>Women 50–60 yrs (F:M = 3:1)</td>
+                  <td><strong>Anti-centromere</strong> (22–36% overall; <strong>96% in CREST</strong>)</td>
+                  <td>Skin limited to fingers/forearms/face; <strong>C</strong>alcinosis, <strong>R</strong>aynaud, <strong>E</strong>sophageal dysmotility, <strong>S</strong>clerodactyly, <strong>T</strong>elangiectasia</td>
+                  <td>Late visceral fibrosis; digital ischemic changes &amp; microvascular narrowing</td>
+                  <td>Pulmonary hypertension, ischemic digital loss</td>
+                </tr>
+                <tr data-cat="other">
+                  <td><strong>Inflammatory Myopathies</strong><br><small>(Dermatomyositis, Polymyositis, IBM)</small></td>
+                  <td><strong>F:M = 2:1</strong></td>
+                  <td>Various myositis-associated antibodies</td>
+                  <td>Proximal muscle weakness; skin rash in dermatomyositis</td>
+                  <td>Inflammatory myositis &amp; myofiber injury</td>
+                  <td><strong>Internal malignancy</strong> (especially in males)</td>
+                </tr>
+                <tr data-cat="other">
+                  <td><strong>Mixed Connective Tissue Disease (MCTD)</strong></td>
+                  <td>Adult females</td>
+                  <td><strong>Anti-U1 RNP</strong></td>
+                  <td>Overlap of SLE + inflammatory myopathy + scleroderma</td>
+                  <td>Mixed/overlapping vascular and inflammatory changes</td>
+                  <td>Little renal disease; <strong>excellent response to steroids</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing the CTD Overview &amp; Matrix?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-overview" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-sle" type="button">Next: SLE (Lupus) &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: SYSTEMIC LUPUS ERYTHEMATOSUS (SLE)
+           ================================================================= -->
+      <section id="tab-sle" class="tab-section">
+        <div class="section-banner top-crimson">
+          <h2>2. Systemic Lupus Erythematosus (SLE)</h2>
+          <p>Multisystem autoimmune disease commonly affecting <strong>females aged 20–40 years</strong>, characterized by a vast array of autoantibodies (especially ANAs) and immune complex–mediated injury.</p>
+        </div>
+
+        <!-- ETIOPATHOGENESIS -->
+        <div class="card border-crimson">
+          <h3>Etiopathogenesis of SLE (Prototypical Type III + Type II Hypersensitivity)</h3>
+          <div class="card-grid two-col" style="margin-top:0.5rem; margin-bottom:0.5rem;">
+            <div>
+              <ul>
+                <li><strong>Genetic susceptibility:</strong> Increased risk in family members &amp; identical twins; <strong>MHC class II DQ</strong>; complement deficiencies (<strong>C2, C4, C1q</strong>).</li>
+                <li><strong>Environmental triggers:</strong> UV light, sex hormones, drugs (<strong>hydralazine, procainamide, D-penicillamine</strong>).</li>
+                <li><strong>Type III hypersensitivity:</strong> CD4+ T-cell–driven B-cell activation &rarr; IgG autoantibodies &rarr; large circulating <strong>immune complexes</strong> deposit in glomeruli &amp; small blood vessels.</li>
+                <li><strong>Type II hypersensitivity:</strong> Autoantibodies bind directly to RBCs, WBCs, and platelets &rarr; opsonization &amp; phagocytosis &rarr; <strong>cytopenias</strong>.</li>
+              </ul>
+            </div>
+            <!-- Inline SVG Pathogenesis Flow -->
+            <div style="text-align:center;">
+              <svg viewBox="0 0 320 175" width="320" height="175" aria-label="SLE Pathogenesis flow diagram">
+                <rect x="10" y="8" width="142" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="81" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Genetic Risk</text>
+                <text x="81" y="42" text-anchor="middle" font-size="9" fill="#7f1d1d">MHC II DQ &bull; C1q/C2/C4</text>
+
+                <rect x="168" y="8" width="142" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="239" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Environmental Triggers</text>
+                <text x="239" y="42" text-anchor="middle" font-size="9" fill="#78350f">UV &bull; Estrogen &bull; Drugs</text>
+
+                <line x1="81" y1="52" x2="140" y2="72" stroke="#334155" stroke-width="1.8"/>
+                <line x1="239" y1="52" x2="180" y2="72" stroke="#334155" stroke-width="1.8"/>
+
+                <rect x="45" y="72" width="230" height="36" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+                <text x="160" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">CD4+ T cells &rarr; B cells &rarr; IgG Autoantibodies</text>
+
+                <line x1="115" y1="108" x2="82" y2="124" stroke="#334155" stroke-width="1.8"/>
+                <line x1="205" y1="108" x2="238" y2="124" stroke="#334155" stroke-width="1.8"/>
+
+                <rect x="10" y="124" width="142" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+                <text x="81" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#115e59">Type III: Immune Complexes</text>
+                <text x="81" y="158" text-anchor="middle" font-size="9" fill="#134e4a">Nephritis, vasculitis, skin</text>
+
+                <rect x="168" y="124" width="142" height="44" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+                <text x="239" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">Type II: Anti-cell Abs</text>
+                <text x="239" y="158" text-anchor="middle" font-size="9" fill="#4c1d95">Anemia, leuko-/thrombocytopenia</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- REVISED CLASSIFICATION CRITERIA -->
+        <div class="card border-indigo">
+          <h3>Revised Classification Criteria for SLE</h3>
+          <div class="pearl-box" style="margin-top:0.25rem; margin-bottom:0.85rem;">
+            <strong>Classification Rule:</strong> &ge;4 clinical and immunologic criteria present at any time (not necessarily concurrently), including <strong>at least 1 clinical</strong> and <strong>1 immunologic</strong> criterion.
+          </div>
+          <div class="card-grid two-col" style="margin-bottom:0;">
+            <div>
+              <h4>Clinical Criteria (11)</h4>
+              <ul>
+                <li><strong>Acute cutaneous:</strong> Malar "butterfly" rash, photosensitivity</li>
+                <li><strong>Chronic cutaneous:</strong> Discoid rash (keratotic scaling, follicular plugging)</li>
+                <li><strong>Nonscarring alopecia</strong></li>
+                <li><strong>Oral or nasal ulcers</strong> (usually painless)</li>
+                <li><strong>Joint disease:</strong> Nonerosive synovitis (&ge;2 peripheral joints)</li>
+                <li><strong>Serositis:</strong> Pleuritis or pericarditis</li>
+                <li><strong>Renal:</strong> Proteinuria &gt;0.5 g/24 h or RBC casts</li>
+                <li><strong>Neurologic:</strong> Seizures, psychosis, myelitis, neuropathy</li>
+                <li><strong>Hemolytic anemia</strong></li>
+                <li><strong>Leukopenia</strong> (&lt;4.0&times;10<sup>9</sup>/L) or <strong>lymphopenia</strong> (&lt;1.5&times;10<sup>9</sup>/L)</li>
+                <li><strong>Thrombocytopenia</strong> (&lt;100&times;10<sup>9</sup>/L)</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Immunologic Criteria (6)</h4>
+              <ul>
+                <li><strong>ANA:</strong> Abnormal titer by immunofluorescence</li>
+                <li><strong>Anti-dsDNA antibody:</strong> Abnormal titer (specific; active nephritis)</li>
+                <li><strong>Anti-Sm antibody:</strong> Specific for SLE</li>
+                <li><strong>Antiphospholipid antibodies:</strong> IgG/IgM anti-cardiolipin, lupus anticoagulant, or <strong>false-positive syphilis test</strong> (&ge;6 mo, negative treponemal test)</li>
+                <li><strong>Low complement:</strong> Low C3, C4, or CH50</li>
+                <li><strong>Direct Coombs test:</strong> Positive in absence of overt hemolytic anemia</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANA IMMUNOFLUORESCENCE GALLERY (INLINE SVGs) -->
+        <div class="card border-teal">
+          <h3>Autoantibodies &amp; ANA Immunofluorescence (IF) Gallery</h3>
+          <p style="font-size:0.92rem; color:var(--text-muted);">Indirect immunofluorescence identifies generic ANAs; the fluorescence pattern suggests the target antigen.</p>
+
+          <div class="ana-grid">
+            <!-- Homogeneous -->
+            <div class="ana-card">
+              <svg viewBox="0 0 110 85" width="110" height="85" aria-label="Homogeneous ANA pattern">
+                <rect width="110" height="85" rx="6" fill="#052e16"/>
+                <circle cx="32" cy="30" r="14" fill="#22c55e" opacity="0.88"/>
+                <circle cx="75" cy="28" r="15" fill="#22c55e" opacity="0.9"/>
+                <circle cx="52" cy="60" r="15" fill="#22c55e" opacity="0.86"/>
+              </svg>
+              <div class="ana-title">Homogeneous / Diffuse</div>
+              <div class="ana-desc"><strong>dsDNA, nucleosomes, histones</strong>. Common in SLE &amp; <strong>drug-induced SLE</strong>.</div>
+            </div>
+            <!-- Rim / Peripheral -->
+            <div class="ana-card">
+              <svg viewBox="0 0 110 85" width="110" height="85" aria-label="Rim peripheral ANA pattern">
+                <rect width="110" height="85" rx="6" fill="#052e16"/>
+                <circle cx="32" cy="30" r="14" fill="#064e3b" stroke="#4ade80" stroke-width="3.5"/>
+                <circle cx="75" cy="28" r="15" fill="#064e3b" stroke="#4ade80" stroke-width="3.5"/>
+                <circle cx="52" cy="60" r="15" fill="#064e3b" stroke="#4ade80" stroke-width="3.5"/>
+              </svg>
+              <div class="ana-title">Rim / Peripheral</div>
+              <div class="ana-desc"><strong>Anti-dsDNA</strong>. Highly specific for SLE; <strong>active renal disease</strong>.</div>
+            </div>
+            <!-- Speckled -->
+            <div class="ana-card">
+              <svg viewBox="0 0 110 85" width="110" height="85" aria-label="Speckled ANA pattern">
+                <rect width="110" height="85" rx="6" fill="#052e16"/>
+                <circle cx="32" cy="30" r="14" fill="#064e3b" stroke="#22c55e" stroke-width="1"/>
+                <circle cx="28" cy="26" r="1.8" fill="#4ade80"/><circle cx="36" cy="28" r="1.8" fill="#4ade80"/>
+                <circle cx="30" cy="35" r="1.8" fill="#4ade80"/><circle cx="38" cy="34" r="1.5" fill="#4ade80"/>
+                <circle cx="75" cy="28" r="15" fill="#064e3b" stroke="#22c55e" stroke-width="1"/>
+                <circle cx="70" cy="23" r="1.8" fill="#4ade80"/><circle cx="79" cy="26" r="1.8" fill="#4ade80"/>
+                <circle cx="73" cy="33" r="1.8" fill="#4ade80"/><circle cx="81" cy="34" r="1.6" fill="#4ade80"/>
+                <circle cx="52" cy="60" r="15" fill="#064e3b" stroke="#22c55e" stroke-width="1"/>
+                <circle cx="46" cy="56" r="1.8" fill="#4ade80"/><circle cx="55" cy="54" r="1.8" fill="#4ade80"/>
+                <circle cx="50" cy="65" r="1.8" fill="#4ade80"/><circle cx="59" cy="62" r="1.6" fill="#4ade80"/>
+              </svg>
+              <div class="ana-title">Speckled</div>
+              <div class="ana-desc"><strong>Anti-Sm &amp; RNPs</strong>. Seen in SLE, MCTD, Sj&ouml;gren.</div>
+            </div>
+            <!-- Centromere -->
+            <div class="ana-card">
+              <svg viewBox="0 0 110 85" width="110" height="85" aria-label="Centromere ANA pattern">
+                <rect width="110" height="85" rx="6" fill="#052e16"/>
+                <circle cx="32" cy="30" r="14" fill="#064e3b" opacity="0.5"/>
+                <circle cx="27" cy="25" r="2.2" fill="#86efac"/><circle cx="35" cy="29" r="2.2" fill="#86efac"/>
+                <circle cx="29" cy="36" r="2.2" fill="#86efac"/>
+                <circle cx="75" cy="28" r="15" fill="#064e3b" opacity="0.5"/>
+                <circle cx="71" cy="23" r="2.2" fill="#86efac"/><circle cx="80" cy="29" r="2.2" fill="#86efac"/>
+                <circle cx="72" cy="35" r="2.2" fill="#86efac"/>
+                <circle cx="52" cy="60" r="15" fill="#064e3b" opacity="0.5"/>
+                <circle cx="47" cy="55" r="2.2" fill="#86efac"/><circle cx="57" cy="63" r="2.2" fill="#86efac"/>
+                <circle cx="50" cy="66" r="2.2" fill="#86efac"/>
+              </svg>
+              <div class="ana-title">Centromere</div>
+              <div class="ana-desc"><strong>Anti-centromere</strong>. <strong>Limited SSc (CREST)</strong> &amp; some Sj&ouml;gren.</div>
+            </div>
+            <!-- Nucleolar -->
+            <div class="ana-card">
+              <svg viewBox="0 0 110 85" width="110" height="85" aria-label="Nucleolar ANA pattern">
+                <rect width="110" height="85" rx="6" fill="#052e16"/>
+                <circle cx="32" cy="30" r="14" fill="#064e3b" opacity="0.45"/>
+                <circle cx="32" cy="30" r="5" fill="#4ade80"/>
+                <circle cx="75" cy="28" r="15" fill="#064e3b" opacity="0.45"/>
+                <circle cx="75" cy="28" r="5.5" fill="#4ade80"/>
+                <circle cx="52" cy="60" r="15" fill="#064e3b" opacity="0.45"/>
+                <circle cx="52" cy="60" r="5.2" fill="#4ade80"/>
+              </svg>
+              <div class="ana-title">Nucleolar</div>
+              <div class="ana-desc"><strong>Nucleolar proteins</strong>. Typical of <strong>systemic sclerosis</strong>.</div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:1rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Autoantibody Specificity</th>
+                  <th>% Positive in SLE</th>
+                  <th>Key Disease Association</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Generic ANAs</strong></td><td>95–100%</td><td>Sensitive screening; NOT specific (seen in other CTDs)</td></tr>
+                <tr><td><strong>Double-stranded DNA (dsDNA)</strong></td><td>40–60%</td><td><strong>Specific for SLE</strong>; active <strong>nephritis</strong></td></tr>
+                <tr><td><strong>Smith (Sm) antigen</strong></td><td>20–30%</td><td><strong>Highly specific for SLE</strong> (core protein of small RNP)</td></tr>
+                <tr><td><strong>U1-RNP</strong></td><td>30–40%</td><td>SLE &amp; MCTD</td></tr>
+                <tr><td><strong>Ro (SS-A) nucleoprotein</strong></td><td>30–50%</td><td><strong>Congenital heart block; neonatal lupus</strong></td></tr>
+                <tr><td><strong>Antiphospholipid (anti-PL)</strong></td><td>30–40%</td><td>Antiphospholipid syndrome (~10% of SLE patients)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PREVALENCE + MORPHOLOGY -->
+        <div class="card-grid two-col">
+          <div class="card border-blue">
+            <h3>Clinical Manifestations (Prevalence %)</h3>
+            <div class="prev-row"><span>Hematologic</span><div class="prev-track"><div class="prev-bar" style="width:100%"></div></div><strong>100%</strong></div>
+            <div class="prev-row"><span>Arthritis</span><div class="prev-track"><div class="prev-bar" style="width:90%"></div></div><strong>90%</strong></div>
+            <div class="prev-row"><span>Skin</span><div class="prev-track"><div class="prev-bar" style="width:85%"></div></div><strong>85%</strong></div>
+            <div class="prev-row"><span>Fever</span><div class="prev-track"><div class="prev-bar" style="width:83%"></div></div><strong>83%</strong></div>
+            <div class="prev-row"><span>Fatigue</span><div class="prev-track"><div class="prev-bar" style="width:81%"></div></div><strong>81%</strong></div>
+            <div class="prev-row"><span>Weight loss</span><div class="prev-track"><div class="prev-bar" style="width:63%"></div></div><strong>63%</strong></div>
+            <div class="prev-row"><span>Renal</span><div class="prev-track"><div class="prev-bar" style="width:50%"></div></div><strong>50%</strong></div>
+            <div class="prev-row"><span>CNS</span><div class="prev-track"><div class="prev-bar" style="width:50%"></div></div><strong>50%</strong></div>
+            <div class="prev-row"><span>Pleuritis</span><div class="prev-track"><div class="prev-bar" style="width:46%"></div></div><strong>46%</strong></div>
+            <div class="prev-row"><span>Myalgia</span><div class="prev-track"><div class="prev-bar" style="width:33%"></div></div><strong>33%</strong></div>
+            <div class="prev-row"><span>Pericarditis</span><div class="prev-track"><div class="prev-bar" style="width:25%"></div></div><strong>25%</strong></div>
+            <div class="prev-row"><span>GI</span><div class="prev-track"><div class="prev-bar" style="width:21%"></div></div><strong>21%</strong></div>
+            <div class="prev-row"><span>Raynaud</span><div class="prev-track"><div class="prev-bar" style="width:20%"></div></div><strong>20%</strong></div>
+            <div class="prev-row"><span>Ocular</span><div class="prev-track"><div class="prev-bar" style="width:15%"></div></div><strong>15%</strong></div>
+            <div class="prev-row"><span>Peripheral neuropathy</span><div class="prev-track"><div class="prev-bar" style="width:14%"></div></div><strong>14%</strong></div>
+          </div>
+
+          <div class="card border-purple">
+            <h3>Morphology &amp; WHO Lupus Nephritis</h3>
+            <ul>
+              <li><strong>LE bodies (hematoxylin bodies):</strong> Damaged cell nuclei that react with ANAs and become homogeneous.</li>
+              <li><strong>LE cells:</strong> A neutrophil or macrophage that has engulfed a denatured nucleus (historic test; occasionally seen in pleural/pericardial effusions).</li>
+              <li><strong>Lupus dermatitis:</strong> Interface dermatitis with vacuolar degeneration of basal cells. IF shows <strong>granular IgG, IgA, IgM, C3, and C1q</strong> along the basement membrane (lupus band).</li>
+            </ul>
+            <h4>WHO Classification of Lupus Glomerulonephritis</h4>
+            <ul>
+              <li><strong>Class I:</strong> Minimal or no detectable abnormality</li>
+              <li><strong>Class II:</strong> Mesangial lupus GN</li>
+              <li><strong>Class III:</strong> Focal proliferative GN</li>
+              <li><strong>Class IV:</strong> Diffuse proliferative GN</li>
+              <li><strong>Class V:</strong> Membranous GN</li>
+            </ul>
+            <div class="warning-box">
+              <strong>Course &amp; Causes of Death:</strong> Flare-ups and remissions; <strong>90% 5-year</strong> and <strong>80% 10-year</strong> survival. Main causes of death: <strong>renal failure, infection, CAD, diffuse CNS involvement</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing SLE?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-sle" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-sjogren-ssc" type="button">Next: Sj&ouml;gren &amp; Scleroderma &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: SJÖGREN SYNDROME, SYSTEMIC SCLEROSIS & OTHER CTDs
+           ================================================================= -->
+      <section id="tab-sjogren-ssc" class="tab-section">
+        <div class="section-banner top-purple">
+          <h2>3. Sj&ouml;gren Syndrome, Systemic Sclerosis &amp; Other CTDs</h2>
+          <p>Focus on target organs, signature autoantibodies, classic tissue fibrosis, and major long-term complications.</p>
+        </div>
+
+        <!-- SJÖGREN SYNDROME -->
+        <div class="card border-purple">
+          <h3>Sj&ouml;gren Syndrome (Sicca Syndrome)</h3>
+          <div class="badge-row">
+            <span class="pill pill-purple">90% Women &bull; 50–60 yrs (F:M = 9:1)</span>
+            <span class="pill pill-teal">Anti-SSA (Ro) &amp; Anti-SSB (La) ~90%</span>
+            <span class="pill pill-crimson">40&times; Lymphoma Risk</span>
+          </div>
+          <ul>
+            <li><strong>Definition:</strong> Chronic autoimmune destruction of lacrimal &amp; salivary glands &rarr; <strong>dry eyes (keratoconjunctivitis sicca)</strong> and <strong>dry mouth (xerostomia)</strong>. Occurs as <em>primary</em> (isolated sicca syndrome) or <em>secondary</em> (with another autoimmune disease).</li>
+            <li><strong>Etiopathogenesis:</strong> Viral trigger (EBV, HTLV-1, HCV); linkage to <strong>HLA-B8, DRw52, DR3, DQA1, DQB1</strong>. CD4+ T-cell mediated; possible autoantigen is <strong>alpha-fodrin</strong>.</li>
+            <li><strong>Lab Diagnosis:</strong> ANA (50–80%), RF (75%), <strong>anti-SSA (Ro) &amp; anti-SSB (La) (~90%)</strong>.</li>
+            <li><strong>Morphology:</strong> Lip/salivary gland biopsy shows <strong>intense lymphocytic infiltrate</strong> and subsequent <strong>acinar atrophy</strong>.</li>
+            <li><strong>Clinical Features:</strong> Glandular (xerophthalmia, xerostomia, poor dentition, corneal ulcers, dry nose, epistaxis, dysphagia, <strong>parotid enlargement in 50%</strong>) and extraglandular (nonerosive arthritis, interstitial pneumonia, liver involvement, interstitial nephritis, Raynaud phenomenon).</li>
+          </ul>
+        </div>
+
+        <!-- SYSTEMIC SCLEROSIS (SCLERODERMA) -->
+        <div class="card border-rose">
+          <h3>Systemic Sclerosis (Scleroderma)</h3>
+          <div class="badge-row">
+            <span class="pill pill-rose">Women 50–60 yrs (F:M = 3:1)</span>
+            <span class="pill pill-indigo">Diffuse: Anti-Scl-70</span>
+            <span class="pill pill-emerald">Limited/CREST: Anti-Centromere (96%)</span>
+          </div>
+          <div class="card-grid two-col" style="margin-top:0.5rem; margin-bottom:0;">
+            <div>
+              <h4>Two Major Subtypes</h4>
+              <ul>
+                <li><strong>Diffuse Scleroderma:</strong> Widespread skin involvement with <strong>rapid progression to viscera</strong> (lung, GI, heart, kidneys). <strong>Anti-Scl-70 (DNA topoisomerase I)</strong> positive in 28–70%.</li>
+                <li><strong>Limited Scleroderma:</strong> Skin limited to fingers, forearms, and face with <strong>late visceral involvement</strong>. <strong>Anti-centromere</strong> positive in 22–36% (<strong>96% in CREST</strong>).</li>
+                <li><strong>CREST Syndrome:</strong> <strong>C</strong>alcinosis cutis, <strong>R</strong>aynaud phenomenon, <strong>E</strong>sophageal dysmotility, <strong>S</strong>clerodactyly, <strong>T</strong>elangiectasia.</li>
+                <li><strong>RNA Polymerase III (15–20%):</strong> Acute onset, <strong>scleroderma renal crisis</strong>, cancer risk.</li>
+              </ul>
+              <h4>Morphology</h4>
+              <ul>
+                <li>Skin: <strong>Thickened, packed collagen bundles</strong> in dermis; claw-like hand; microstomia.</li>
+                <li>GI/Lung/Kidney: Esophageal fibrosis &amp; immotility; interstitial lung fibrosis &amp; pulmonary hypertension; fibroelastic intimal thickening of renal vessels.</li>
+              </ul>
+            </div>
+            <!-- Inline SVG Pathogenesis Flow for Scleroderma -->
+            <div style="text-align:center;">
+              <svg viewBox="0 0 300 205" width="300" height="205" aria-label="Systemic Sclerosis pathogenesis flow">
+                <rect x="20" y="6" width="120" height="36" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+                <text x="80" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">T-cell Activation</text>
+
+                <rect x="160" y="6" width="120" height="36" rx="7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+                <text x="220" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Endothelial Injury</text>
+
+                <line x1="80" y1="42" x2="80" y2="62" stroke="#334155" stroke-width="1.6"/>
+                <line x1="220" y1="42" x2="220" y2="62" stroke="#334155" stroke-width="1.6"/>
+
+                <rect x="12" y="62" width="142" height="44" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                <text x="83" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">IL-1, IL-13, PDGF,</text>
+                <text x="83" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">FGF, TGF-&beta;</text>
+
+                <rect x="164" y="62" width="124" height="44" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>
+                <text x="226" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">Platelet Activation</text>
+                <text x="226" y="94" text-anchor="middle" font-size="9" fill="#3730a3">Vessel Narrowing</text>
+
+                <line x1="83" y1="106" x2="83" y2="124" stroke="#334155" stroke-width="1.6"/>
+                <line x1="226" y1="106" x2="226" y2="124" stroke="#334155" stroke-width="1.6"/>
+
+                <rect x="12" y="124" width="142" height="32" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+                <text x="83" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#115e59">Fibroblast Activation</text>
+
+                <rect x="164" y="124" width="124" height="32" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+                <text x="226" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Ischemic Injury</text>
+
+                <line x1="83" y1="156" x2="140" y2="170" stroke="#334155" stroke-width="1.6"/>
+                <line x1="226" y1="156" x2="160" y2="170" stroke="#334155" stroke-width="1.6"/>
+
+                <rect x="85" y="170" width="130" height="30" rx="8" fill="#dc2626"/>
+                <text x="150" y="189" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">FIBROSIS</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- OTHER AI DISEASES -->
+        <div class="card-grid two-col">
+          <div class="card border-amber">
+            <h3>Inflammatory Myopathies</h3>
+            <ul>
+              <li><strong>F:M ratio:</strong> 2:1</li>
+              <li><strong>Subtypes:</strong> Dermatomyositis, Polymyositis, Inclusion body myositis.</li>
+              <li><strong>Key Association:</strong> Associated with <strong>internal malignancy</strong> (especially in males).</li>
+            </ul>
+          </div>
+          <div class="card border-emerald">
+            <h3>Mixed Connective Tissue Disease (MCTD)</h3>
+            <ul>
+              <li><strong>Overlap features:</strong> SLE + inflammatory myopathy + scleroderma.</li>
+              <li><strong>Signature antibody:</strong> <strong>Anti-U1 RNP</strong> (ribonucleoprotein).</li>
+              <li><strong>Prognosis:</strong> Little renal disease and <strong>excellent response to steroids</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing Sj&ouml;gren, Scleroderma &amp; Other CTDs?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-sjogren-ssc" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-review" type="button">Next: High-Yield Review &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: HIGH-YIELD RAPID REVIEW
+           ================================================================= -->
+      <section id="tab-review" class="tab-section">
+        <div class="section-banner top-amber">
+          <h2>4. High-Yield Rapid Review</h2>
+          <p>Tap any flashcard to reveal the key autoantibody, morphology, or complication association.</p>
+        </div>
+
+        <div class="card border-amber">
+          <h3>Interactive High-Yield Flashcards</h3>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-dsDNA antibody</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Highly specific for <strong>SLE</strong> (40–60%); rim/peripheral or homogeneous IF pattern; associated with <strong>active renal disease (lupus nephritis)</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-Sm (Smith) antibody</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Highly specific / diagnostic for SLE</strong> (20–30%); speckled IF pattern; targets core protein of small RNP particles.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-histone antibody</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Homogeneous/diffuse IF pattern; classically seen in <strong>drug-induced SLE</strong> (hydralazine, procainamide, D-penicillamine).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-Ro (SSA) &amp; Anti-La (SSB)</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Characteristic of <strong>Sj&ouml;gren syndrome</strong> (~90%); in SLE (anti-Ro 30–50%), associated with <strong>neonatal lupus &amp; congenital heart block</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-Scl-70 (DNA topoisomerase I)</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Specific for <strong>diffuse systemic sclerosis</strong> (28–70%); associated with widespread skin &amp; interstitial lung disease.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-centromere antibody</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Characteristic of <strong>limited systemic sclerosis</strong> (22–36%) and <strong>96% specific for CREST syndrome</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-RNA polymerase III</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Seen in 15–20% of systemic sclerosis; associated with acute onset, <strong>scleroderma renal crisis</strong>, and cancer.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Anti-U1 RNP</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Diagnostic hallmark of <strong>Mixed Connective Tissue Disease (MCTD)</strong> — little renal disease &amp; excellent response to steroids.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>LE cell / LE body</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Denatured nucleus reacting with ANAs (LE body / hematoxylin body) engulfed by a neutrophil/macrophage (<strong>LE cell</strong>).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>40&times; increased risk of lymphoma</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Classic major long-term complication of <strong>Sj&ouml;gren syndrome</strong>.</div></div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Ready for the 12 NBME-style clinical vignettes?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-review" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-quiz" type="button">Start NBME Quiz &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 5: 12 NBME-STYLE CLINICAL VIGNETTE MCQS
+           ================================================================= -->
+      <section id="tab-quiz" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>5. NBME-Style Clinical Vignette MCQs (12 Questions)</h2>
+          <p>Single-best-answer vignettes anchored in Robbins &amp; Cotran 10th Edition. Instant feedback with detailed rationales and automatic progress saving.</p>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="score-summary-card">
+          <div style="text-transform:uppercase; letter-spacing:0.08em; font-size:0.85rem; color:#99f6e4; font-weight:700;">Final Performance Summary</div>
+          <div class="score-big" id="finalScoreText">0 / 12</div>
+          <div id="finalPercentText" style="font-size:1.1rem; color:#e2e8f0;">0% Accuracy</div>
+          <div class="mastery-badge" id="masteryBadge">Answer questions above to track your mastery</div>
+          <div>
+            <button class="btn-reset" id="btnResetQuiz" type="button" style="background:rgba(255,255,255,0.2);">Reset Quiz Only</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <strong>MAHSA University &bull; Faculty of Medicine (MBBS Year 2 Pathology)</strong><br>
+    Source: <em>Robbins &amp; Cotran Pathologic Basis of Disease (10th Edition)</em>. Offline-ready single-file HTML.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage wrapper with in-memory fallback
+      const mem = {};
+      const Storage = {
+        get(k) {
+          try { return window.localStorage.getItem(k); }
+          catch (e) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }
+        },
+        set(k, v) {
+          try { window.localStorage.setItem(k, v); }
+          catch (e) { mem[k] = v; }
+        },
+        remove(k) {
+          try { window.localStorage.removeItem(k); }
+          catch (e) { delete mem[k]; }
+        }
+      };
+
+      const KEY_SEC = 'mahsa_ctd_sections_v1';
+      const KEY_ANS = 'mahsa_ctd_answers_v1';
+      let completedSections = [];
+      let userAnswers = {};
+
+      try {
+        completedSections = JSON.parse(Storage.get(KEY_SEC) || '[]');
+        userAnswers = JSON.parse(Storage.get(KEY_ANS) || '{}');
+      } catch (e) {
+        completedSections = [];
+        userAnswers = {};
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._tm);
+        showToast._tm = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      // 12 NBME-Style Vignettes
+      const QUESTIONS = [
+        {
+          id: 1, border: 'border-crimson', topic: 'SLE Diagnostic Criteria',
+          stem: 'A 26-year-old woman presents with a 2-month history of symmetric pain and swelling in her wrists and MCP joints without radiographic erosions, a fixed erythematous rash over the bridge of her nose and cheeks worsened by sunlight, and sharp pleuritic chest pain. Which minimum requirement classifies her as having systemic lupus erythematosus (SLE) under the revised criteria?',
+          options: [
+            'At least 2 clinical criteria only',
+            'At least 3 immunologic criteria only',
+            'At least 4 criteria, including at least 1 clinical and 1 immunologic criterion',
+            'At least 6 clinical criteria occurring concurrently',
+            'A positive ANA titer alone'
+          ],
+          correct: 2,
+          rationale: 'Under the revised criteria, a patient is classified as having <strong>SLE</strong> if <strong>&ge;4 of the clinical and immunologic criteria</strong> are present at any time (not necessarily concurrently), including <strong>at least 1 clinical and 1 immunologic criterion</strong>.'
+        },
+        {
+          id: 2, border: 'border-teal', topic: 'Anti-dsDNA & Lupus Nephritis',
+          stem: 'A 29-year-old woman with SLE presents with periorbital edema, frothy urine, proteinuria of 2.4 g/24 h, and red blood cell casts on urinalysis. Indirect immunofluorescence (IF) of her serum shows a rim (peripheral) nuclear staining pattern. Which autoantibody is most strongly associated with this IF pattern and active renal disease?',
+          options: [
+            'Anti-centromere antibody',
+            'Anti-double-stranded DNA (anti-dsDNA)',
+            'Anti-La (SSB) antibody',
+            'Anti-U1 RNP antibody',
+            'Anti-histone antibody'
+          ],
+          correct: 1,
+          rationale: '<strong>Anti-dsDNA antibodies</strong> produce a <strong>rim/peripheral</strong> (or homogeneous) IF staining pattern, are highly specific for SLE (40–60% positive), and correlate with <strong>active renal disease (lupus nephritis)</strong>.'
+        },
+        {
+          id: 3, border: 'border-indigo', topic: 'Anti-Sm Specificity',
+          stem: 'A 31-year-old woman is evaluated for fever, nonscarring alopecia, painless oral ulcers, and thrombocytopenia. Generic ANA screening is positive at 1:640 with a speckled pattern. Which autoantibody is most specific (virtually diagnostic) for confirming SLE in this patient?',
+          options: [
+            'Anti-Smith (anti-Sm)',
+            'Rheumatoid factor (RF)',
+            'Anti-Scl-70',
+            'Anti-centromere',
+            'Anti-RNA polymerase III'
+          ],
+          correct: 0,
+          rationale: '<strong>Anti-Sm (Smith) antibody</strong> (targeting a core protein of small RNP particles) is present in 20–30% of SLE patients, shows a speckled IF pattern, and is <strong>highly specific / diagnostic for SLE</strong>.'
+        },
+        {
+          id: 4, border: 'border-amber', topic: 'Drug-Induced SLE',
+          stem: 'A 62-year-old man started on procainamide 8 months ago for cardiac arrhythmia develops arthralgias, fever, and pleurisy. Serum ANA is positive with a homogeneous/diffuse IF staining pattern. Which autoantibody is most characteristic of his condition?',
+          options: [
+            'Anti-centromere',
+            'Anti-histone',
+            'Anti-dsDNA',
+            'Anti-Scl-70',
+            'Anti-SSB (La)'
+          ],
+          correct: 1,
+          rationale: '<strong>Drug-induced SLE</strong> (caused by <strong>hydralazine, procainamide, D-penicillamine</strong>) classically produces <strong>anti-histone antibodies</strong> with a <strong>homogeneous/diffuse</strong> IF staining pattern.'
+        },
+        {
+          id: 5, border: 'border-rose', topic: 'Neonatal Lupus & Anti-Ro',
+          stem: 'A pregnant 28-year-old woman with SLE undergoes routine fetal echocardiography at 22 weeks gestation, which reveals complete congenital heart block in the fetus. Transplacental passage of which maternal autoantibody is most likely responsible?',
+          options: [
+            'Anti-Ro (SS-A)',
+            'Anti-Sm',
+            'Anti-histone',
+            'Anti-U1 RNP',
+            'Anti-Scl-70'
+          ],
+          correct: 0,
+          rationale: '<strong>Anti-Ro (SS-A)</strong> nucleoprotein antibodies (positive in 30–50% of SLE patients) cross the placenta and are strongly associated with <strong>neonatal lupus and congenital heart block</strong>.'
+        },
+        {
+          id: 6, border: 'border-blue', topic: 'Antiphospholipid Syndrome',
+          stem: 'A 30-year-old woman with SLE undergoes premarital screening and is found to have a positive RPR/VDRL test for syphilis, but her confirmatory Treponema pallidum antibody test (FTA-ABS) is negative. She has a history of two first-trimester miscarriages. Which autoantibody explains these findings?',
+          options: [
+            'Anti-dsDNA',
+            'Antiphospholipid antibody (lupus anticoagulant / anti-cardiolipin)',
+            'Anti-histone',
+            'Anti-La (SSB)',
+            'Anti-RNA polymerase III'
+          ],
+          correct: 1,
+          rationale: '<strong>Antiphospholipid antibodies</strong> (lupus anticoagulant, IgG/IgM anti-cardiolipin) occur in 30–40% of SLE patients and cause ~10% to develop antiphospholipid syndrome as well as a <strong>false-positive serologic test for syphilis</strong>.'
+        },
+        {
+          id: 7, border: 'border-purple', topic: 'LE Bodies & Lupus Dermatitis',
+          stem: 'A punch biopsy of a photosensitive malar rash in a young woman shows interface dermatitis with vacuolar degeneration of basal epidermal cells. Direct immunofluorescence demonstrates granular deposition of IgG, IgA, IgM, C3, and C1q along the dermal-epidermal basement membrane. What is the term for a neutrophil that has engulfed a denatured nucleus in pleural fluid from this patient?',
+          options: [
+            'Reed-Sternberg cell',
+            'LE cell',
+            'Aschoff giant cell',
+            'Langhans giant cell',
+            'Call-Exner body'
+          ],
+          correct: 1,
+          rationale: 'In tissues, damaged nuclei reacting with ANAs become homogeneous <strong>LE bodies (hematoxylin bodies)</strong>. A phagocyte (neutrophil or macrophage) that has engulfed such a denatured nucleus is an <strong>LE cell</strong>.'
+        },
+        {
+          id: 8, border: 'border-crimson', topic: 'WHO Lupus Nephritis',
+          stem: 'A 24-year-old woman with SLE undergoes renal biopsy due to rising creatinine, proteinuria, and active urinary sediment. Under the WHO classification of lupus glomerulonephritis, which class represents diffuse proliferative glomerulonephritis involving the majority of glomeruli?',
+          options: [
+            'Class I',
+            'Class II',
+            'Class III',
+            'Class IV',
+            'Class V'
+          ],
+          correct: 3,
+          rationale: 'WHO Lupus GN Classification: <strong>Class I</strong> Minimal; <strong>Class II</strong> Mesangial; <strong>Class III</strong> Focal proliferative; <strong>Class IV</strong> <strong>Diffuse proliferative GN</strong>; <strong>Class V</strong> Membranous GN.'
+        },
+        {
+          id: 9, border: 'border-purple', topic: 'Sjögren Syndrome Diagnosis',
+          stem: 'A 56-year-old woman presents with a 1-year history of gritty, dry eyes, difficulty swallowing dry food without water, severe dental caries, and bilateral painless parotid gland enlargement. Lip biopsy shows an intense lymphocytic infiltrate with acinar atrophy. Which autoantibodies are most characteristically positive (~90%)?',
+          options: [
+            'Anti-Scl-70 and anti-RNA polymerase III',
+            'Anti-SSA (Ro) and anti-SSB (La)',
+            'Anti-dsDNA and anti-Sm',
+            'Anti-histone and anti-cardiolipin',
+            'Anti-U1 RNP alone'
+          ],
+          correct: 1,
+          rationale: '<strong>Sj&ouml;gren syndrome</strong> predominantly affects women aged 50–60 yrs (F:M = 9:1) with sicca symptoms and parotid enlargement. <strong>Anti-SSA (Ro) and anti-SSB (La)</strong> are characteristic (~90% positive).'
+        },
+        {
+          id: 10, border: 'border-amber', topic: 'Sjögren Syndrome Complication',
+          stem: 'A 58-year-old woman with a 10-year history of primary Sjögren syndrome develops a rapidly enlarging, firm mass in her left parotid gland with B symptoms. Compared with the general population, she has approximately what increased risk of developing lymphoma?',
+          options: [
+            '2-fold',
+            '5-fold',
+            '10-fold',
+            '40-fold',
+            'No increased risk'
+          ],
+          correct: 3,
+          rationale: 'Patients with <strong>Sj&ouml;gren syndrome</strong> carry a classic <strong>40-fold increased risk of developing lymphoma</strong> (typically non-Hodgkin B-cell lymphoma arising in affected lymphoid tissue).'
+        },
+        {
+          id: 11, border: 'border-rose', topic: 'Diffuse Systemic Sclerosis',
+          stem: 'A 53-year-old woman presents with progressive skin tightening over her trunk, face, and arms (microstomia and claw-like hands), dysphagia, and dyspnea from interstitial lung fibrosis. Skin biopsy reveals thickened, packed collagen bundles in the dermis driven by TGF-β, PDGF, and IL-1/IL-13. Which autoantibody is most specific for this diffuse subtype?',
+          options: [
+            'Anti-centromere',
+            'Anti-Scl-70 (anti-DNA topoisomerase I)',
+            'Anti-U1 RNP',
+            'Anti-SSB (La)',
+            'Anti-histone'
+          ],
+          correct: 1,
+          rationale: '<strong>Diffuse systemic sclerosis</strong> causes widespread skin thickening and rapid visceral progression (lung fibrosis, GI, kidney). <strong>Anti-Scl-70 (anti-DNA topoisomerase I)</strong> is positive in 28–70% and is specific for systemic sclerosis.'
+        },
+        {
+          id: 12, border: 'border-emerald', topic: 'Limited SSc (CREST) & MCTD',
+          stem: 'A 55-year-old woman presents with subcutaneous calcifications on her fingertips, triphasic color changes in the cold, heartburn/dysphagia, tight shiny skin restricted to her fingers, and facial telangiectasias. Which autoantibody is positive in 96% of patients with this syndrome?',
+          options: [
+            'Anti-centromere antibody',
+            'Anti-dsDNA antibody',
+            'Anti-histone antibody',
+            'Anti-SSA (Ro) antibody',
+            'Anti-U1 RNP antibody'
+          ],
+          correct: 0,
+          rationale: 'This is <strong>CREST syndrome</strong> (limited systemic sclerosis): <strong>C</strong>alcinosis, <strong>R</strong>aynaud, <strong>E</strong>sophageal dysmotility, <strong>S</strong>clerodactyly, <strong>T</strong>elangiectasia. <strong>Anti-centromere antibody</strong> is positive in <strong>96% of CREST</strong> cases. (By contrast, <em>anti-U1 RNP</em> defines <strong>MCTD</strong>, which has little renal disease and responds excellently to steroids.)'
+        }
+      ];
+
+      // Filter Table
+      document.querySelectorAll('#ctdFilters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#ctdFilters .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.getAttribute('data-filter');
+          document.querySelectorAll('#ctdTable tbody tr').forEach(row => {
+            row.style.display = (f === 'all' || row.getAttribute('data-cat') === f) ? '' : 'none';
+          });
+        });
+      });
+
+      // Accordions
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+      });
+
+      // Tab Navigation
+      function switchTab(id) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === id));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchTab(t.getAttribute('data-tab'))));
+      document.querySelectorAll('.btn-goto').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-target'))));
+
+      // Reading Progress
+      function updateReadingUI() {
+        const done = completedSections.length;
+        document.getElementById('readingProgressBar').style.width = `${Math.round((done / 4) * 100)}%`;
+        document.getElementById('readingProgressText').textContent = `${done} / 4 Sections`;
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          tab.classList.toggle('completed', completedSections.includes(tab.getAttribute('data-tab')));
+        });
+        document.querySelectorAll('.btn-complete').forEach(btn => {
+          const sec = btn.getAttribute('data-section');
+          if (completedSections.includes(sec)) {
+            btn.textContent = 'Completed \u2713';
+            btn.style.background = '#059669';
+          } else {
+            btn.textContent = 'Mark Section Complete';
+            btn.style.background = '';
+          }
+        });
+      }
+
+      document.querySelectorAll('.btn-complete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-section');
+          if (!completedSections.includes(sec)) {
+            completedSections.push(sec);
+            Storage.set(KEY_SEC, JSON.stringify(completedSections));
+            updateReadingUI();
+            showToast('Section marked complete!');
+          }
+        });
+      });
+
+      // Quiz Engine
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        QUESTIONS.forEach(q => {
+          const card = document.createElement('div');
+          card.className = `mcq-card ${q.border}`;
+          const saved = userAnswers[q.id];
+          const answered = saved !== undefined;
+
+          const optsHtml = q.options.map((opt, idx) => {
+            let cls = 'mcq-option';
+            if (answered) {
+              if (idx === q.correct) cls += ' correct';
+              else if (idx === saved) cls += ' incorrect';
+            }
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>
+                      <span class="opt-letter">${letters[idx]}</span>
+                      <span>${opt}</span>
+                    </button>`;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="mcq-meta">
+              <span class="mcq-qnum">Question ${q.id} of ${QUESTIONS.length}</span>
+              <span class="pill pill-slate">${q.topic}</span>
+            </div>
+            <div class="mcq-stem">${q.stem}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-rationale ${answered ? 'show' : ''}">
+              <strong>${answered ? (saved === q.correct ? '&#10003; Correct! ' : '&#10007; Incorrect. ') : ''}Explanation (Robbins 10th Ed.):</strong><br>${q.rationale}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('.mcq-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            userAnswers[Number(btn.getAttribute('data-qid'))] = Number(btn.getAttribute('data-idx'));
+            Storage.set(KEY_ANS, JSON.stringify(userAnswers));
+            renderQuiz();
+            updateQuizUI();
+          });
+        });
+        updateQuizUI();
+      }
+
+      function updateQuizUI() {
+        const answeredCount = Object.keys(userAnswers).length;
+        let correctCount = 0;
+        QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.correct) correctCount++; });
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        const progPct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+        document.getElementById('quizProgressBar').style.width = `${progPct}%`;
+        document.getElementById('quizProgressText').textContent = `${answeredCount} / ${QUESTIONS.length} Answered (${pct}%)`;
+        document.getElementById('finalScoreText').textContent = `${correctCount} / ${QUESTIONS.length}`;
+        document.getElementById('finalPercentText').textContent = `${pct}% Accuracy (${answeredCount} answered)`;
+
+        const badge = document.getElementById('masteryBadge');
+        if (answeredCount === 0) badge.textContent = 'Answer questions above to track your mastery';
+        else if (pct >= 85) badge.textContent = 'Distinction Level — Exam Ready!';
+        else if (pct >= 70) badge.textContent = 'Strong Pass — Solid CTD Mastery';
+        else if (pct >= 50) badge.textContent = 'Borderline — Review Missed Vignettes';
+        else badge.textContent = 'Needs Revision — Re-read Tabs 2 & 3';
+
+        const qTab = document.querySelector('.nav-tab[data-tab="tab-quiz"]');
+        if (qTab) qTab.classList.toggle('completed', answeredCount === QUESTIONS.length);
+      }
+
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        userAnswers = {};
+        Storage.remove(KEY_ANS);
+        renderQuiz();
+        showToast('Quiz answers reset.');
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        completedSections = [];
+        userAnswers = {};
+        Storage.remove(KEY_SEC);
+        Storage.remove(KEY_ANS);
+        updateReadingUI();
+        renderQuiz();
+        showToast('All reading and quiz progress cleared.');
+      });
+
+      updateReadingUI();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
