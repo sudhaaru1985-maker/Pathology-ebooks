@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestational Disorders &amp; Gestational Trophoblastic Diseases | MBBS Year 2 | MAHSA University</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       Zero external dependencies for reliable offline/iFrame/LMS rendering.
+       ========================================================================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-50: #f0fdfa;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-crimson: #dc2626;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #7f1d1d 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.5);
+      color: #ccfbf1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+    .app-title { font-size: 1.5rem; font-weight: 800; line-height: 1.25; }
+    .app-subtitle { font-size: 0.95rem; color: #cbd5e1; margin-top: 0.2rem; }
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: rgba(220, 38, 38, 0.88); border-color: #ef4444; }
+
+    /* STICKY PROGRESS BAR */
+    .sticky-progress {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.6rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+    .progress-track {
+      width: 130px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-600), var(--accent-indigo));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* SHELL & NAV */
+    .app-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+    @media (min-width: 960px) {
+      .app-shell { grid-template-columns: 270px 1fr; align-items: start; }
+    }
+    .nav-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 960px) {
+      .nav-panel { flex-direction: column; position: sticky; top: 64px; padding: 1rem; }
+    }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--navy-700);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-tab:hover { background: #f1f5f9; color: var(--navy-900); }
+    .nav-tab.active {
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border-color: #99f6e4;
+      border-left: 4px solid var(--teal-600);
+    }
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .nav-tab.active .nav-num { background: var(--teal-600); color: #ffffff; }
+    .nav-done { margin-left: auto; font-size: 0.85rem; color: var(--accent-emerald); display: none; }
+    .nav-tab.completed .nav-done { display: inline; }
+
+    /* SECTIONS & CARDS */
+    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .section-banner h2 { font-size: 1.42rem; color: var(--navy-900); margin-bottom: 0.35rem; }
+    .section-banner p { color: var(--text-muted); font-size: 0.96rem; }
+
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-bottom: 1.25rem; }
+    @media (min-width: 720px) {
+      .card-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+      .card-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+    .card-grid .card { margin-bottom: 0; }
+
+    .border-teal { border-left: 6px solid var(--accent-teal); }
+    .border-indigo { border-left: 6px solid var(--accent-indigo); }
+    .border-amber { border-left: 6px solid var(--accent-amber); }
+    .border-crimson { border-left: 6px solid var(--accent-crimson); }
+    .border-emerald { border-left: 6px solid var(--accent-emerald); }
+    .border-purple { border-left: 6px solid var(--accent-purple); }
+    .border-blue { border-left: 6px solid var(--accent-blue); }
+    .border-rose { border-left: 6px solid var(--accent-rose); }
+
+    .top-teal { border-top: 5px solid var(--accent-teal); }
+    .top-indigo { border-top: 5px solid var(--accent-indigo); }
+    .top-amber { border-top: 5px solid var(--accent-amber); }
+    .top-crimson { border-top: 5px solid var(--accent-crimson); }
+    .top-purple { border-top: 5px solid var(--accent-purple); }
+
+    .card h3 { font-size: 1.16rem; color: var(--navy-900); margin-bottom: 0.35rem; }
+    .card h4 { font-size: 0.96rem; color: var(--navy-800); margin: 0.75rem 0 0.3rem; }
+    .card ul, .card ol { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+    .card li { margin-bottom: 0.32rem; font-size: 0.94rem; }
+
+    .pill { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px; }
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-crimson { background: #fee2e2; color: #991b1b; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+    .pill-emerald { background: #d1fae5; color: #065f46; }
+
+    .pearl-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: #134e4a;
+    }
+
+    /* TABLES & FILTERS */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-light); margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.89rem; background: #ffffff; }
+    th { background: var(--navy-800); color: #ffffff; text-align: left; padding: 0.72rem 0.8rem; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { padding: 0.68rem 0.8rem; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--navy-700);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn:hover { background: #f1f5f9; }
+    .filter-btn.active { background: var(--navy-800); color: #ffffff; border-color: var(--navy-800); }
+
+    /* ACCORDIONS / REVEALS */
+    .accordion-item { border: 1px solid var(--border-light); border-radius: var(--radius-sm); margin-bottom: 0.65rem; overflow: hidden; background: #ffffff; }
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      background: #f8fafc;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-align: left;
+      cursor: pointer;
+    }
+    .accordion-header:hover { background: #f1f5f9; }
+    .accordion-icon { color: var(--teal-600); transition: transform 0.25s ease; }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body { display: none; padding: 0.95rem 1.1rem; border-top: 1px solid var(--border-light); font-size: 0.94rem; }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* BUTTONS */
+    .mark-complete-wrap {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+    .btn-primary { background: var(--teal-600); color: #ffffff; border: none; padding: 0.68rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.93rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: var(--teal-700); }
+    .btn-secondary { background: var(--navy-800); color: #ffffff; border: none; padding: 0.68rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.93rem; font-weight: 700; cursor: pointer; }
+    .btn-secondary:hover { background: var(--navy-900); }
+
+    /* MCQs */
+    .mcq-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 1.4rem; margin-bottom: 1.35rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); }
+    .mcq-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .mcq-qnum { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy-700); }
+    .mcq-stem { font-size: 1rem; color: var(--navy-900); margin-bottom: 1rem; font-weight: 500; }
+    .mcq-options { display: flex; flex-direction: column; gap: 0.6rem; }
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+    .mcq-option:hover:not(:disabled) { border-color: var(--teal-500); background: var(--teal-50); }
+    .opt-letter {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: #f1f5f9; color: var(--navy-800); font-weight: 800; font-size: 0.84rem;
+    }
+    .mcq-option.correct { background: #ecfdf5; border-color: #10b981; color: #064e3b; font-weight: 600; }
+    .mcq-option.correct .opt-letter { background: #10b981; color: #ffffff; }
+    .mcq-option.incorrect { background: #fef2f2; border-color: #ef4444; color: #7f1d1d; }
+    .mcq-option.incorrect .opt-letter { background: #ef4444; color: #ffffff; }
+    .mcq-rationale {
+      display: none; margin-top: 1rem; padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm); background: #f8fafc;
+      border: 1px solid #cbd5e1; border-left: 4px solid var(--navy-800);
+      font-size: 0.93rem; line-height: 1.6;
+    }
+    .mcq-rationale.show { display: block; }
+
+    .score-summary-card {
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+      color: #ffffff; border-radius: var(--radius-lg); padding: 1.75rem;
+      text-align: center; margin-top: 1.5rem; box-shadow: var(--shadow-lg);
+    }
+    .score-big { font-size: 2.8rem; font-weight: 900; line-height: 1.1; margin: 0.4rem 0; }
+    .mastery-badge { display: inline-block; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.9rem; font-weight: 800; margin: 0.6rem 0 1rem; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); }
+
+    .app-footer { text-align: center; padding: 1.25rem; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-light); background: #ffffff; margin-top: 2rem; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy-900); color: #ffffff;
+      padding: 0.75rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;
+      box-shadow: var(--shadow-lg); z-index: 100; opacity: 0; transform: translateY(12px);
+      pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .svg-box { background: #f8fafc; border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 0.85rem; text-align: center; overflow-x: auto; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="brand-badge">MAHSA University &bull; MBBS Year 2 Pathology</span>
+        <h1 class="app-title">Gestational Disorders &amp; Gestational Trophoblastic Diseases</h1>
+        <p class="app-subtitle">MBBS Year 2 | MAHSA University | Robbins &amp; Cotran 10th Edition</p>
+      </div>
+      <button class="btn-reset" id="btnResetAll" type="button">Reset All Progress</button>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS BAR -->
+  <div class="sticky-progress">
+    <div class="progress-inner">
+      <div class="progress-group">
+        <span>Reading Progress:</span>
+        <div class="progress-track"><div class="progress-fill" id="readingProgressBar"></div></div>
+        <span id="readingProgressText">0 / 4 Sections</span>
+      </div>
+      <div class="progress-group">
+        <span>NBME Quiz Score:</span>
+        <div class="progress-track"><div class="progress-fill" id="quizProgressBar"></div></div>
+        <span id="quizProgressText">0 / 12 Answered (0%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="app-shell">
+
+    <!-- NAV -->
+    <nav class="nav-panel" aria-label="E-book Sections">
+      <button class="nav-tab active" data-tab="tab-overview" type="button">
+        <span class="nav-num">1</span>
+        <span>Overview &amp; GTD Matrix</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-ectopic" type="button">
+        <span class="nav-num">2</span>
+        <span>Ectopic &amp; Case Studies</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-gtd" type="button">
+        <span class="nav-num">3</span>
+        <span>Moles, ChorioCa &amp; PSTT</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-review" type="button">
+        <span class="nav-num">4</span>
+        <span>High-Yield Flashcards</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-quiz" type="button">
+        <span class="nav-num">5</span>
+        <span>NBME-Style MCQs (12)</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+    </nav>
+
+    <main>
+
+      <!-- =================================================================
+           TAB 1: OVERVIEW & GTD CLASSIFICATION MATRIX
+           ================================================================= -->
+      <section id="tab-overview" class="tab-section active">
+        <div class="section-banner top-teal">
+          <h2>1. Overview, Placental Structure &amp; GTD Classification Matrix</h2>
+          <p>Desired learning outcomes, normal placental anatomy, and a filterable comparison table of Gestational Trophoblastic Diseases (GTD).</p>
+        </div>
+
+        <div class="card border-teal">
+          <h3>Desired Learning Outcomes</h3>
+          <ul>
+            <li>Describe the common causes, clinical presentation, and complications of <strong>ectopic pregnancy</strong>.</li>
+            <li>Classify <strong>gestational trophoblastic diseases (GTD)</strong>.</li>
+            <li>Describe the pathogenesis, morphology, clinical features, and lab diagnosis of <strong>complete and partial hydatidiform mole</strong>.</li>
+            <li>Differentiate <strong>invasive mole</strong>, <strong>placental site trophoblastic tumour (PSTT)</strong>, and <strong>choriocarcinoma</strong> from hydatidiform mole.</li>
+          </ul>
+        </div>
+
+        <div class="card border-indigo">
+          <h3>Structure of the Placenta</h3>
+          <div class="card-grid two-col" style="margin-top:0.5rem;">
+            <div>
+              <h4>Maternal Portion</h4>
+              <p style="font-size:0.93rem;">Irregular grooves divide the placenta into <strong>cotyledons</strong>, composed of sheets of <strong>decidua basalis</strong> and remnants of maternal blood vessels.</p>
+            </div>
+            <div>
+              <h4>Foetal Portion</h4>
+              <p style="font-size:0.93rem;">Composed of numerous functional units called <strong>chorionic villi</strong> (major part of placenta at term). Each villous core is covered by an <strong>inner layer of cytotrophoblast</strong> and an <strong>outer layer of syncytiotrophoblast</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTERABLE GTD MATRIX -->
+        <div class="card border-crimson">
+          <h3>Interactive GTD Comparison Matrix</h3>
+          <div class="filter-bar" id="gtdFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="benign" type="button">Benign</button>
+            <button class="filter-btn" data-filter="invasive" type="button">Locally Invasive</button>
+            <button class="filter-btn" data-filter="malignant" type="button">Malignant</button>
+          </div>
+          <div class="table-wrap">
+            <table id="gtdTable">
+              <thead>
+                <tr>
+                  <th>Entity</th>
+                  <th>Karyotype</th>
+                  <th>Chorionic Villi</th>
+                  <th>Trophoblast Proliferation</th>
+                  <th>Marker</th>
+                  <th>Metastasis</th>
+                  <th>Chemosensitivity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="benign">
+                  <td><strong>Complete Mole</strong></td>
+                  <td>46,XX / 46,XY (androgenetic)</td>
+                  <td>All villi hydropic (diffuse edema); no foetal parts</td>
+                  <td>Diffuse, circumferential; atypia often present</td>
+                  <td>&uarr;&uarr; &beta;-hCG (++++ in tissue)</td>
+                  <td>2% risk of malignancy</td>
+                  <td>Evacuation + follow-up</td>
+                </tr>
+                <tr data-cat="benign">
+                  <td><strong>Partial Mole</strong></td>
+                  <td>Triploid (69,XXY / 69,XXX / 69,XYY)</td>
+                  <td>Some villi hydropic + normal villi; foetal parts present</td>
+                  <td>Focal, slight; atypia absent</td>
+                  <td>&uarr; &beta;-hCG (+ in tissue; less elevated)</td>
+                  <td>Rare</td>
+                  <td>Evacuation + follow-up</td>
+                </tr>
+                <tr data-cat="invasive">
+                  <td><strong>Invasive Mole</strong></td>
+                  <td>46,XX / 46,XY (from complete mole)</td>
+                  <td>Retains hydropic villi invading myometrium</td>
+                  <td>Active proliferation of cyto- &amp; syncytiotrophoblast</td>
+                  <td>Persistent &uarr; &beta;-hCG</td>
+                  <td>Does NOT metastasise (local perforation risk)</td>
+                  <td><strong>Responds well</strong> to chemotherapy</td>
+                </tr>
+                <tr data-cat="malignant">
+                  <td><strong>Choriocarcinoma</strong></td>
+                  <td>Variable / abnormal</td>
+                  <td><strong>Absent chorionic villi</strong></td>
+                  <td>Malignant cyto- &amp; syncytiotrophoblast; necrosis &amp; haemorrhage</td>
+                  <td>&uarr;&uarr;&uarr; Rising &beta;-hCG</td>
+                  <td>Early vascular spread: lungs (50%), vagina (30–40%), brain, liver, kidneys</td>
+                  <td><strong>Highly sensitive</strong> (curable even w/ mets)</td>
+                </tr>
+                <tr data-cat="malignant">
+                  <td><strong>PSTT</strong></td>
+                  <td>Diploid (typically)</td>
+                  <td>Absent</td>
+                  <td><strong>Intermediate trophoblast</strong> (larger, mononuclear)</td>
+                  <td><strong>&uarr; hPL</strong> (low hCG)</td>
+                  <td>Months/years post-pregnancy; local/distant</td>
+                  <td><strong>Less sensitive</strong>; poor prognosis if spread</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Overview &amp; GTD Matrix?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-overview" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-ectopic" type="button">Next: Ectopic &amp; Case Studies &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: ECTOPIC PREGNANCY & INTERACTIVE CASE STUDIES
+           ================================================================= -->
+      <section id="tab-ectopic" class="tab-section">
+        <div class="section-banner top-amber">
+          <h2>2. Ectopic Pregnancy &amp; Interactive Case Studies</h2>
+          <p>Work through Case Study 1 and Case Study 2 with click-to-reveal clinical reasoning, then review ectopic pregnancy pathology.</p>
+        </div>
+
+        <!-- CASE STUDY 1 -->
+        <div class="card border-crimson">
+          <h3>Case Study 1</h3>
+          <p style="font-size:0.96rem; margin-bottom:0.8rem;">A <strong>20-year-old woman</strong> complains of the sudden onset of abdominal pain for the past few hours. There is no fever. She has nausea and vomiting. On examination, she has <strong>tachycardia</strong> and her blood pressure is <strong>90/60 mmHg</strong>.</p>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>Reveal Differential Diagnosis</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>1. Ruptured ectopic pregnancy (must rule out first!)</strong><br>2. Ruptured ovarian cyst (follicle / luteal cyst)<br>3. Ovarian torsion<br>4. Acute appendicitis (though no fever)<br>5. Perforated peptic ulcer / acute pancreatitis.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>Reveal Key History Questions</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body">Last menstrual period (<strong>LMP / amenorrhoea</strong>), sexual history &amp; contraception, previous ectopic pregnancy, history of PID / STIs, vaginal bleeding, shoulder-tip pain (diaphragmatic irritation from haemoperitoneum), syncope/dizziness.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>Reveal Investigations</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Urgent urine / serum &beta;-hCG</strong>, transvaginal / abdominal ultrasound (empty uterus + adnexal mass + free fluid), full blood count (Hb/Hct), blood group &amp; crossmatch (resuscitation).</div>
+          </div>
+        </div>
+
+        <!-- CASE STUDY 2 -->
+        <div class="card border-purple">
+          <h3>Case Study 2</h3>
+          <p style="font-size:0.96rem; margin-bottom:0.8rem;">An <strong>18-year-old woman</strong> in her <strong>16th week of pregnancy</strong> presents to the emergency room complaining of excessive nausea and vomiting (<strong>10 times/day for 3 days</strong>) and vaginal bleeding (spotting 4 days, frank bleeding this morning).</p>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>Reveal Differential Diagnosis</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>1. Hydatidiform mole (Gestational trophoblastic disease)</strong> &mdash; classic hyperemesis + 16w bleeding!<br>2. Threatened / incomplete / inevitable abortion (miscarriage)<br>3. Multiple gestation with hyperemesis gravidarum<br>4. Placenta praevia / placental abruption (usually later, but consider bleeding).</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>Reveal Investigations</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Quantitative serum &beta;-hCG</strong> (markedly elevated above normal for gestational age), <strong>pelvic ultrasound</strong> (classic <strong>"snowstorm" appearance</strong>, absent foetal heartbeat, larger-than-dates uterus), thyroid function tests (TFTs for hCG-driven hyperthyroidism), CBC, blood group &amp; crossmatch.</div>
+          </div>
+        </div>
+
+        <!-- ECTOPIC PREGNANCY SUMMARY -->
+        <div class="card border-teal">
+          <h3>Ectopic Pregnancy: Causes, Presentation &amp; Complications</h3>
+          <ul>
+            <li><strong>Definition:</strong> Implantation of a fertilised ovum outside the uterine cavity (most commonly <strong>fallopian tube</strong>).</li>
+            <li><strong>Common causes / risk factors:</strong> Prior pelvic inflammatory disease (PID / salpingitis) causing scarring, previous ectopic pregnancy, tubal surgery, endometriosis, IUD use.</li>
+            <li><strong>Clinical presentation:</strong> Classic triad of <strong>amenorrhoea, lower abdominal/pelvic pain, and vaginal bleeding</strong>; shock (tachycardia, hypotension) if ruptured.</li>
+            <li><strong>Complications:</strong> Tubal rupture, massive <strong>intraperitoneal haemorrhage (haemoperitoneum)</strong>, hypovolaemic shock, and maternal death if unrecognised.</li>
+          </ul>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Ectopic &amp; Case Studies?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-ectopic" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-gtd" type="button">Next: Moles, ChorioCa &amp; PSTT &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: HYDATIDIFORM MOLES & GTN
+           ================================================================= -->
+      <section id="tab-gtd" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>3. Hydatidiform Moles &amp; Gestational Trophoblastic Neoplasia</h2>
+          <p>Genetics of Complete vs Partial Mole, pathophysiology of symptoms, and features of Invasive Mole, Choriocarcinoma, and PSTT.</p>
+        </div>
+
+        <!-- INLINE SVG 1: COMPLETE VS PARTIAL MOLE GENETICS -->
+        <div class="card border-indigo">
+          <h3>Pathogenesis Schematic: Complete Mole vs Partial Mole</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 660 155" width="660" height="155" aria-label="Complete vs partial hydatidiform mole genetics diagram">
+              <!-- Complete Mole -->
+              <rect x="18" y="16" width="295" height="125" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="10"/>
+              <text x="165" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">COMPLETE MOLE (Androgenetic)</text>
+              <circle cx="80" cy="80" r="24" fill="#ffffff" stroke="#991b1b" stroke-dasharray="4 3" stroke-width="2"/>
+              <text x="80" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Empty</text>
+              <text x="80" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Ovum</text>
+              <text x="122" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#991b1b">+</text>
+              <rect x="138" y="60" width="76" height="40" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" rx="6"/>
+              <text x="176" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">1 dup sperm</text>
+              <text x="176" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">or 2 sperms</text>
+              <text x="232" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#991b1b">&rarr;</text>
+              <rect x="246" y="60" width="54" height="40" fill="#dc2626" rx="6"/>
+              <text x="273" y="78" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">46,XX</text>
+              <text x="273" y="91" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fee2e2">46,XY</text>
+              <text x="165" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7f1d1d">NO maternal DNA &bull; NO foetal parts</text>
+
+              <!-- Partial Mole -->
+              <rect x="345" y="16" width="295" height="125" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" rx="10"/>
+              <text x="492" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">PARTIAL MOLE (Triploid)</text>
+              <circle cx="408" cy="80" r="24" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+              <text x="408" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#3730a3">Normal</text>
+              <text x="408" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#3730a3">23,X</text>
+              <text x="450" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#3730a3">+</text>
+              <rect x="466" y="60" width="76" height="40" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5" rx="6"/>
+              <text x="504" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730a3">2 haploid or</text>
+              <text x="504" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730a3">1 diploid</text>
+              <text x="560" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#3730a3">&rarr;</text>
+              <rect x="574" y="60" width="54" height="40" fill="#4f46e5" rx="6"/>
+              <text x="601" y="78" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">69,XXY</text>
+              <text x="601" y="91" text-anchor="middle" font-size="8.5" font-weight="700" fill="#e0e7ff">69,XXX</text>
+              <text x="492" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">Paternal + Maternal DNA &bull; Foetal parts present</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- INLINE SVG 2: PATHOPHYSIOLOGY FLOWCHART -->
+        <div class="card border-teal">
+          <h3>Pathophysiology of Symptoms in Hydatidiform Mole</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 650 130" width="650" height="130" aria-label="GTD pathophysiology flowchart">
+              <rect x="15" y="42" width="145" height="46" fill="#0f766e" rx="8"/>
+              <text x="87" y="61" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Early Embryo Death +</text>
+              <text x="87" y="75" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ccfbf1">Trophoblast Proliferation</text>
+              <line x1="160" y1="65" x2="195" y2="65" stroke="#334155" stroke-width="2"/>
+              <rect x="195" y="14" width="150" height="32" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+              <text x="270" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">&uarr;&uarr; &beta;-hCG (&darr; estrogen, &uarr; prog)</text>
+              <rect x="195" y="52" width="150" height="32" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" rx="6"/>
+              <text x="270" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">&uarr; Chorionic Thyrotropin</text>
+              <rect x="195" y="90" width="150" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" rx="6"/>
+              <text x="270" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Vesicle Separation</text>
+              <line x1="345" y1="30" x2="390" y2="30" stroke="#7c3aed" stroke-width="2"/>
+              <line x1="345" y1="68" x2="390" y2="68" stroke="#d97706" stroke-width="2"/>
+              <line x1="345" y1="106" x2="390" y2="106" stroke="#dc2626" stroke-width="2"/>
+              <rect x="390" y="14" width="245" height="32" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5" rx="6"/>
+              <text x="512" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Hyperemesis gravidarum &bull; Amenorrhoea</text>
+              <rect x="390" y="52" width="245" height="32" fill="#f8fafc" stroke="#d97706" stroke-width="1.5" rx="6"/>
+              <text x="512" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Hyperthyroidism &bull; Palpitations &bull; Headache</text>
+              <rect x="390" y="90" width="245" height="32" fill="#f8fafc" stroke="#dc2626" stroke-width="1.5" rx="6"/>
+              <text x="512" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Bleeding &bull; Larger uterus &bull; Absent FHS</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- COMPLETE VS PARTIAL SIDE-BY-SIDE -->
+        <div class="card-grid two-col">
+          <div class="card border-crimson">
+            <h3>Complete Hydatidiform Mole</h3>
+            <ul>
+              <li><strong>Gross:</strong> Thin-walled, translucent, cystic, <strong>grape-like structures</strong>; <strong>NO foetal parts</strong>.</li>
+              <li><strong>Micro:</strong> <strong>All villi</strong> show hydropic swelling, inadequate vascularisation, and <strong>diffuse, circumferential trophoblastic proliferation</strong> with frequent atypia.</li>
+              <li><strong>Lab/US:</strong> <strong>"Snowstorm" pattern</strong> on US, absent FHS, markedly elevated &beta;-hCG (++++ in tissue).</li>
+              <li><strong>Risk:</strong> <strong>2% risk of choriocarcinoma</strong>.</li>
+            </ul>
+          </div>
+          <div class="card border-indigo">
+            <h3>Partial Hydatidiform Mole</h3>
+            <ul>
+              <li><strong>Gross:</strong> Mixture of grape-like vesicles + normal chorionic villi + <strong>foetal parts</strong>.</li>
+              <li><strong>Micro:</strong> <strong>Focal edema</strong> (some villi), <strong>focal &amp; slight</strong> trophoblastic proliferation, <strong>atypia absent</strong>.</li>
+              <li><strong>Lab:</strong> Triploid (69,XXY / 69,XXX / 69,XYY); &beta;-hCG less elevated (+ in tissue).</li>
+              <li><strong>Risk:</strong> Malignancy is <strong>rare</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- GTN: INVASIVE MOLE, CHORIOCARCINOMA, PSTT -->
+        <div class="card-grid three-col">
+          <div class="card border-amber">
+            <h3>Invasive Mole</h3>
+            <ul style="font-size:0.9rem;">
+              <li>Locally invasive <strong>complete mole</strong> penetrating deeply into myometrium (may perforate wall).</li>
+              <li><strong>Retains hydropic villi</strong> (active cyto- &amp; syncytiotrophoblast proliferation).</li>
+              <li><strong>Does NOT metastasise</strong>.</li>
+              <li>Persistent &uarr; &beta;-hCG; <strong>responds well to chemotherapy</strong>.</li>
+            </ul>
+          </div>
+          <div class="card border-crimson">
+            <h3>Choriocarcinoma</h3>
+            <ul style="font-size:0.9rem;">
+              <li><strong>Precursors:</strong> <strong>50%</strong> hydatidiform mole, <strong>25%</strong> abortion, <strong>22%</strong> normal pregnancy, rest ectopic.</li>
+              <li><strong>Morphology:</strong> Soft yellow-white fleshy haemorrhagic/necrotic mass; <strong>ABSENT chorionic villi</strong>; malignant cyto- &amp; syncytiotrophoblast.</li>
+              <li><strong>Metastasis (vascular):</strong> <strong>Lungs (50%)</strong>, <strong>vagina (30–40%)</strong>, brain, liver, kidneys.</li>
+              <li>Bloody brownish discharge + rising &beta;-hCG; <strong>no marked uterine enlargement</strong>. <strong>Highly chemosensitive (curable even w/ mets)</strong>.</li>
+            </ul>
+          </div>
+          <div class="card border-purple">
+            <h3>Placental Site Trophoblastic Tumour (PSTT)</h3>
+            <ul style="font-size:0.9rem;">
+              <li>Derived from <strong>intermediate trophoblast</strong> (larger than cytotrophoblast, <strong>mononuclear</strong>).</li>
+              <li>Secretes <strong>human placental lactogen (hPL)</strong>; low hCG.</li>
+              <li>Arises months to years after pregnancy.</li>
+              <li><strong>Less sensitive to chemotherapy</strong>; poor prognosis if spread beyond uterus.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Moles, ChorioCa &amp; PSTT?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-gtd" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-review" type="button">Next: Flashcards &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: HIGH-YIELD FLASHCARDS
+           ================================================================= -->
+      <section id="tab-review" class="tab-section">
+        <div class="section-banner top-amber">
+          <h2>4. High-Yield Flashcards</h2>
+          <p>Tap any card to reveal the exam answer.</p>
+        </div>
+        <div class="card border-amber">
+          <h3>10 High-Yield Buzzwords</h3>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>1. Ectopic pregnancy classic triad</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Amenorrhoea, lower abdominal/pelvic pain, and vaginal bleeding</strong>. Rupture causes haemoperitoneum and hypovolaemic shock.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>2. Chorionic villus bilayer</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Villous core covered by an <strong>inner cytotrophoblast</strong> layer and an <strong>outer syncytiotrophoblast</strong> layer.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>3. Complete mole karyotype &amp; origin</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>46,XX (or 46,XY) androgenetic</strong>: 1 or 2 sperms fertilise an <strong>empty ovum</strong> (no maternal DNA).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>4. Partial mole karyotype &amp; origin</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Triploid (69,XXY / 69,XXX / 69,XYY)</strong>: normal ovum + 2 haploid sperms (or 1 diploid sperm). Contains foetal parts.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>5. "Snowstorm" ultrasound appearance</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Classic ultrasound finding of a <strong>hydatidiform mole</strong>: larger-than-dates uterus, echogenic vesicular pattern, <strong>absent foetal heartbeat</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>6. Why do GTD patients get hyperthyroidism?</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Markedly elevated <strong>hCG / chorionic thyrotropin</strong> stimulates the thyroid gland &rarr; palpitations, tachycardia, hyperthyroidism.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>7. Invasive mole vs Choriocarcinoma</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Invasive mole</strong> retains <strong>hydropic chorionic villi</strong> and does <em>not</em> metastasise. <strong>Choriocarcinoma</strong> has <strong>absent chorionic villi</strong> and metastasises early via blood.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>8. Choriocarcinoma precursors</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>50% hydatidiform mole</strong>, <strong>25% previous abortion</strong>, <strong>22% normal pregnancy</strong>, rest ectopic pregnancy.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>9. Choriocarcinoma top metastatic sites</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Early vascular spread to <strong>lungs (50%)</strong>, <strong>vagina (30–40%)</strong>, brain, liver, and kidneys. <strong>Highly chemosensitive</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>10. PSTT cell of origin, marker &amp; prognosis</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Intermediate trophoblast</strong> (mononuclear), secretes <strong>human placental lactogen (hPL)</strong>, <strong>less chemosensitive</strong> with poor prognosis if spread beyond uterus.</div></div>
+        </div>
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Ready for the 12 NBME-style MCQs?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-review" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-quiz" type="button">Start NBME Quiz &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 5: 12 NBME-STYLE MCQs (5 OPTIONS A-E)
+           ================================================================= -->
+      <section id="tab-quiz" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>5. NBME-Style Clinical Vignette MCQs (12 Questions)</h2>
+          <p>5 options each (A–E) with instant green/red feedback, Robbins 10th Ed. rationales, and safe localStorage persistence.</p>
+        </div>
+        <div id="quizContainer"></div>
+        <div class="score-summary-card">
+          <div style="text-transform:uppercase; letter-spacing:0.08em; font-size:0.85rem; color:#99f6e4; font-weight:700;">Final Performance Summary</div>
+          <div class="score-big" id="finalScoreText">0 / 12</div>
+          <div id="finalPercentText" style="font-size:1.1rem; color:#e2e8f0;">0% Accuracy</div>
+          <div class="mastery-badge" id="masteryBadge">Answer questions above to track your mastery</div>
+          <div><button class="btn-reset" id="btnResetQuiz" type="button" style="background:rgba(255,255,255,0.2);">Reset Quiz Only</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <strong>MAHSA University &bull; Faculty of Medicine (MBBS Year 2 Pathology)</strong><br>
+    Source: <em>Robbins &amp; Cotran Pathologic Basis of Disease (10th Edition)</em>. Offline-ready single-file HTML.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const mem = {};
+      const Storage = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+        remove(k) { try { window.localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+      };
+
+      const KEY_SEC = 'mahsa_gtd_sections_v1';
+      const KEY_ANS = 'mahsa_gtd_answers_v1';
+      let completedSections = [], userAnswers = {};
+      try {
+        completedSections = JSON.parse(Storage.get(KEY_SEC) || '[]');
+        userAnswers = JSON.parse(Storage.get(KEY_ANS) || '{}');
+      } catch (e) { completedSections = []; userAnswers = {}; }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(showToast._tm);
+        showToast._tm = setTimeout(() => t.classList.remove('show'), 2500);
+      }
+
+      const QUESTIONS = [
+        { id: 1, border: 'border-crimson', topic: 'Ectopic Pregnancy',
+          stem: 'A 20-year-old woman presents with sudden-onset severe lower abdominal pain, nausea, vomiting, tachycardia, and a blood pressure of 90/60 mmHg. She has no fever and her last menstrual period was 7 weeks ago. What is the single most urgent first-line investigation?',
+          options: ['Serum CA-125', 'Urgent urine or serum beta-hCG', 'Endometrial biopsy', 'Pelvic MRI', 'Cervical Pap smear'],
+          correct: 1, rationale: 'In a haemodynamically unstable reproductive-age woman with amenorrhoea, <strong>ruptured ectopic pregnancy</strong> must be ruled out immediately with an <strong>urgent urine or serum &beta;-hCG</strong>.' },
+        { id: 2, border: 'border-teal', topic: 'Placental Structure',
+          stem: 'Each functional chorionic villus of the foetal placenta has a stromal core covered by which two trophoblastic layers (from inner to outer)?',
+          options: ['Inner syncytiotrophoblast, outer cytotrophoblast', 'Inner cytotrophoblast, outer syncytiotrophoblast', 'Inner decidua basalis, outer mesothelium', 'Inner intermediate trophoblast, outer decidua', 'Inner amnion, outer chorion'],
+          correct: 1, rationale: 'The villous core is covered by an <strong>inner layer of cytotrophoblast</strong> and an <strong>outer layer of syncytiotrophoblast</strong>.' },
+        { id: 3, border: 'border-crimson', topic: 'Complete Mole Genetics',
+          stem: 'Which chromosomal mechanism produces a complete hydatidiform mole?',
+          options: ['Normal ovum fertilised by two haploid sperms (69,XXY)', 'Empty ovum fertilised by one duplicating sperm or two sperms (46,XX / 46,XY)', 'Trisomy 21 nondisjunction', 'Monosomy X (45,X)', 'Balanced Robertsonian translocation'],
+          correct: 1, rationale: 'A <strong>complete mole</strong> is androgenetic (no maternal DNA): an <strong>empty ovum</strong> fertilised by 1 or 2 sperms yielding <strong>46,XX or 46,XY</strong>.' },
+        { id: 4, border: 'border-indigo', topic: 'Partial Mole',
+          stem: 'Products of conception from a 16-week missed abortion show a mixture of normal chorionic villi, focally hydropic villi with slight focal trophoblastic proliferation, no atypia, and identifiable foetal parts. What is the expected karyotype?',
+          options: ['46,XX', '46,XY', '69,XXY (triploid)', '45,X', '47,XX,+18'],
+          correct: 2, rationale: 'A <strong>partial hydatidiform mole</strong> shows focal villous edema, slight focal trophoblastic proliferation, and foetal parts, with a <strong>triploid karyotype (69,XXY / 69,XXX / 69,XYY)</strong>.' },
+        { id: 5, border: 'border-purple', topic: 'Complete Mole Presentation',
+          stem: 'An 18-year-old woman at 16 weeks gestation presents with vomiting 10 times a day, vaginal bleeding, palpitations, and a uterus larger than expected for gestational age. Pelvic ultrasound shows a "snowstorm" appearance with no foetal heartbeat. Which hormone mediates her palpitations?',
+          options: ['Oestrogen', 'Progesterone', 'Human chorionic gonadotropin (hCG) / chorionic thyrotropin', 'Human placental lactogen (hPL)', 'Prolactin'],
+          correct: 2, rationale: 'Very high <strong>hCG / chorionic thyrotropin</strong> stimulates the thyroid gland, causing <strong>hyperthyroidism and palpitations</strong>.' },
+        { id: 6, border: 'border-amber', topic: 'Complete vs Partial Risk',
+          stem: 'Approximately what percentage of complete hydatidiform moles progress to choriocarcinoma?',
+          options: ['<0.1%', '2%', '25%', '50%', '90%'],
+          correct: 1, rationale: 'Approximately <strong>2% of complete moles</strong> undergo malignant transformation to choriocarcinoma (whereas malignancy in partial moles is rare).' },
+        { id: 7, border: 'border-amber', topic: 'Invasive Mole',
+          stem: 'After evacuation of a complete mole, a woman has persistently elevated serum &beta;-hCG. Hysterectomy reveals a haemorrhagic mass penetrating half the myometrium. Microscopy shows hydropic chorionic villi proliferating deeply into smooth muscle with active cyto- and syncytiotrophoblasts. What is the diagnosis?',
+          options: ['Partial mole', 'Invasive mole', 'Choriocarcinoma', 'Placental site trophoblastic tumour', 'Endometrial adenocarcinoma'],
+          correct: 1, rationale: 'An <strong>invasive mole</strong> is a locally invasive complete mole that <strong>retains hydropic chorionic villi</strong> penetrating the myometrium; it does <em>not</em> metastasise and responds well to chemotherapy.' },
+        { id: 8, border: 'border-crimson', topic: 'Choriocarcinoma Precursors',
+          stem: 'Which preceding pregnancy event accounts for the largest proportion (50%) of gestational choriocarcinoma cases?',
+          options: ['Normal term pregnancy (22%)', 'Previous abortion (25%)', 'Hydatidiform mole (50%)', 'Ectopic pregnancy (~3%)', 'Stillbirth'],
+          correct: 2, rationale: 'Gestational choriocarcinoma arises from: <strong>50% hydatidiform mole</strong>, 25% previous abortion, 22% normal pregnancy, and the rest ectopic.' },
+        { id: 9, border: 'border-crimson', topic: 'Choriocarcinoma Histology',
+          stem: 'Which histologic feature definitively distinguishes choriocarcinoma from an invasive mole?',
+          options: ['Presence of cytotrophoblasts', 'Presence of syncytiotrophoblasts', 'Absence of chorionic villi', 'Haemorrhage and necrosis', 'Myometrial invasion'],
+          correct: 2, rationale: '<strong>Choriocarcinoma</strong> shows malignant cyto- and syncytiotrophoblast with <strong>ABSENT chorionic villi</strong>, whereas invasive mole retains hydropic villi.' },
+        { id: 10, border: 'border-blue', topic: 'Choriocarcinoma Metastasis',
+          stem: 'What is the most common site of distant vascular metastasis in gestational choriocarcinoma (50% of cases)?',
+          options: ['Bone marrow', 'Lungs', 'Brain', 'Spleen', 'Thyroid'],
+          correct: 1, rationale: 'Choriocarcinoma spreads haematogenously early, most commonly to the <strong>lungs (50%)</strong> and vagina (30–40%), followed by brain, liver, and kidneys.' },
+        { id: 11, border: 'border-emerald', topic: 'Choriocarcinoma Treatment',
+          stem: 'A 29-year-old woman with metastatic gestational choriocarcinoma involving the lungs asks about her prognosis. Which statement is most accurate?',
+          options: ['It is uniformly fatal within 6 months', 'It is highly sensitive to chemotherapy and complete cure can be achieved even with distant metastases', 'It is completely resistant to chemotherapy', 'Radiation alone is curative', 'Only palliative care is indicated'],
+          correct: 1, rationale: 'Gestational choriocarcinoma is <strong>highly sensitive to chemotherapy</strong>; complete cure can be achieved even in patients with distant metastases.' },
+        { id: 12, border: 'border-purple', topic: 'PSTT',
+          stem: 'A 33-year-old woman develops irregular bleeding 18 months after a normal pregnancy. Uterine biopsy shows sheets of larger, mononuclear trophoblastic cells infiltrating the myometrium without chorionic villi. Serum hCG is only mildly elevated, but which hormone is strongly produced?',
+          options: ['Human placental lactogen (hPL)', 'Alpha-fetoprotein (AFP)', 'CA-125', 'Calcitonin', 'Inhibin'],
+          correct: 0, rationale: '<strong>Placental site trophoblastic tumour (PSTT)</strong> arises from mononuclear <strong>intermediate trophoblasts</strong>, secretes <strong>hPL</strong>, and is less sensitive to chemotherapy.' }
+      ];
+
+      // GTD Filter
+      document.querySelectorAll('#gtdFilters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#gtdFilters .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.getAttribute('data-filter');
+          document.querySelectorAll('#gtdTable tbody tr').forEach(row => {
+            row.style.display = (f === 'all' || row.getAttribute('data-cat') === f) ? '' : 'none';
+          });
+        });
+      });
+
+      // Accordions
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+      });
+
+      // Tabs
+      function switchTab(id) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === id));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchTab(t.getAttribute('data-tab'))));
+      document.querySelectorAll('.btn-goto').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-target'))));
+
+      // Reading progress
+      function updateReadingUI() {
+        const done = completedSections.length;
+        document.getElementById('readingProgressBar').style.width = `${Math.round((done / 4) * 100)}%`;
+        document.getElementById('readingProgressText').textContent = `${done} / 4 Sections`;
+        document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.toggle('completed', completedSections.includes(tab.getAttribute('data-tab'))));
+        document.querySelectorAll('.btn-complete').forEach(btn => {
+          const sec = btn.getAttribute('data-section');
+          if (completedSections.includes(sec)) { btn.textContent = 'Completed \u2713'; btn.style.background = '#059669'; }
+          else { btn.textContent = 'Mark Section Complete'; btn.style.background = ''; }
+        });
+      }
+      document.querySelectorAll('.btn-complete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-section');
+          if (!completedSections.includes(sec)) {
+            completedSections.push(sec);
+            Storage.set(KEY_SEC, JSON.stringify(completedSections));
+            updateReadingUI();
+            showToast('Section marked complete!');
+          }
+        });
+      });
+
+      // Quiz
+      function renderQuiz() {
+        const c = document.getElementById('quizContainer');
+        c.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        QUESTIONS.forEach(q => {
+          const card = document.createElement('div');
+          card.className = `mcq-card ${q.border}`;
+          const saved = userAnswers[q.id];
+          const answered = saved !== undefined;
+          const optsHtml = q.options.map((opt, idx) => {
+            let cls = 'mcq-option';
+            if (answered) {
+              if (idx === q.correct) cls += ' correct';
+              else if (idx === saved) cls += ' incorrect';
+            }
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>
+                      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+          }).join('');
+          card.innerHTML = `
+            <div class="mcq-meta"><span class="mcq-qnum">Question ${q.id} of ${QUESTIONS.length}</span><span class="pill pill-slate">${q.topic}</span></div>
+            <div class="mcq-stem">${q.stem}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-rationale ${answered ? 'show' : ''}"><strong>${answered ? (saved === q.correct ? '&#10003; Correct! ' : '&#10007; Incorrect. ') : ''}Explanation (Robbins 10th Ed.):</strong><br>${q.rationale}</div>`;
+          c.appendChild(card);
+        });
+        c.querySelectorAll('.mcq-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            userAnswers[Number(btn.getAttribute('data-qid'))] = Number(btn.getAttribute('data-idx'));
+            Storage.set(KEY_ANS, JSON.stringify(userAnswers));
+            renderQuiz();
+            updateQuizUI();
+          });
+        });
+        updateQuizUI();
+      }
+
+      function updateQuizUI() {
+        const answeredCount = Object.keys(userAnswers).length;
+        let correctCount = 0;
+        QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.correct) correctCount++; });
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        document.getElementById('quizProgressBar').style.width = `${Math.round((answeredCount / QUESTIONS.length) * 100)}%`;
+        document.getElementById('quizProgressText').textContent = `${answeredCount} / ${QUESTIONS.length} Answered (${pct}%)`;
+        document.getElementById('finalScoreText').textContent = `${correctCount} / ${QUESTIONS.length}`;
+        document.getElementById('finalPercentText').textContent = `${pct}% Accuracy (${answeredCount} answered)`;
+        const badge = document.getElementById('masteryBadge');
+        if (answeredCount === 0) badge.textContent = 'Answer questions above to track your mastery';
+        else if (pct >= 85) badge.textContent = 'Distinction Level — Exam Ready!';
+        else if (pct >= 70) badge.textContent = 'Strong Pass — Solid GTD Pathology Mastery';
+        else if (pct >= 50) badge.textContent = 'Borderline — Review Missed Vignettes';
+        else badge.textContent = 'Needs Revision — Re-read Tabs 2 & 3';
+        const qTab = document.querySelector('.nav-tab[data-tab="tab-quiz"]');
+        if (qTab) qTab.classList.toggle('completed', answeredCount === QUESTIONS.length);
+      }
+
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        userAnswers = {}; Storage.remove(KEY_ANS); renderQuiz(); showToast('Quiz answers reset.');
+      });
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        completedSections = []; userAnswers = {};
+        Storage.remove(KEY_SEC); Storage.remove(KEY_ANS);
+        updateReadingUI(); renderQuiz(); showToast('All reading and quiz progress cleared.');
+      });
+
+      updateReadingUI();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
