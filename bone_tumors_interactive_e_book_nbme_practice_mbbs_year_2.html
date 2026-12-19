@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bone Tumors: Benign &amp; Malignant Pathology | MAHSA University MBBS Year 2</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       Zero external dependencies for reliable offline/iFrame/LMS rendering.
+       ========================================================================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --bg-warm: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+
+      /* Distinct Accent Borders */
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-crimson: #dc2626;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER & STICKY TOP PROGRESS BAR
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, #115e59 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(20, 184, 166, 0.5);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .app-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(220, 38, 38, 0.85);
+      border-color: #ef4444;
+    }
+
+    /* Sticky Progress Strip */
+    .sticky-progress {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.6rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .progress-track {
+      width: 140px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-600), var(--accent-blue));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* =========================================================================
+       NAVIGATION TABS (Responsive Sidebar on Desktop, Top Scroll Tabs on Mobile)
+       ========================================================================= */
+    .app-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 260px 1fr;
+        align-items: start;
+      }
+    }
+
+    .nav-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 960px) {
+      .nav-panel {
+        flex-direction: column;
+        position: sticky;
+        top: 64px;
+        padding: 1rem;
+      }
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--navy-700);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+      color: var(--navy-900);
+    }
+
+    .nav-tab.active {
+      background: var(--teal-50);
+      color: #0f766e;
+      border-color: #99f6e4;
+      border-left: 4px solid var(--teal-600);
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .nav-tab.active .nav-num {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .nav-done {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--accent-emerald);
+      display: none;
+    }
+
+    .nav-tab.completed .nav-done {
+      display: inline;
+    }
+
+    /* =========================================================================
+       TAB SECTIONS & CARDS
+       ========================================================================= */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-light);
+      border-top: 5px solid var(--teal-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      font-size: 1.45rem;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-banner p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .card-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Distinct Colored Left/Top Borders */
+    .border-teal { border-left: 6px solid var(--accent-teal); }
+    .border-indigo { border-left: 6px solid var(--accent-indigo); }
+    .border-amber { border-left: 6px solid var(--accent-amber); }
+    .border-crimson { border-left: 6px solid var(--accent-crimson); }
+    .border-emerald { border-left: 6px solid var(--accent-emerald); }
+    .border-purple { border-left: 6px solid var(--accent-purple); }
+    .border-blue { border-left: 6px solid var(--accent-blue); }
+    .border-rose { border-left: 6px solid var(--accent-rose); }
+
+    .top-teal { border-top: 5px solid var(--accent-teal); }
+    .top-indigo { border-top: 5px solid var(--accent-indigo); }
+    .top-amber { border-top: 5px solid var(--accent-amber); }
+    .top-crimson { border-top: 5px solid var(--accent-crimson); }
+    .top-purple { border-top: 5px solid var(--accent-purple); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.6rem 0 0.9rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-indigo { background: #e0e7ff; color: #3730a3; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-crimson { background: #fee2e2; color: #991b1b; }
+    .pill-emerald { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--navy-900);
+      margin-bottom: 0.25rem;
+    }
+
+    .card h4 {
+      font-size: 1rem;
+      color: var(--navy-800);
+      margin: 0.85rem 0 0.35rem;
+    }
+
+    .card ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .pearl-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+      color: #134e4a;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+      color: #7f1d1d;
+    }
+
+    /* Subheadings */
+    .category-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-800);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 1.5rem 0 0.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* =========================================================================
+       TABLES (Responsive horizontal scroll on narrow screens)
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--navy-700);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .filter-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    /* =========================================================================
+       ACCORDIONS / FLASHCARDS
+       ========================================================================= */
+    .accordion-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      background: #f8fafc;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+      background: #f1f5f9;
+    }
+
+    .accordion-icon {
+      font-size: 1.1rem;
+      color: var(--teal-600);
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0.95rem 1.1rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* =========================================================================
+       INLINE SVG SCHEMATIC CONTAINERS
+       ========================================================================= */
+    .svg-figure {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      margin-top: 0.85rem;
+      text-align: center;
+    }
+
+    .svg-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    /* Mark Complete Button */
+    .mark-complete-wrap {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      background: var(--teal-600);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #0f766e;
+    }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-900);
+    }
+
+    /* =========================================================================
+       NBME-STYLE MCQ QUIZ CARDS
+       ========================================================================= */
+    .mcq-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mcq-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mcq-qnum {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-700);
+    }
+
+    .mcq-stem {
+      font-size: 1rem;
+      color: var(--navy-900);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      width: 100%;
+    }
+
+    .mcq-option:hover:not(:disabled) {
+      border-color: var(--teal-500);
+      background: var(--teal-50);
+    }
+
+    .mcq-option:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--navy-800);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .mcq-option.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #064e3b;
+      font-weight: 600;
+    }
+
+    .mcq-option.correct .opt-letter {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .mcq-option.incorrect {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
+    .mcq-option.incorrect .opt-letter {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .mcq-rationale {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy-800);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .mcq-rationale.show {
+      display: block;
+    }
+
+    .score-summary-card {
+      background: linear-gradient(135deg, var(--navy-900), #115e59);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .score-big {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0.4rem 0;
+    }
+
+    .mastery-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 0.6rem 0 1rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      margin-top: 2rem;
+    }
+
+    /* Custom Toast Notification (replaces alert/confirm) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="brand-badge">MAHSA University &bull; MBBS Year 2 Pathology</span>
+        <h1 class="app-title">Bone Tumors: Benign &amp; Malignant Pathology</h1>
+        <p class="app-subtitle">MBBS Year 2 | MAHSA University | Robbins &amp; Cotran 10th Edition</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-reset" id="btnResetAll" type="button">Reset All Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS BAR -->
+  <div class="sticky-progress">
+    <div class="progress-inner">
+      <div class="progress-group">
+        <span>Reading Progress:</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="readingProgressBar"></div>
+        </div>
+        <span id="readingProgressText">0 / 4 Sections</span>
+      </div>
+      <div class="progress-group">
+        <span>NBME Quiz Score:</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar"></div>
+        </div>
+        <span id="quizProgressText">0 / 12 Answered (0%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-shell">
+
+    <!-- NAVIGATION SIDEBAR / TABS -->
+    <nav class="nav-panel" aria-label="E-book Sections">
+      <button class="nav-tab active" data-tab="tab-overview" type="button">
+        <span class="nav-num">1</span>
+        <span>Overview &amp; Classification</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-benign" type="button">
+        <span class="nav-num">2</span>
+        <span>Benign Bone Tumors</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-malignant" type="button">
+        <span class="nav-num">3</span>
+        <span>Malignant &amp; Metastatic</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-review" type="button">
+        <span class="nav-num">4</span>
+        <span>High-Yield Rapid Review</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-quiz" type="button">
+        <span class="nav-num">5</span>
+        <span>NBME-Style MCQs (12)</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+    </nav>
+
+    <!-- CONTENT AREA -->
+    <main>
+
+      <!-- ===================================================================
+           TAB 1: OVERVIEW & CLASSIFICATION
+           =================================================================== -->
+      <section id="tab-overview" class="tab-section active">
+        <div class="section-banner top-teal">
+          <h2>1. Overview &amp; Classification of Bone Tumors</h2>
+          <p>Bone tumors are classified according to the normal cell type present and the extracellular matrix produced. Always correlate <strong>age</strong>, <strong>anatomical site</strong>, and <strong>radiographic features</strong> with histology.</p>
+        </div>
+
+        <div class="card-grid two-col">
+          <div class="card border-teal">
+            <h3>Learning Outcomes</h3>
+            <ul>
+              <li>Classify bone tumors (benign vs. malignant) based on matrix and cell of origin.</li>
+              <li>Describe the <strong>etiopathogenesis</strong>, <strong>pathology</strong>, <strong>radiology</strong>, and <strong>clinical features</strong> of key benign and malignant bone tumors.</li>
+              <li>Distinguish osteosarcoma, chondrosarcoma, and Ewing sarcoma using age, location, genetics, and microscopy.</li>
+              <li>Recognize metastatic tumors as the most common skeletal malignancy.</li>
+            </ul>
+          </div>
+
+          <div class="card border-indigo">
+            <h3>Core Principles &amp; Diagnostic Approach</h3>
+            <ul>
+              <li><strong>Primary bone tumors</strong> are rare (~2,400 new bone sarcomas/year in the US).</li>
+              <li><strong>Most common overall:</strong> Metastatic tumors and hematopoietic malignancies (e.g., multiple myeloma).</li>
+              <li><strong>Radiology (X-ray/CT/MRI):</strong> <em>Main diagnostic modality</em> (guides location, margins, periosteal reaction).</li>
+              <li><strong>Biopsy:</strong> Required for <em>definitive diagnosis</em>.</li>
+              <li><strong>Clinical presentation:</strong> Benign tumors are often asymptomatic/incidental; others cause pain, slow-growing mass, or pathologic fracture.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card border-blue">
+          <h3>Interactive WHO / Robbins Classification Table (10th Ed.)</h3>
+          <p style="font-size:0.92rem; color:var(--text-muted);">Filter by matrix category to quickly review behavior, classic sites, peak age, and key morphology.</p>
+
+          <div class="filter-bar" id="classificationFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="benign" type="button">Benign</button>
+            <button class="filter-btn" data-filter="malignant" type="button">Malignant</button>
+            <button class="filter-btn" data-filter="cartilage" type="button">Cartilage-forming (40%)</button>
+            <button class="filter-btn" data-filter="bone" type="button">Bone-forming (32%)</button>
+            <button class="filter-btn" data-filter="unknown" type="button">Unknown Origin (19%)</button>
+            <button class="filter-btn" data-filter="notochordal" type="button">Notochordal (5%)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="classificationTable">
+              <thead>
+                <tr>
+                  <th>Category (%)</th>
+                  <th>Behavior</th>
+                  <th>Tumor Type</th>
+                  <th>Common Location</th>
+                  <th>Peak Age (yrs)</th>
+                  <th>Key Morphology</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="cartilage">
+                  <td><strong>Cartilage-forming (40%)</strong></td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Osteochondroma</strong></td>
+                  <td>Metaphysis of long bones</td>
+                  <td>10–30</td>
+                  <td>Bony excrescence (stalk) with hyaline cartilage cap</td>
+                </tr>
+                <tr data-cat="cartilage">
+                  <td>Cartilage-forming</td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Chondroma (Enchondroma)</strong></td>
+                  <td>Small bones of hands &amp; feet</td>
+                  <td>30–50</td>
+                  <td>Circumscribed hyaline cartilage nodule in medulla</td>
+                </tr>
+                <tr data-cat="cartilage">
+                  <td>Cartilage-forming</td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Chondroblastoma</strong></td>
+                  <td>Epiphysis of long bones</td>
+                  <td>10–20</td>
+                  <td>Circumscribed, pericellular calcification, S100+</td>
+                </tr>
+                <tr data-cat="cartilage">
+                  <td>Cartilage-forming</td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Chondromyxoid fibroma</strong></td>
+                  <td>Tibia, pelvis</td>
+                  <td>20–30</td>
+                  <td>Collagenous to myxoid matrix, stellate/spindle cells</td>
+                </tr>
+                <tr data-cat="cartilage">
+                  <td>Cartilage-forming</td>
+                  <td><span class="pill pill-crimson">Malignant</span></td>
+                  <td><strong>Chondrosarcoma</strong></td>
+                  <td>Pelvis, shoulder, ribs</td>
+                  <td>40–60</td>
+                  <td>Medulla through cortex; chondrocytes with atypia</td>
+                </tr>
+                <tr data-cat="bone">
+                  <td><strong>Bone-forming (32%)</strong></td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Osteoid osteoma</strong></td>
+                  <td>Metaphysis of long bones (appendicular)</td>
+                  <td>10–20</td>
+                  <td>Cortical, &lt;2 cm; interlacing trabeculae of woven bone</td>
+                </tr>
+                <tr data-cat="bone">
+                  <td>Bone-forming</td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Osteoblastoma</strong></td>
+                  <td>Vertebral column (posterior elements)</td>
+                  <td>10–20 / Adults</td>
+                  <td>&gt;2 cm; histology identical to osteoid osteoma</td>
+                </tr>
+                <tr data-cat="bone">
+                  <td>Bone-forming</td>
+                  <td><span class="pill pill-crimson">Malignant</span></td>
+                  <td><strong>Osteosarcoma</strong></td>
+                  <td>Metaphysis of distal femur, proximal tibia</td>
+                  <td>10–20 (&gt;40 2nd peak)</td>
+                  <td>Lifts periosteum; malignant cells producing lace-like osteoid</td>
+                </tr>
+                <tr data-cat="unknown">
+                  <td><strong>Unknown Origin (19%)</strong></td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Giant cell tumor</strong></td>
+                  <td>Epiphysis of long bones (around knee)</td>
+                  <td>20–40</td>
+                  <td>Destroys medulla/cortex; sheets of osteoclast-like giant cells</td>
+                </tr>
+                <tr data-cat="unknown">
+                  <td>Unknown Origin</td>
+                  <td><span class="pill pill-emerald">Benign</span></td>
+                  <td><strong>Aneurysmal bone cyst</strong></td>
+                  <td>Proximal tibia, distal femur, vertebra</td>
+                  <td>10–20</td>
+                  <td>Hemorrhagic spaces separated by cellular fibrous septae</td>
+                </tr>
+                <tr data-cat="unknown">
+                  <td>Unknown Origin</td>
+                  <td><span class="pill pill-crimson">Malignant</span></td>
+                  <td><strong>Ewing sarcoma</strong></td>
+                  <td>Diaphysis of long bones, pelvis</td>
+                  <td>10–20</td>
+                  <td>Sheets of primitive small round blue cells; Homer-Wright rosettes</td>
+                </tr>
+                <tr data-cat="unknown">
+                  <td>Unknown Origin</td>
+                  <td><span class="pill pill-crimson">Malignant</span></td>
+                  <td><strong>Adamantinoma</strong></td>
+                  <td>Tibia</td>
+                  <td>30–40</td>
+                  <td>Cortical, fibrous bone matrix with epithelial islands</td>
+                </tr>
+                <tr data-cat="notochordal">
+                  <td><strong>Notochordal (5%)</strong></td>
+                  <td><span class="pill pill-crimson">Malignant</span></td>
+                  <td><strong>Chordoma</strong></td>
+                  <td>Clivus, sacrum</td>
+                  <td>30–60</td>
+                  <td>Destroys medulla/cortex; foamy cells in myxoid matrix</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing classification &amp; diagnostic principles?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-overview" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-benign" type="button">Next: Benign Tumors &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 2: BENIGN BONE TUMORS
+           =================================================================== -->
+      <section id="tab-benign" class="tab-section">
+        <div class="section-banner top-emerald">
+          <h2>2. Benign Bone Tumors</h2>
+          <p>Organized by matrix type: Bone-forming, Cartilage-forming, and Tumors of Unknown Origin. Pay close attention to <strong>size</strong>, <strong>NSAID response</strong>, <strong>epiphyseal vs. metaphyseal site</strong>, and <strong>key genetics</strong>.</p>
+        </div>
+
+        <!-- BONE FORMING -->
+        <div class="category-heading">&#129460; Bone-Forming Benign Tumors</div>
+        <div class="card border-amber">
+          <h3>Osteoid Osteoma vs. Osteoblastoma</h3>
+          <p style="font-size:0.94rem; color:var(--text-muted);">Both produce unmineralized osteoid/woven bone and share <strong>identical histopathology</strong>: randomly interconnected trabeculae of woven bone rimmed by prominent osteoblasts in loose, vascular connective tissue.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Osteoid Osteoma</th>
+                  <th>Osteoblastoma</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Size</strong></td>
+                  <td><strong>&lt; 2 cm</strong></td>
+                  <td><strong>&gt; 2 cm</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Peak Age</strong></td>
+                  <td>Teens and around 20 years</td>
+                  <td>Adults / Young adults</td>
+                </tr>
+                <tr>
+                  <td><strong>Common Site</strong></td>
+                  <td>Appendicular skeleton (cortex of long bones)</td>
+                  <td>Posterior spine (laminae, pedicles)</td>
+                </tr>
+                <tr>
+                  <td><strong>Pain &amp; Response</strong></td>
+                  <td><strong>Severe nocturnal pain, relieved by aspirin/NSAIDs</strong></td>
+                  <td>Dull pain, <strong>unresponsive to aspirin</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Reactive Cortical Bone</strong></td>
+                  <td><strong>Present</strong> (dense sclerosis around nidus)</td>
+                  <td>Not seen</td>
+                </tr>
+                <tr>
+                  <td><strong>Management</strong></td>
+                  <td>Radiofrequency ablation (RFA)</td>
+                  <td>Curettage / en bloc excision</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pearl-box">
+            <strong>MBBS Exam Tip:</strong> Night pain in a teenager's femur/tibia that magically disappears with aspirin/ibuprofen = <strong>Osteoid osteoma</strong>.
+          </div>
+        </div>
+
+        <!-- CARTILAGE FORMING -->
+        <div class="category-heading">&#129516; Cartilage-Forming Benign Tumors</div>
+        <div class="card-grid two-col">
+          <!-- Osteochondroma -->
+          <div class="card border-teal">
+            <h3>Osteochondroma (Exostosis)</h3>
+            <div class="badge-row">
+              <span class="pill pill-emerald">Most Common Benign Bone Tumor</span>
+              <span class="pill pill-teal">EXT1 / EXT2 Mutations</span>
+            </div>
+            <ul>
+              <li><strong>Pathogenesis:</strong> 85% solitary/sporadic; 15% multiple as part of autosomal dominant <em>Multiple Hereditary Exostosis</em> (<em>EXT1/EXT2</em> mutations).</li>
+              <li><strong>Site:</strong> Metaphysis near growth plate of long tubular bones (knee &gt; pelvis, scapula, ribs). Only in bones of endochondral origin.</li>
+              <li><strong>Epidemiology:</strong> M:F = 3:1. Solitary in adulthood; multiple in childhood.</li>
+              <li><strong>Morphology:</strong> Sessile or pedunculated bony stalk (1–20 cm) capped by hyaline cartilage covered by perichondrium.</li>
+              <li><strong>Clinical:</strong> Slow-growing mass; painful if nerve impinged or stalk fractured. Cured by simple excision.</li>
+            </ul>
+            <!-- Inline SVG: Osteochondroma -->
+            <div class="svg-figure">
+              <svg viewBox="0 0 260 150" width="240" height="138" aria-label="Osteochondroma stalk and cartilage cap schematic">
+                <!-- Bone shaft -->
+                <rect x="60" y="10" width="52" height="130" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                <rect x="74" y="15" width="24" height="120" fill="#f1f5f9"/>
+                <!-- Bony stalk projecting away from joint -->
+                <path d="M112 72 Q145 65 170 48 L182 64 Q150 86 112 96 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                <!-- Continuous marrow cavity -->
+                <path d="M98 76 Q142 70 167 55 L174 63 Q145 81 98 88 Z" fill="#f1f5f9"/>
+                <!-- Hyaline cartilage cap -->
+                <path d="M167 44 Q188 38 192 58 Q186 70 176 68 Q170 55 167 44 Z" fill="#99f6e4" stroke="#0d9488" stroke-width="2.5"/>
+                <!-- Labels -->
+                <text x="196" y="48" font-size="11" font-weight="700" fill="#0f766e">Cartilage cap</text>
+                <text x="130" y="108" font-size="10.5" font-weight="600" fill="#334155">Bony stalk</text>
+                <text x="10" y="80" font-size="10" fill="#475569">Metaphysis</text>
+              </svg>
+              <div class="svg-caption">Schematic: Osteochondroma showing continuous medullary cavity extending into a bony stalk capped by hyaline cartilage.</div>
+            </div>
+          </div>
+
+          <!-- Chondroma -->
+          <div class="card border-indigo">
+            <h3>Chondroma (Enchondroma)</h3>
+            <div class="badge-row">
+              <span class="pill pill-indigo">Most Common Intraosseous Cartilage Tumor</span>
+              <span class="pill pill-purple">IDH1 / IDH2 Mutations</span>
+            </div>
+            <ul>
+              <li><strong>Types:</strong> Medullary (<em>enchondroma</em>) or surface (<em>juxtacortical</em>).</li>
+              <li><strong>Site:</strong> Solitary metaphyseal lesions of <strong>small tubular bones of hands &amp; feet</strong>. Peak age 20–40 yrs.</li>
+              <li><strong>Radiology:</strong> Circumscribed lucency with <strong>central irregular calcifications</strong>, sclerotic rim, and intact cortex.</li>
+              <li><strong>Morphology:</strong> Well-circumscribed grey-blue translucent nodules (&lt;3 cm) of hyaline cartilage with benign chondrocytes.</li>
+              <li><strong>Syndromes:</strong> <em>Ollier disease</em> (multiple enchondromas) &amp; <em>Maffucci syndrome</em> (multiple enchondromas + soft tissue hemangiomas).</li>
+            </ul>
+          </div>
+
+          <!-- Chondroblastoma -->
+          <div class="card border-purple">
+            <h3>Chondroblastoma</h3>
+            <div class="badge-row">
+              <span class="pill pill-purple">Epiphyseal</span>
+              <span class="pill pill-slate">S100+</span>
+              <span class="pill pill-amber">Males &lt;20 yrs</span>
+            </div>
+            <ul>
+              <li><strong>Site:</strong> <strong>Epiphyseal end</strong> of long bones (femur, humerus, tibia).</li>
+              <li><strong>Clinical:</strong> Quite painful; predominantly affects males &lt;20 yrs.</li>
+              <li><strong>Radiology:</strong> Well-defined lytic lesion in the epiphysis.</li>
+              <li><strong>Microscopy:</strong> Cellular tumor of chondroblasts (histiocyte-like nuclei with <strong>intranuclear grooves</strong>) + osteoclast-type giant cells; pericellular calcification.</li>
+            </ul>
+          </div>
+
+          <!-- Chondromyxoid Fibroma -->
+          <div class="card border-blue">
+            <h3>Chondromyxoid Fibroma</h3>
+            <div class="badge-row">
+              <span class="pill pill-slate">Benign Cartilaginous</span>
+              <span class="pill pill-teal">20–30 yrs</span>
+            </div>
+            <ul>
+              <li><strong>Site:</strong> Long bones of adults (tibia, pelvis); can affect hands, feet, ribs, vertebrae, skull base.</li>
+              <li><strong>Microscopy:</strong> <strong>Hypocellular lobules</strong> with a myxochondroid appearance, separated by intersecting <strong>highly cellular bands</strong> of fibroblast-like spindle cells and osteoclasts.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- UNKNOWN ORIGIN -->
+        <div class="category-heading">&#128269; Benign Tumors of Unknown Origin</div>
+        <div class="card-grid two-col">
+          <!-- Giant Cell Tumor -->
+          <div class="card border-crimson">
+            <h3>Giant Cell Tumor (Osteoclastoma)</h3>
+            <div class="badge-row">
+              <span class="pill pill-crimson">Epiphysis Around Knee</span>
+              <span class="pill pill-amber">RANKL Pathway</span>
+              <span class="pill pill-slate">20–40 yrs</span>
+            </div>
+            <ul>
+              <li><strong>Pathogenesis:</strong> RANK ligand (RANKL) signaling drives osteoclast proliferation.</li>
+              <li><strong>Site:</strong> <strong>Epiphysis</strong> of long bones around the knee (distal femur, proximal tibia). Can destroy cortex and cause pathologic fractures.</li>
+              <li><strong>Gross:</strong> Large, red-brown masses with cystic degeneration.</li>
+              <li><strong>Microscopy:</strong> Uniform oval mononuclear tumor cells + abundant <strong>osteoclast-type giant cells (&ge;100 nuclei)</strong>.</li>
+              <li><strong>Prognosis:</strong> Cured by curettage, but <strong>40–60% recur locally</strong>.</li>
+            </ul>
+            <!-- Inline SVG: Osteoclast giant cells -->
+            <div class="svg-figure">
+              <svg viewBox="0 0 240 120" width="220" height="110" aria-label="Osteoclast-like giant cell schematic">
+                <!-- Background oval mononuclear cells -->
+                <circle cx="30" cy="30" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                <circle cx="205" cy="25" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                <circle cx="28" cy="90" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                <circle cx="210" cy="92" r="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                <circle cx="65" cy="18" r="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                <circle cx="170" cy="98" r="7" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+                <!-- Large multinucleated giant cell -->
+                <ellipse cx="120" cy="60" rx="56" ry="34" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5"/>
+                <!-- Clustered nuclei -->
+                <circle cx="96" cy="52" r="5" fill="#4c1d95"/><circle cx="110" cy="48" r="5" fill="#4c1d95"/>
+                <circle cx="124" cy="46" r="5" fill="#4c1d95"/><circle cx="138" cy="52" r="5" fill="#4c1d95"/>
+                <circle cx="102" cy="65" r="5" fill="#4c1d95"/><circle cx="118" cy="62" r="5" fill="#4c1d95"/>
+                <circle cx="132" cy="66" r="5" fill="#4c1d95"/><circle cx="145" cy="60" r="5" fill="#4c1d95"/>
+                <circle cx="112" cy="74" r="5" fill="#4c1d95"/><circle cx="126" cy="76" r="5" fill="#4c1d95"/>
+                <text x="58" y="114" font-size="10.5" font-weight="700" fill="#831843">Multinucleated Giant Cell (100+ nuclei)</text>
+              </svg>
+              <div class="svg-caption">Schematic: Osteoclast-like giant cell surrounded by uniform oval mononuclear stromal cells.</div>
+            </div>
+          </div>
+
+          <!-- Aneurysmal Bone Cyst -->
+          <div class="card border-rose">
+            <h3>Aneurysmal Bone Cyst (ABC)</h3>
+            <div class="badge-row">
+              <span class="pill pill-rose">USP6-CDH11 (17p13)</span>
+              <span class="pill pill-indigo">Fluid-Fluid Levels</span>
+              <span class="pill pill-emerald">Adolescents</span>
+            </div>
+            <ul>
+              <li><strong>Pathogenesis:</strong> 70% have <strong>chromosome 17p13</strong> rearrangement (<em>USP6</em> fusion to promoter of <em>CDH11</em>).</li>
+              <li><strong>Site:</strong> Femur, tibia, and posterior elements of vertebral body.</li>
+              <li><strong>Radiology:</strong> Expansile, well-circumscribed lytic lesion with thin sclerotic <strong>"eggshell" / "soap bubble"</strong> appearance. CT/MRI shows classic <strong>fluid-fluid levels</strong>.</li>
+              <li><strong>Morphology:</strong> Multiloculated blood-filled spaces separated by cellular fibrous septae.</li>
+            </ul>
+            <!-- Inline SVG: Soap bubble appearance -->
+            <div class="svg-figure">
+              <svg viewBox="0 0 240 120" width="220" height="110" aria-label="Soap bubble radiographic appearance schematic">
+                <rect x="82" y="8" width="76" height="104" rx="8" fill="#1e293b"/>
+                <!-- Expansile lytic bubbles -->
+                <ellipse cx="120" cy="60" rx="34" ry="40" fill="#334155" stroke="#e2e8f0" stroke-width="2.5"/>
+                <circle cx="108" cy="44" r="14" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+                <circle cx="132" cy="52" r="12" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+                <circle cx="118" cy="72" r="16" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Fluid level line -->
+                <line x1="103" y1="74" x2="133" y2="74" stroke="#99f6e4" stroke-width="2" stroke-dasharray="3,2"/>
+                <text x="16" y="64" font-size="10.5" font-weight="700" fill="#334155">"Soap</text>
+                <text x="14" y="77" font-size="10.5" font-weight="700" fill="#334155">bubble"</text>
+                <text x="165" y="74" font-size="10" font-weight="700" fill="#0f766e">Fluid-fluid</text>
+                <text x="165" y="86" font-size="10" font-weight="700" fill="#0f766e">level (MRI)</text>
+              </svg>
+              <div class="svg-caption">Schematic: Expansile lytic lesion with thin "eggshell" rim and fluid-fluid level.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing Benign Bone Tumors?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-benign" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-malignant" type="button">Next: Malignant &amp; Metastatic &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 3: MALIGNANT BONE TUMORS & METASTASES
+           =================================================================== -->
+      <section id="tab-malignant" class="tab-section">
+        <div class="section-banner top-crimson">
+          <h2>3. Malignant Bone Tumors &amp; Metastatic Disease</h2>
+          <p>Master the big three primary malignant bone tumors (<strong>Osteosarcoma</strong>, <strong>Chondrosarcoma</strong>, <strong>Ewing Sarcoma</strong>) plus <strong>Skeletal Metastases</strong>.</p>
+        </div>
+
+        <!-- OSTEOSARCOMA -->
+        <div class="card border-crimson" style="margin-bottom:1.25rem;">
+          <h3>Osteosarcoma</h3>
+          <div class="badge-row">
+            <span class="pill pill-crimson">Most Common Primary Malignant Bone Tumor (20%)</span>
+            <span class="pill pill-amber">Bimodal: 10–20 yrs &amp; &gt;40 yrs</span>
+            <span class="pill pill-indigo">RB / TP53 / MDM2</span>
+          </div>
+          <div class="card-grid two-col" style="margin-top:0.5rem; margin-bottom:0;">
+            <div>
+              <ul>
+                <li><strong>Site:</strong> Metaphysis of long bones; <strong>50% around knee</strong> (distal femur / proximal tibia). Men &gt; women.</li>
+                <li><strong>Predispositions (2nd peak &gt;40 yrs):</strong> Paget disease, bone necrosis, prior radiotherapy.</li>
+                <li><strong>Pathogenesis:</strong> 70% have <strong>RB gene mutations</strong> (germline RB = <strong>1000-fold risk</strong>). Also <strong>TP53</strong> (Li-Fraumeni syndrome), <em>CDKN2A</em> inactivation, and <em>MDM2</em> overexpression.</li>
+                <li><strong>Radiology:</strong> Mixed lytic &amp; blastic mass with infiltrative margins. Breaks through cortex, lifting periosteum &rarr; triangular shadow called <strong>Codman triangle</strong> (aggressive tumor).</li>
+                <li><strong>Microscopy:</strong> Pleomorphic hyperchromatic nuclei, bizarre giant cells, atypical mitoses, necrosis. Diagnostic feature: <strong>fine lace-like osteoid</strong>. Abundant cartilage = <em>chondroblastic variant</em>.</li>
+                <li><strong>Management &amp; Spread:</strong> Hematogenous spread to <strong>lungs</strong>, bones, brain. Rx: <strong>Neoadjuvant chemo &rarr; Surgery &rarr; Post-op chemo</strong>.</li>
+              </ul>
+            </div>
+            <div>
+              <!-- Inline SVG: Codman Triangle -->
+              <div class="svg-figure" style="margin-top:0;">
+                <svg viewBox="0 0 260 150" width="240" height="138" aria-label="Codman triangle radiographic schematic">
+                  <!-- Background X-ray dark -->
+                  <rect x="0" y="0" width="260" height="150" rx="8" fill="#0f172a"/>
+                  <!-- Bone shaft -->
+                  <rect x="85" y="10" width="55" height="130" fill="#cbd5e1"/>
+                  <!-- Tumor mass breaking cortex -->
+                  <ellipse cx="145" cy="95" rx="36" ry="30" fill="#94a3b8" opacity="0.85"/>
+                  <!-- Lifted periosteum forming triangle -->
+                  <line x1="140" y1="36" x2="176" y2="96" stroke="#fde047" stroke-width="3"/>
+                  <!-- Triangle highlight -->
+                  <polygon points="140,36 140,78 164,78" fill="#fde047" opacity="0.45"/>
+                  <text x="15" y="45" font-size="11" font-weight="700" fill="#e2e8f0">Cortex</text>
+                  <line x1="56" y1="42" x2="86" y2="42" stroke="#e2e8f0" stroke-width="1.5"/>
+                  <text x="166" y="48" font-size="11" font-weight="700" fill="#fde047">Codman</text>
+                  <text x="166" y="61" font-size="11" font-weight="700" fill="#fde047">Triangle</text>
+                  <text x="15" y="102" font-size="10" fill="#cbd5e1">Lytic/blastic</text>
+                  <text x="15" y="114" font-size="10" fill="#cbd5e1">metaphyseal mass</text>
+                </svg>
+                <div class="svg-caption">X-ray schematic: Periosteal lifting forming the triangular <strong>Codman triangle</strong>.</div>
+              </div>
+              <!-- Inline SVG: Lace-like osteoid -->
+              <div class="svg-figure">
+                <svg viewBox="0 0 260 95" width="240" height="88" aria-label="Lace-like osteoid histology schematic">
+                  <rect x="0" y="0" width="260" height="95" rx="6" fill="#fdf2f8"/>
+                  <!-- Lace-like eosinophilic osteoid ribbons -->
+                  <path d="M20 50 Q55 20 90 50 T160 45 T240 55" fill="none" stroke="#db2777" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M40 75 Q80 40 120 70 T210 35" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+                  <!-- Pleomorphic dark malignant nuclei -->
+                  <ellipse cx="55" cy="34" rx="7" ry="5" fill="#312e81"/>
+                  <ellipse cx="105" cy="60" rx="8" ry="6" fill="#312e81"/>
+                  <ellipse cx="145" cy="30" rx="9" ry="5" fill="#312e81"/>
+                  <ellipse cx="185" cy="62" rx="7" ry="6" fill="#312e81"/>
+                  <ellipse cx="220" cy="42" rx="6" ry="7" fill="#312e81"/>
+                  <text x="14" y="88" font-size="10" font-weight="700" fill="#831843">Fine lace-like osteoid (pink) + pleomorphic malignant cells</text>
+                </svg>
+                <div class="svg-caption">Histology schematic: Diagnostic <strong>lace-like osteoid</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHONDROSARCOMA -->
+        <div class="card border-indigo" style="margin-bottom:1.25rem;">
+          <h3>Chondrosarcoma</h3>
+          <div class="badge-row">
+            <span class="pill pill-indigo">2nd Most Common Malignant Bone Tumor</span>
+            <span class="pill pill-amber">Age &gt;40 yrs (M:F = 2:1)</span>
+            <span class="pill pill-purple">Axial Skeleton</span>
+          </div>
+          <ul>
+            <li><strong>Site:</strong> Axial skeleton — especially <strong>pelvis, shoulder, and ribs</strong>.</li>
+            <li><strong>Pathogenesis:</strong> Arising in background of enchondroma: <strong>EXT</strong> gene mutations. Others: <strong>IDH1 / IDH2</strong> mutations and <strong>CDKN2A</strong> silencing (sporadic).</li>
+            <li><strong>Gross Morphology:</strong> Large bulky nodules of <strong>glistening gray-white translucent cartilage</strong> with gelatinous/myxoid matrix oozing from cut surface and spotty calcifications.</li>
+            <li><strong>Histological Variants:</strong> Conventional, <em>Dedifferentiated</em> (low-grade + high-grade component), <em>Clear cell</em> (abundant clear cytoplasm), and <em>Mesenchymal</em> (hyaline cartilage islands + small round blue cells).</li>
+            <li><strong>Prognosis &amp; Management:</strong> Grade 1 rarely metastasizes; Grade 3 metastasizes to lungs. Rx: Surgery &amp; chemotherapy.</li>
+          </ul>
+        </div>
+
+        <!-- EWING SARCOMA -->
+        <div class="card border-purple" style="margin-bottom:1.25rem;">
+          <h3>Ewing Sarcoma</h3>
+          <div class="badge-row">
+            <span class="pill pill-purple">6–10% of Bone Tumors</span>
+            <span class="pill pill-crimson">EWSR1 (chr 22) – FLI1 (chr 11)</span>
+            <span class="pill pill-amber">&lt;20 yrs (Boys &gt; Girls)</span>
+          </div>
+          <div class="card-grid two-col" style="margin-top:0.5rem; margin-bottom:0;">
+            <div>
+              <ul>
+                <li><strong>Site:</strong> <strong>Diaphysis</strong> of long tubular bones (femur) and flat bones of pelvis.</li>
+                <li><strong>Clinical (Osteomyelitis Mimic!):</strong> Painful, tender, warm, swollen mass with <strong>fever, elevated ESR, anemia, and leukocytosis</strong>.</li>
+                <li><strong>Radiology:</strong> Destructive lytic lesion with permeative ("moth-eaten") margins and layered periosteal reaction &rarr; <strong>"Onion-skin" appearance</strong>.</li>
+                <li><strong>Pathogenesis:</strong> &gt;90% involve translocation of <strong>EWSR1</strong> (chr 22) and <strong>FLI1</strong> (chr 11).</li>
+                <li><strong>Microscopy:</strong> Sheets of uniform <strong>small round blue cells</strong> with scant clear cytoplasm (abundant glycogen) and <strong>Homer-Wright rosettes</strong> (rounded clusters around a central fibrillary core).</li>
+              </ul>
+            </div>
+            <div>
+              <!-- Inline SVG: Onion-skinning -->
+              <div class="svg-figure" style="margin-top:0;">
+                <svg viewBox="0 0 260 115" width="240" height="106" aria-label="Onion skin periosteal reaction schematic">
+                  <rect x="0" y="0" width="260" height="115" rx="8" fill="#0f172a"/>
+                  <!-- Diaphysis bone -->
+                  <rect x="95" y="10" width="44" height="95" fill="#94a3b8"/>
+                  <!-- Concentric onion-skin periosteal layers -->
+                  <path d="M95 18 Q72 58 95 98" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                  <path d="M95 25 Q80 58 95 91" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M139 18 Q162 58 139 98" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                  <path d="M139 25 Q154 58 139 91" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                  <text x="166" y="54" font-size="11" font-weight="700" fill="#99f6e4">Onion-skin</text>
+                  <text x="166" y="67" font-size="10" fill="#cbd5e1">periosteal layers</text>
+                  <text x="12" y="59" font-size="10" fill="#cbd5e1">Diaphysis</text>
+                </svg>
+                <div class="svg-caption">X-ray schematic: Layered <strong>onion-skin</strong> periosteal reaction in the diaphysis.</div>
+              </div>
+              <!-- Inline SVG: Homer-Wright rosette -->
+              <div class="svg-figure">
+                <svg viewBox="0 0 260 100" width="240" height="92" aria-label="Homer-Wright rosette schematic">
+                  <rect x="0" y="0" width="260" height="100" rx="6" fill="#f5f3ff"/>
+                  <!-- Central pink fibrillary core -->
+                  <circle cx="130" cy="50" r="14" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>
+                  <!-- Ring of small round blue cells -->
+                  <circle cx="130" cy="24" r="7" fill="#312e81"/>
+                  <circle cx="149" cy="31" r="7" fill="#312e81"/>
+                  <circle cx="156" cy="50" r="7" fill="#312e81"/>
+                  <circle cx="149" cy="69" r="7" fill="#312e81"/>
+                  <circle cx="130" cy="76" r="7" fill="#312e81"/>
+                  <circle cx="111" cy="69" r="7" fill="#312e81"/>
+                  <circle cx="104" cy="50" r="7" fill="#312e81"/>
+                  <circle cx="111" cy="31" r="7" fill="#312e81"/>
+                  <text x="58" y="94" font-size="10" font-weight="700" fill="#4c1d95">Homer-Wright Rosette (central fibrillary core)</text>
+                </svg>
+                <div class="svg-caption">Histology schematic: Uniform small round blue cells forming a <strong>Homer-Wright rosette</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- METASTATIC TUMORS -->
+        <div class="card border-teal">
+          <h3>Metastatic Bone Tumors</h3>
+          <div class="badge-row">
+            <span class="pill pill-teal">Most Common Skeletal Malignancy</span>
+            <span class="pill pill-slate">Usually Multifocal &bull; Axial Skeleton</span>
+          </div>
+          <ul>
+            <li><strong>Pathways of Spread:</strong> Direct extension, lymphatic/hematogenous dissemination, and intraspinal seeding via the <strong>Batson venous plexus</strong>.</li>
+            <li><strong>Adults (&gt;75% from 4 primaries):</strong> <strong>Prostate, Breast, Kidney, and Lung</strong>.</li>
+            <li><strong>Children:</strong> Neuroblastoma, Wilms tumor, osteosarcoma, Ewing sarcoma, rhabdomyosarcoma.</li>
+            <li><strong>Axial Skeleton:</strong> Vertebral column, pelvis, ribs, skull, and sternum.</li>
+            <li><strong>Radiologic Pattern:</strong> <strong>Prostate</strong> adenocarcinoma = typically <strong>osteoblastic</strong>; <strong>Lung &amp; Kidney</strong> malignancies = typically <strong>osteolytic</strong>.</li>
+          </ul>
+          <div class="warning-box">
+            <strong>Prognosis:</strong> Presence of bone metastases indicates wide dissemination and carries a poor prognosis.
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing Malignant &amp; Metastatic Tumors?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-malignant" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-review" type="button">Next: High-Yield Rapid Review &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 4: HIGH-YIELD RAPID REVIEW & COMPARISON MATRIX
+           =================================================================== -->
+      <section id="tab-review" class="tab-section">
+        <div class="section-banner top-amber">
+          <h2>4. High-Yield Rapid Review &amp; Comparison Matrix</h2>
+          <p>Active recall flashcards covering key genetics, classic X-ray signs, and histology buzzwords, plus an exam-eve master cheat sheet.</p>
+        </div>
+
+        <div class="card border-amber" style="margin-bottom:1.25rem;">
+          <h3>High-Yield Flashcards (Click to Reveal)</h3>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>1. What is the most common bone tumor overall?</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Metastatic tumors</strong> (and hematopoietic malignancies). Among <em>benign</em> primary bone tumors, it is <strong>Osteochondroma</strong>.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>2. What is the most common primary malignant bone tumor?</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Osteosarcoma</strong> (~20% of primary bone cancers; bimodal peaks at 10–20 yrs and &gt;40 yrs).</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>3. Which tumor shows fine lacy osteoid microscopically?</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Osteosarcoma</strong> (diagnostic histological hallmark).</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>4. Which is the cartilage-capped bone tumor?</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Osteochondroma (Exostosis)</strong> — bony stalk capped by hyaline cartilage (<em>EXT1/EXT2</em> mutations).</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>5. Codman triangle is classically seen in which tumor?</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Osteosarcoma</strong> (lifting of the periosteum by an aggressive cortical-breaking tumor).</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header" type="button"><span>6. Homer-Wright rosettes are classically seen in which bone tumor?</span><span class="accordion-icon">&#9662;</span></button>
+            <div class="accordion-body"><strong>Ewing sarcoma</strong> (primitive small round blue cells arranged around a central fibrillary core; <em>EWSR1-FLI1</em>).</div>
+          </div>
+        </div>
+
+        <div class="card border-indigo">
+          <h3>Master Cheat Sheet: Age / Location / Radiology / Genetics</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tumor</th>
+                  <th>Peak Age</th>
+                  <th>Classic Site</th>
+                  <th>Radiology / Hallmark</th>
+                  <th>Key Genetics</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Osteoid osteoma</strong></td>
+                  <td>10–20 yrs</td>
+                  <td>Long bone cortex</td>
+                  <td>&lt;2 cm, reactive bone, NSAID relief</td>
+                  <td>Sporadic</td>
+                </tr>
+                <tr>
+                  <td><strong>Osteoblastoma</strong></td>
+                  <td>Adults</td>
+                  <td>Posterior spine</td>
+                  <td>&gt;2 cm, no NSAID relief</td>
+                  <td>Sporadic</td>
+                </tr>
+                <tr>
+                  <td><strong>Osteochondroma</strong></td>
+                  <td>10–30 yrs</td>
+                  <td>Metaphysis (knee)</td>
+                  <td>Bony stalk + cartilage cap</td>
+                  <td><em>EXT1 / EXT2</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Enchondroma</strong></td>
+                  <td>20–40 yrs</td>
+                  <td>Hands &amp; feet</td>
+                  <td>Lucency + central calcifications</td>
+                  <td><em>IDH1 / IDH2</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Chondroblastoma</strong></td>
+                  <td>&lt;20 yrs (M)</td>
+                  <td>Epiphysis</td>
+                  <td>Well-defined lytic lesion, S100+</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>Giant cell tumor</strong></td>
+                  <td>20–40 yrs</td>
+                  <td>Epiphysis (knee)</td>
+                  <td>Lytic, 100+ nuclei giant cells</td>
+                  <td>RANKL pathway</td>
+                </tr>
+                <tr>
+                  <td><strong>Aneurysmal bone cyst</strong></td>
+                  <td>Adolescents</td>
+                  <td>Femur, tibia, spine</td>
+                  <td>Soap bubble, MRI fluid-fluid levels</td>
+                  <td><em>USP6-CDH11</em> (17p13)</td>
+                </tr>
+                <tr>
+                  <td><strong>Osteosarcoma</strong></td>
+                  <td>10–20, &gt;40</td>
+                  <td>Metaphysis (knee)</td>
+                  <td>Codman triangle, lace-like osteoid</td>
+                  <td><em>RB, TP53, MDM2</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Chondrosarcoma</strong></td>
+                  <td>&gt;40 yrs</td>
+                  <td>Pelvis, ribs, shoulder</td>
+                  <td>Glistening gray-white cartilage</td>
+                  <td><em>IDH1/2, EXT, CDKN2A</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Ewing sarcoma</strong></td>
+                  <td>&lt;20 yrs (M)</td>
+                  <td>Diaphysis (femur), pelvis</td>
+                  <td>Onion-skinning, Homer-Wright rosettes</td>
+                  <td><em>EWSR1-FLI1</em> t(11;22)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Ready to test yourself with 12 NBME-style vignettes?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-review" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-quiz" type="button">Start NBME Quiz &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           TAB 5: NBME-STYLE CLINICAL VIGNETTE MCQS (12 QUESTIONS)
+           =================================================================== -->
+      <section id="tab-quiz" class="tab-section">
+        <div class="section-banner top-purple">
+          <h2>5. NBME-Style Clinical Vignette MCQs (12 Questions)</h2>
+          <p>Single-best-answer vignettes grounded in Robbins 10th Edition. Select an option for instant visual feedback and detailed explanations. Your answers are saved automatically.</p>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <!-- Score Summary Card -->
+        <div class="score-summary-card" id="scoreSummary">
+          <div style="text-transform:uppercase; letter-spacing:0.08em; font-size:0.85rem; color:#99f6e4; font-weight:700;">Final Performance Summary</div>
+          <div class="score-big" id="finalScoreText">0 / 12</div>
+          <div id="finalPercentText" style="font-size:1.1rem; color:#e2e8f0;">0% Accuracy</div>
+          <div class="mastery-badge" id="masteryBadge">Answer questions to track your mastery</div>
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+            <button class="btn-reset" id="btnResetQuiz" type="button" style="background:rgba(255,255,255,0.2);">Reset Quiz Only</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <strong>MAHSA University &bull; Faculty of Medicine (MBBS Year 2 Pathology)</strong><br>
+    Source: <em>Robbins &amp; Cotran Pathologic Basis of Disease (10th Edition)</em>. Offline-ready single-file HTML.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: Safe Storage, Tabs, Filters, Accordions, NBME MCQ Engine
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe storage wrapper with in-memory fallback for sandboxed iframes
+      const memoryStore = {};
+      const Storage = {
+        get(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (e) {
+            memoryStore[key] = val;
+          }
+        },
+        remove(key) {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            delete memoryStore[key];
+          }
+        }
+      };
+
+      const STORAGE_KEY_SECTIONS = 'mahsa_bone_tumors_sections_v1';
+      const STORAGE_KEY_ANSWERS = 'mahsa_bone_tumors_answers_v1';
+
+      let completedSections = [];
+      let userAnswers = {};
+
+      try {
+        completedSections = JSON.parse(Storage.get(STORAGE_KEY_SECTIONS) || '[]');
+        userAnswers = JSON.parse(Storage.get(STORAGE_KEY_ANSWERS) || '{}');
+      } catch (e) {
+        completedSections = [];
+        userAnswers = {};
+      }
+
+      // Toast helper (no alert/confirm)
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      // 12 NBME-Style Clinical Vignette MCQs
+      const QUESTIONS = [
+        {
+          id: 1,
+          border: 'border-amber',
+          topic: 'Osteoid Osteoma vs Osteoblastoma',
+          stem: 'A 17-year-old boy presents with a 3-month history of dull, aching pain in the proximal left femur that worsens markedly at night and is completely relieved within 30 minutes of taking aspirin. Plain radiograph demonstrates a 1.3 cm radiolucent cortical nidus surrounded by a dense rim of reactive cortical sclerosis. Which of the following is the most likely diagnosis and preferred definitive treatment?',
+          options: [
+            'Osteoblastoma; radiofrequency ablation',
+            'Osteoid osteoma; radiofrequency ablation',
+            'Osteoid osteoma; en bloc excision with chemotherapy',
+            'Osteosarcoma; neoadjuvant chemotherapy followed by surgery',
+            'Aneurysmal bone cyst; curettage'
+          ],
+          correct: 1,
+          rationale: '<strong>Osteoid osteoma</strong> typically affects teens/young adults in the appendicular skeleton, measures <strong>&lt;2 cm</strong>, has prominent reactive cortical bone sclerosis, and causes severe <strong>nocturnal pain relieved by aspirin/NSAIDs</strong>. It is treated with <strong>radiofrequency ablation</strong>. <em>Osteoblastoma</em> is &gt;2 cm, favors the posterior spine, lacks reactive cortical bone, and is unresponsive to aspirin.'
+        },
+        {
+          id: 2,
+          border: 'border-teal',
+          topic: 'Osteochondroma',
+          stem: 'A 15-year-old boy presents with a painless, slow-growing hard mass protruding from the distal femur near the knee. His father and older brother have similar bony outgrowths around their knees and shoulders, along with mild bowing of the forearms. Radiograph shows a pedunculated bony stalk projecting away from the growth plate. Mutations in which of the following genes are most likely responsible?',
+          options: [
+            'RB1',
+            'IDH1 or IDH2',
+            'EXT1 or EXT2',
+            'EWSR1-FLI1',
+            'USP6-CDH11'
+          ],
+          correct: 2,
+          rationale: 'This describes <strong>Multiple Hereditary Exostosis</strong> (autosomal dominant multiple <strong>osteochondromas</strong>), which accounts for ~15% of osteochondromas. It is caused by mutations in the <strong>EXT1 or EXT2</strong> genes, disrupting chondrocyte differentiation. <em>RB1</em> is linked to osteosarcoma, <em>IDH1/2</em> to enchondroma/chondrosarcoma, <em>EWSR1-FLI1</em> to Ewing sarcoma, and <em>USP6-CDH11</em> to aneurysmal bone cyst.'
+        },
+        {
+          id: 3,
+          border: 'border-indigo',
+          topic: 'Enchondroma & Syndromes',
+          stem: 'A 32-year-old woman presents with a painless swelling on the proximal phalanx of her right index finger. Radiograph shows a well-circumscribed intramedullary lytic lesion containing central irregular calcifications, a sclerotic rim, and an intact cortex. Biopsy confirms a benign nodule of hyaline cartilage. If this patient also had multiple similar lesions plus soft tissue hemangiomas, which syndrome would she have?',
+          options: [
+            'Li-Fraumeni syndrome',
+            'Ollier disease',
+            'Maffucci syndrome',
+            'Paget disease of bone',
+            'Multiple hereditary exostosis'
+          ],
+          correct: 2,
+          rationale: 'An <strong>enchondroma</strong> (chondroma) classically arises in the small tubular bones of the hands and feet. Multiple enchondromas alone = <em>Ollier disease</em>. Multiple enchondromas <strong>plus soft tissue hemangiomas</strong> = <strong>Maffucci syndrome</strong>. Both are associated with <em>IDH1/IDH2</em> mutations.'
+        },
+        {
+          id: 4,
+          border: 'border-purple',
+          topic: 'Chondroblastoma',
+          stem: 'A 16-year-old male presents with persistent, severe left knee pain. X-ray reveals a well-defined lytic lesion centered in the epiphysis of the distal femur. Histologic examination shows sheets of polygonal chondroblasts with histiocyte-like nuclei exhibiting intranuclear grooves, admixed with osteoclast-type giant cells and pericellular calcification. Which immunohistochemical marker is classically positive in the tumor cells?',
+          options: [
+            'S100',
+            'CD99 (MIC2)',
+            'Prostate-specific antigen (PSA)',
+            'Cytokeratin AE1/AE3',
+            'Desmin'
+          ],
+          correct: 0,
+          rationale: '<strong>Chondroblastoma</strong> is a rare, painful benign cartilaginous tumor of the <strong>epiphysis</strong> in males &lt;20 yrs. The neoplastic chondroblasts show intranuclear grooves and are classically <strong>S100 positive</strong>. It must be distinguished from giant cell tumor (which occurs in older adults, ages 20–40 yrs).'
+        },
+        {
+          id: 5,
+          border: 'border-crimson',
+          topic: 'Giant Cell Tumor (Osteoclastoma)',
+          stem: 'A 28-year-old woman presents with progressive right knee pain and swelling. Radiograph demonstrates a large, expansile lytic lesion involving the epiphysis of the proximal tibia extending to the articular cartilage. Grossly, the excised mass is red-brown with cystic degeneration. Microscopy shows uniform oval mononuclear cells and numerous multinucleated giant cells containing over 100 nuclei. Overexpression of which signaling pathway drives this lesion?',
+          options: [
+            'MDM2 amplification',
+            'RANK ligand (RANKL)',
+            'EWSR1-FLI1 fusion',
+            'CDKN2A methylation',
+            'BCR-ABL1 tyrosine kinase'
+          ],
+          correct: 1,
+          rationale: '<strong>Giant cell tumor (osteoclastoma)</strong> classically affects the <strong>epiphysis around the knee</strong> in adults aged 20–40 yrs. Mononuclear stromal cells express high levels of <strong>RANK ligand (RANKL)</strong>, driving the formation of abundant osteoclast-type giant cells (&ge;100 nuclei). Despite being benign, it has a <strong>40–60% local recurrence rate</strong> after curettage.'
+        },
+        {
+          id: 6,
+          border: 'border-rose',
+          topic: 'Aneurysmal Bone Cyst',
+          stem: 'A 14-year-old girl presents with a painful, expanding mass in the posterior elements of a thoracic vertebra. Plain X-ray shows a well-circumscribed, expansile lytic lesion with a thin sclerotic "eggshell" rim ("soap bubble" appearance). MRI demonstrates multiple loculations with distinct fluid-fluid levels. Which chromosomal rearrangement is present in ~70% of these cases?',
+          options: [
+            't(11;22)(q24;q12) involving EWSR1',
+            '17p13 rearrangement involving USP6',
+            '13q14 deletion involving RB1',
+            '17p13.1 point mutation involving TP53',
+            '12q15 amplification involving MDM2'
+          ],
+          correct: 1,
+          rationale: 'An <strong>aneurysmal bone cyst (ABC)</strong> presents in adolescents (femur, tibia, posterior spine) with a "soap bubble" radiographic appearance and classic <strong>fluid-fluid levels on CT/MRI</strong>. Approximately 70% harbor a <strong>chromosome 17p13 rearrangement</strong> fusing <strong>USP6</strong> to osteoblast promoters such as <strong>CDH11</strong>.'
+        },
+        {
+          id: 7,
+          border: 'border-crimson',
+          topic: 'Osteosarcoma Genetics & Radiology',
+          stem: 'A 13-year-old boy with a history of bilateral retinoblastoma in infancy presents with progressive right distal thigh pain. X-ray shows a mixed lytic and blastic metaphyseal mass breaking through the cortex and lifting the periosteum to form a triangular shadow. Compared with the general population, his germline mutation increases his risk for this bone tumor by approximately how much?',
+          options: [
+            '10-fold',
+            '50-fold',
+            '100-fold',
+            '1,000-fold',
+            'No increased risk'
+          ],
+          correct: 3,
+          rationale: 'A patient with hereditary retinoblastoma carries a germline <strong>RB gene mutation</strong>, which confers a <strong>1,000-fold increased risk</strong> of developing <strong>osteosarcoma</strong>. The triangular shadow between the cortex and lifted periosteum is the <strong>Codman triangle</strong>, indicating an aggressive tumor.'
+        },
+        {
+          id: 8,
+          border: 'border-blue',
+          topic: 'Osteosarcoma Histology & Management',
+          stem: 'A 64-year-old man with a 15-year history of Paget disease of bone develops a painful, bulky mass in the distal femur. Biopsy reveals pleomorphic malignant cells with large hyperchromatic nuclei, atypical mitotic figures, and extensive necrosis. Which of the following histologic findings is diagnostic of osteosarcoma?',
+          options: [
+            'Glistening gray-white lobules of hyaline cartilage',
+            'Fine lace-like osteoid produced directly by malignant cells',
+            'Sheets of uniform small round blue cells with Homer-Wright rosettes',
+            'Multiloculated blood-filled spaces with fibrous septae',
+            'Abundant osteoclast-type giant cells with >100 nuclei'
+          ],
+          correct: 1,
+          rationale: 'The <strong>diagnostic histological hallmark of osteosarcoma</strong> is <strong>fine lace-like osteoid</strong> produced directly by malignant tumor cells. Paget disease, bone necrosis, and prior radiotherapy are classic predispositions for the <em>second age peak (&gt;40 yrs)</em>. Osteosarcoma metastasizes hematogenously to the <strong>lungs</strong>.'
+        },
+        {
+          id: 9,
+          border: 'border-indigo',
+          topic: 'Chondrosarcoma',
+          stem: 'A 58-year-old man presents with a deep, progressively enlarging pelvic mass over 8 months. CT shows a large destructive lesion extending from the medullary cavity through the cortex into surrounding soft tissue with spotty calcifications. Grossly, the tumor consists of glistening gray-white translucent nodules oozing a gelatinous matrix. Which of the following statements about this tumor is most accurate?',
+          options: [
+            'It is more common in women than in men',
+            'It most commonly arises in the epiphysis of the distal femur',
+            'Grade 1 tumors frequently metastasize to the brain',
+            'It is the 2nd most common primary malignant bone tumor and favors the axial skeleton',
+            'It is characterized by the EWSR1-FLI1 translocation'
+          ],
+          correct: 3,
+          rationale: '<strong>Chondrosarcoma</strong> is the <strong>2nd most common primary malignant bone tumor</strong>. It typically affects adults <strong>&gt;40 yrs</strong> (M:F = 2:1) and favors the <strong>axial skeleton (pelvis, shoulder, ribs)</strong>. Grade 1 tumors rarely metastasize, whereas Grade 3 tumors commonly metastasize to the lungs.'
+        },
+        {
+          id: 10,
+          border: 'border-purple',
+          topic: 'Ewing Sarcoma Clinical & Genetics',
+          stem: 'An 11-year-old boy presents with pain, warmth, tenderness, and swelling over the mid-shaft (diaphysis) of the right femur for 3 weeks. He has a low-grade fever, anemia, leukocytosis, and an elevated ESR. Plain X-ray shows a destructive, moth-eaten lytic lesion with concentric layered periosteal bone formation ("onion-skinning"). Which chromosomal abnormality is present in >90% of cases?',
+          options: [
+            'Deletion of RB1 on chromosome 13',
+            'Mutation of EXT1 on chromosome 8',
+            'Translocation of EWSR1 (chr 22) and FLI1 (chr 11)',
+            'Rearrangement of USP6 on chromosome 17p13',
+            'Mutation of IDH1 on chromosome 2'
+          ],
+          correct: 2,
+          rationale: '<strong>Ewing sarcoma</strong> frequently mimics <strong>osteomyelitis</strong> clinically (fever, warm swollen mass, leukocytosis, elevated ESR, anemia). It arises in the <strong>diaphysis</strong> of long bones/pelvis in patients &lt;20 yrs and shows an <strong>onion-skin</strong> periosteal reaction. Over 90% carry the <strong>t(11;22) EWSR1-FLI1</strong> translocation.'
+        },
+        {
+          id: 11,
+          border: 'border-emerald',
+          topic: 'Ewing Sarcoma Histology',
+          stem: 'A biopsy of the diaphyseal pelvic mass from a 14-year-old girl shows a soft, tan-white tumor with areas of hemorrhage and necrosis. Microscopically, it is composed of sheets of uniform small, round blue cells with scant cytoplasm that stains clear due to abundant glycogen. Rounded cell clusters surrounding a central fibrillary core are noted. What are these structures called?',
+          options: [
+            'Call-Exner bodies',
+            'Homer-Wright rosettes',
+            'Codman triangles',
+            'Howship lacunae',
+            'Aschoff bodies'
+          ],
+          correct: 1,
+          rationale: '<strong>Homer-Wright rosettes</strong> are rounded clusters of small round blue cells surrounding a <strong>central fibrillary core</strong>. They are a characteristic microscopic feature of <strong>Ewing sarcoma</strong> (primitive neuroectodermal differentiation).'
+        },
+        {
+          id: 12,
+          border: 'border-teal',
+          topic: 'Metastatic Bone Tumors',
+          stem: 'A 71-year-old man presents with severe lower back pain. Lumbar spine radiograph reveals multiple dense, sclerotic (osteoblastic) lesions involving the vertebral bodies and pelvis. Which of the following is the most likely primary malignancy, and via which venous pathway did it most likely seed the spine?',
+          options: [
+            'Renal cell carcinoma; pulmonary veins',
+            'Lung adenocarcinoma; azygos vein',
+            'Prostate adenocarcinoma; Batson venous plexus',
+            'Osteosarcoma; portal venous system',
+            'Ewing sarcoma; inferior vena cava'
+          ],
+          correct: 2,
+          rationale: '<strong>Metastatic tumors</strong> are the most common form of skeletal malignancy. Over 75% originate from <strong>prostate, breast, kidney, and lung</strong>. <strong>Prostate adenocarcinoma</strong> classically produces <strong>osteoblastic</strong> metastases (whereas lung and kidney produce <em>osteolytic</em> lesions) and spreads to the axial skeleton/spine via the <strong>Batson venous plexus</strong>.'
+        }
+      ];
+
+      // Render Classification Filters
+      document.querySelectorAll('#classificationFilters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#classificationFilters .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('#classificationTable tbody tr').forEach(row => {
+            const cat = row.getAttribute('data-cat');
+            const behaviorText = (row.cells[1] ? row.cells[1].textContent : '').toLowerCase();
+            let show = false;
+            if (filter === 'all') show = true;
+            else if (filter === 'benign') show = behaviorText.includes('benign');
+            else if (filter === 'malignant') show = behaviorText.includes('malignant');
+            else show = (cat === filter);
+            row.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      // Render Accordions
+      document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', () => {
+          header.parentElement.classList.toggle('open');
+        });
+      });
+
+      // Tab Navigation
+      function switchTab(tabId) {
+        document.querySelectorAll('.nav-tab').forEach(t => {
+          t.classList.toggle('active', t.getAttribute('data-tab') === tabId);
+        });
+        document.querySelectorAll('.tab-section').forEach(s => {
+          s.classList.toggle('active', s.id === tabId);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchTab(tab.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('.btn-goto').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-target')));
+      });
+
+      // Section Completion Tracking
+      function updateReadingUI() {
+        const total = 4;
+        const doneCount = completedSections.length;
+        document.getElementById('readingProgressBar').style.width = `${Math.round((doneCount / total) * 100)}%`;
+        document.getElementById('readingProgressText').textContent = `${doneCount} / ${total} Sections`;
+
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          const id = tab.getAttribute('data-tab');
+          tab.classList.toggle('completed', completedSections.includes(id));
+        });
+
+        document.querySelectorAll('.btn-complete').forEach(btn => {
+          const sec = btn.getAttribute('data-section');
+          if (completedSections.includes(sec)) {
+            btn.textContent = 'Completed \u2713';
+            btn.style.background = '#059669';
+          } else {
+            btn.textContent = 'Mark Section Complete';
+            btn.style.background = '';
+          }
+        });
+      }
+
+      document.querySelectorAll('.btn-complete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-section');
+          if (!completedSections.includes(sec)) {
+            completedSections.push(sec);
+            Storage.set(STORAGE_KEY_SECTIONS, JSON.stringify(completedSections));
+            updateReadingUI();
+            showToast('Section marked complete!');
+          }
+        });
+      });
+
+      // Render NBME MCQs
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+
+        QUESTIONS.forEach(q => {
+          const card = document.createElement('div');
+          card.className = `mcq-card ${q.border}`;
+          card.id = `mcq-card-${q.id}`;
+
+          const savedAns = userAnswers[q.id];
+          const isAnswered = savedAns !== undefined;
+
+          const letters = ['A', 'B', 'C', 'D', 'E'];
+          const optionsHtml = q.options.map((opt, idx) => {
+            let cls = 'mcq-option';
+            if (isAnswered) {
+              if (idx === q.correct) cls += ' correct';
+              else if (idx === savedAns) cls += ' incorrect';
+            }
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? 'disabled' : ''}>
+                      <span class="opt-letter">${letters[idx]}</span>
+                      <span>${opt}</span>
+                    </button>`;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="mcq-meta">
+              <span class="mcq-qnum">Question ${q.id} of ${QUESTIONS.length}</span>
+              <span class="pill pill-slate">${q.topic}</span>
+            </div>
+            <div class="mcq-stem">${q.stem}</div>
+            <div class="mcq-options">${optionsHtml}</div>
+            <div class="mcq-rationale ${isAnswered ? 'show' : ''}">
+              <strong>${isAnswered ? (savedAns === q.correct ? '&#10003; Correct! ' : '&#10007; Incorrect. ') : ''}Explanation (Robbins 10th Ed.):</strong><br>
+              ${q.rationale}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        // Attach option click listeners
+        container.querySelectorAll('.mcq-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = Number(btn.getAttribute('data-qid'));
+            const idx = Number(btn.getAttribute('data-idx'));
+            userAnswers[qid] = idx;
+            Storage.set(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
+            renderQuiz();
+            updateQuizUI();
+          });
+        });
+
+        updateQuizUI();
+      }
+
+      function updateQuizUI() {
+        const answeredCount = Object.keys(userAnswers).length;
+        let correctCount = 0;
+        QUESTIONS.forEach(q => {
+          if (userAnswers[q.id] === q.correct) correctCount++;
+        });
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        const progPct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+        document.getElementById('quizProgressBar').style.width = `${progPct}%`;
+        document.getElementById('quizProgressText').textContent = `${answeredCount} / ${QUESTIONS.length} Answered (${pct}%)`;
+
+        document.getElementById('finalScoreText').textContent = `${correctCount} / ${QUESTIONS.length}`;
+        document.getElementById('finalPercentText').textContent = `${pct}% Accuracy (${answeredCount} answered)`;
+
+        const badge = document.getElementById('masteryBadge');
+        if (answeredCount === 0) {
+          badge.textContent = 'Answer questions above to track your mastery';
+        } else if (pct >= 85) {
+          badge.textContent = 'Distinction Level — Exam Ready!';
+        } else if (pct >= 70) {
+          badge.textContent = 'Strong Pass — Solid Bone Tumor Mastery';
+        } else if (pct >= 50) {
+          badge.textContent = 'Borderline — Review Missed Vignettes & Tab 4';
+        } else {
+          badge.textContent = 'Needs Revision — Re-read Tabs 2 & 3';
+        }
+
+        // Mark Quiz tab complete if all answered
+        const quizTab = document.querySelector('.nav-tab[data-tab="tab-quiz"]');
+        if (quizTab) {
+          quizTab.classList.toggle('completed', answeredCount === QUESTIONS.length);
+        }
+      }
+
+      // Reset Quiz Only
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        userAnswers = {};
+        Storage.remove(STORAGE_KEY_ANSWERS);
+        renderQuiz();
+        showToast('Quiz answers reset.');
+      });
+
+      // Reset All Progress
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        completedSections = [];
+        userAnswers = {};
+        Storage.remove(STORAGE_KEY_SECTIONS);
+        Storage.remove(STORAGE_KEY_ANSWERS);
+        updateReadingUI();
+        renderQuiz();
+        showToast('All reading and quiz progress cleared.');
+      });
+
+      // Initialize
+      updateReadingUI();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
