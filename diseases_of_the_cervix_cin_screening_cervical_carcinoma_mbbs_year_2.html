@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseases of the Cervix: CIN, Screening &amp; Cervical Carcinoma | MBBS Year 2 | MAHSA University</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       Zero external dependencies for reliable offline/iFrame/LMS rendering.
+       ========================================================================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-50: #f0fdfa;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+
+      /* Distinct Accent Borders */
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-crimson: #dc2626;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER & STICKY PROGRESS BAR
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.5);
+      color: #ccfbf1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .app-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(220, 38, 38, 0.88);
+      border-color: #ef4444;
+    }
+
+    .sticky-progress {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.6rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .progress-track {
+      width: 130px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-600), var(--accent-indigo));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* =========================================================================
+       NAVIGATION TABS (Responsive)
+       ========================================================================= */
+    .app-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 270px 1fr;
+        align-items: start;
+      }
+    }
+
+    .nav-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 960px) {
+      .nav-panel {
+        flex-direction: column;
+        position: sticky;
+        top: 64px;
+        padding: 1rem;
+      }
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--navy-700);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+      color: var(--navy-900);
+    }
+
+    .nav-tab.active {
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border-color: #99f6e4;
+      border-left: 4px solid var(--teal-600);
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .nav-tab.active .nav-num {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .nav-done {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--accent-emerald);
+      display: none;
+    }
+
+    .nav-tab.completed .nav-done { display: inline; }
+
+    /* =========================================================================
+       SECTIONS & CARDS
+       ========================================================================= */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.26s ease;
+    }
+
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      font-size: 1.42rem;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-banner p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .card-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+      .card-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-grid .card { margin-bottom: 0; }
+
+    .border-teal { border-left: 6px solid var(--accent-teal); }
+    .border-indigo { border-left: 6px solid var(--accent-indigo); }
+    .border-amber { border-left: 6px solid var(--accent-amber); }
+    .border-crimson { border-left: 6px solid var(--accent-crimson); }
+    .border-emerald { border-left: 6px solid var(--accent-emerald); }
+    .border-purple { border-left: 6px solid var(--accent-purple); }
+    .border-blue { border-left: 6px solid var(--accent-blue); }
+    .border-rose { border-left: 6px solid var(--accent-rose); }
+
+    .top-teal { border-top: 5px solid var(--accent-teal); }
+    .top-indigo { border-top: 5px solid var(--accent-indigo); }
+    .top-amber { border-top: 5px solid var(--accent-amber); }
+    .top-crimson { border-top: 5px solid var(--accent-crimson); }
+    .top-purple { border-top: 5px solid var(--accent-purple); }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.45rem 0 0.8rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-indigo { background: #e0e7ff; color: #3730a3; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-crimson { background: #fee2e2; color: #991b1b; }
+    .pill-emerald { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-rose { background: #ffe4e6; color: #9f1239; }
+    .pill-blue { background: #dbeafe; color: #1e40af; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+
+    .card h3 { font-size: 1.18rem; color: var(--navy-900); margin-bottom: 0.35rem; }
+    .card h4 { font-size: 0.98rem; color: var(--navy-800); margin: 0.75rem 0 0.3rem; }
+    .card ul, .card ol { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+    .card li { margin-bottom: 0.32rem; font-size: 0.95rem; }
+
+    .pearl-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: #134e4a;
+    }
+
+    /* =========================================================================
+       TABLES & FILTERS
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:hover { background: #f8fafc; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--navy-700);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover { background: #f1f5f9; }
+    .filter-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    /* =========================================================================
+       FLASHCARDS (ACCORDIONS)
+       ========================================================================= */
+    .accordion-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.65rem;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.92rem 1.1rem;
+      background: #f8fafc;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-header:hover { background: #f1f5f9; }
+    .accordion-icon { color: var(--teal-600); transition: transform 0.25s ease; }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body {
+      display: none;
+      padding: 0.95rem 1.1rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.94rem;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* Buttons */
+    .mark-complete-wrap {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      background: var(--teal-600);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--teal-700); }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--navy-900); }
+
+    /* =========================================================================
+       NBME MCQs
+       ========================================================================= */
+    .mcq-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mcq-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mcq-qnum {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-700);
+    }
+
+    .mcq-stem {
+      font-size: 1rem;
+      color: var(--navy-900);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .mcq-options { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .mcq-option:hover:not(:disabled) {
+      border-color: var(--teal-500);
+      background: var(--teal-50);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--navy-800);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .mcq-option.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .mcq-option.correct .opt-letter { background: #10b981; color: #ffffff; }
+
+    .mcq-option.incorrect {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+    .mcq-option.incorrect .opt-letter { background: #ef4444; color: #ffffff; }
+
+    .mcq-rationale {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy-800);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .mcq-rationale.show { display: block; }
+
+    .score-summary-card {
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .score-big { font-size: 2.8rem; font-weight: 900; line-height: 1.1; margin: 0.4rem 0; }
+    .mastery-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 0.6rem 0 1rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      margin-top: 2rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      text-align: center;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="brand-badge">MAHSA University &bull; MBBS Year 2 Pathology</span>
+        <h1 class="app-title">Diseases of the Cervix: CIN, Screening &amp; Cervical Carcinoma</h1>
+        <p class="app-subtitle">MBBS Year 2 | MAHSA University | Robbins &amp; Cotran 10th Edition</p>
+      </div>
+      <button class="btn-reset" id="btnResetAll" type="button">Reset All Progress</button>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS BAR -->
+  <div class="sticky-progress">
+    <div class="progress-inner">
+      <div class="progress-group">
+        <span>Reading Progress:</span>
+        <div class="progress-track"><div class="progress-fill" id="readingProgressBar"></div></div>
+        <span id="readingProgressText">0 / 4 Sections</span>
+      </div>
+      <div class="progress-group">
+        <span>NBME Quiz Score:</span>
+        <div class="progress-track"><div class="progress-fill" id="quizProgressBar"></div></div>
+        <span id="quizProgressText">0 / 12 Answered (0%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="app-shell">
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-panel" aria-label="E-book Sections">
+      <button class="nav-tab active" data-tab="tab-overview" type="button">
+        <span class="nav-num">1</span>
+        <span>Overview &amp; Correlation</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-cin" type="button">
+        <span class="nav-num">2</span>
+        <span>CIN, Bethesda &amp; Screening</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-carcinoma" type="button">
+        <span class="nav-num">3</span>
+        <span>Carcinoma &amp; Differentials</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-review" type="button">
+        <span class="nav-num">4</span>
+        <span>Rapid Review Flashcards</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-quiz" type="button">
+        <span class="nav-num">5</span>
+        <span>NBME-Style MCQs (12)</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+
+      <!-- =================================================================
+           TAB 1: OVERVIEW & CORRELATION
+           ================================================================= -->
+      <section id="tab-overview" class="tab-section active">
+        <div class="section-banner top-teal">
+          <h2>1. Overview, Epidemiology &amp; Terminology Correlation</h2>
+          <p>Global burden of cervical carcinoma, the anatomy of the <strong>Transformation Zone (SCJ)</strong>, and an interactive correlation table linking Dysplasia, CIN, and the Bethesda System.</p>
+        </div>
+
+        <div class="card border-teal">
+          <h3>Learning Outcomes</h3>
+          <ul>
+            <li>Define cervical intraepithelial neoplasia (CIN) and correlate it with the <strong>Bethesda Reporting System (LSIL / HSIL)</strong>.</li>
+            <li>Describe cervical screening &amp; diagnostic tools: <strong>Speculum examination</strong>, <strong>Colposcopy</strong>, and <strong>Pap smear test</strong> (including Malaysian MOH guidelines).</li>
+            <li>Explain the etiopathogenesis, morphology, histologic subtypes, FIGO staging, and complications of <strong>cervical carcinoma</strong>.</li>
+            <li>Differentiate cervical carcinoma from benign mimics: <strong>Nabothian cyst</strong>, <strong>cervical polyp</strong>, and <strong>cervicitis</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- EPIDEMIOLOGY HIGHLIGHT CARDS -->
+        <div class="card-grid three-col">
+          <div class="card border-crimson">
+            <div class="stat-num">4th</div>
+            <div class="stat-label">Most common cancer in women globally (<strong>~660,000 new cases</strong> &amp; <strong>350,000 deaths</strong> in 2022).</div>
+          </div>
+          <div class="card border-amber">
+            <div class="stat-num">LMICs</div>
+            <div class="stat-label">Highest incidence &amp; mortality due to inequities in <strong>HPV vaccination, screening &amp; treatment</strong>.</div>
+          </div>
+          <div class="card border-purple">
+            <div class="stat-num">6&times; Risk</div>
+            <div class="stat-label">Women living with <strong>HIV</strong> are 6 times more likely to develop cervical cancer than HIV-negative women.</div>
+          </div>
+        </div>
+
+        <!-- INLINE SVG: CERVICAL ANATOMY & TRANSFORMATION ZONE -->
+        <div class="card border-indigo">
+          <h3>Cervical Anatomy &amp; Transformation Zone (SCJ)</h3>
+          <p style="font-size:0.94rem; color:var(--text-muted);">CIN and cervical squamous cell carcinoma most commonly arise at the <strong>squamocolumnar junction (SCJ) / Transformation Zone</strong>, where columnar epithelium of the endocervix is replaced by mature squamous epithelium (squamous metaplasia).</p>
+          <div class="svg-box">
+            <svg viewBox="0 0 660 150" width="660" height="150" aria-label="Cervical anatomy and transformation zone schematic">
+              <!-- Basement membrane -->
+              <rect x="20" y="102" width="620" height="14" fill="#cbd5e1" rx="4"/>
+              <text x="330" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Basement Membrane &amp; Underlying Stroma</text>
+
+              <!-- Endocervix: Columnar -->
+              <rect x="20" y="25" width="180" height="77" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="6"/>
+              <rect x="36" y="50" width="20" height="50" fill="#8b5cf6" rx="3"/>
+              <rect x="64" y="50" width="20" height="50" fill="#8b5cf6" rx="3"/>
+              <rect x="92" y="50" width="20" height="50" fill="#8b5cf6" rx="3"/>
+              <rect x="120" y="50" width="20" height="50" fill="#8b5cf6" rx="3"/>
+              <rect x="148" y="50" width="20" height="50" fill="#8b5cf6" rx="3"/>
+              <text x="110" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">ENDOCERVIX (Columnar)</text>
+
+              <!-- Transformation Zone / SCJ -->
+              <rect x="210" y="25" width="220" height="77" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5" rx="6"/>
+              <polygon points="225,100 280,52 340,48 415,100" fill="#14b8a6" opacity="0.65"/>
+              <text x="320" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">TRANSFORMATION ZONE (SCJ)</text>
+              <text x="320" y="84" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">Squamous metaplasia &bull; Site of CIN</text>
+
+              <!-- Ectocervix: Mature Squamous -->
+              <rect x="440" y="25" width="200" height="77" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" rx="6"/>
+              <rect x="455" y="52" width="170" height="14" fill="#fb7185" rx="3"/>
+              <rect x="455" y="69" width="170" height="14" fill="#f43f5e" rx="3"/>
+              <rect x="455" y="86" width="170" height="14" fill="#e11d48" rx="3"/>
+              <text x="540" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">ECTOCERVIX (Squamous)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TERMINOLOGY CORRELATION TABLE -->
+        <div class="card border-blue">
+          <h3>Interactive Terminology Correlation Table</h3>
+          <div class="filter-bar" id="termFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="benign" type="button">Benign &amp; Normal</button>
+            <button class="filter-btn" data-filter="low" type="button">Low-Grade</button>
+            <button class="filter-btn" data-filter="high" type="button">High-Grade</button>
+            <button class="filter-btn" data-filter="invasive" type="button">Invasive</button>
+          </div>
+          <div class="table-wrap">
+            <table id="termTable">
+              <thead>
+                <tr>
+                  <th>Dysplasia Terminology</th>
+                  <th>Original CIN Terminology</th>
+                  <th>The Bethesda System (SIL)</th>
+                  <th>Modified CIN Terminology</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="benign">
+                  <td><strong>Normal</strong></td>
+                  <td>Normal</td>
+                  <td>Within normal limits</td>
+                  <td>Normal</td>
+                </tr>
+                <tr data-cat="benign">
+                  <td>Benign changes / reactive</td>
+                  <td>Normal / inflammatory</td>
+                  <td>Benign cellular changes (infection or repair)</td>
+                  <td>Normal</td>
+                </tr>
+                <tr data-cat="benign low">
+                  <td>Atypia</td>
+                  <td>Koilocytic atypia, flat condyloma</td>
+                  <td><strong>ASCUS / AGUS</strong></td>
+                  <td>Low-grade CIN / LSIL</td>
+                </tr>
+                <tr data-cat="low">
+                  <td><strong>Mild dysplasia</strong> (mild dyskaryosis)</td>
+                  <td><strong>CIN 1</strong></td>
+                  <td><strong>LSIL</strong> (Low-grade SIL)</td>
+                  <td>Low-grade CIN</td>
+                </tr>
+                <tr data-cat="high">
+                  <td><strong>Moderate dysplasia</strong> (moderate dyskaryosis)</td>
+                  <td><strong>CIN 2</strong></td>
+                  <td><strong>HSIL</strong> (High-grade SIL)</td>
+                  <td>High-grade CIN</td>
+                </tr>
+                <tr data-cat="high">
+                  <td><strong>Severe dysplasia</strong> (severe dyskaryosis)</td>
+                  <td><strong>CIN 3</strong></td>
+                  <td><strong>HSIL</strong> (High-grade SIL)</td>
+                  <td>High-grade CIN</td>
+                </tr>
+                <tr data-cat="high">
+                  <td><strong>Carcinoma in situ (CIS)</strong></td>
+                  <td><strong>CIN 3</strong></td>
+                  <td><strong>HSIL</strong> (High-grade SIL)</td>
+                  <td>High-grade CIN</td>
+                </tr>
+                <tr data-cat="invasive">
+                  <td><strong>Invasive carcinoma</strong></td>
+                  <td>Invasive carcinoma</td>
+                  <td>Invasive carcinoma</td>
+                  <td>Invasive carcinoma</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Overview &amp; Correlation?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-overview" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-cin" type="button">Next: CIN, Bethesda &amp; Screening &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: CIN, BETHESDA & SCREENING
+           ================================================================= -->
+      <section id="tab-cin" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>2. CIN, Bethesda System &amp; Screening Tests</h2>
+          <p>Epithelial thickness progression, cytologic features of dysplasia, and clinical screening pathways (Speculum, Colposcopy, Pap Smear).</p>
+        </div>
+
+        <!-- INLINE SVG: EPITHELIAL THICKNESS PROGRESSION -->
+        <div class="card border-indigo">
+          <h3>Epithelial Thickness Progression (Normal &rarr; Invasive Carcinoma)</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 650 140" width="650" height="140" aria-label="CIN epithelial thickness progression diagram">
+              <!-- Basement membrane -->
+              <line x1="15" y1="108" x2="635" y2="108" stroke="#334155" stroke-width="3"/>
+              <!-- Normal -->
+              <rect x="20" y="20" width="105" height="86" fill="#fce7f3" stroke="#be185d" stroke-width="1.5" rx="4"/>
+              <text x="72" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Normal</text>
+              <!-- CIN 1 -->
+              <rect x="145" y="20" width="105" height="86" fill="#fce7f3" stroke="#0d9488" stroke-width="1.5" rx="4"/>
+              <rect x="145" y="78" width="105" height="28" fill="#a855f7" opacity="0.72" rx="3"/>
+              <text x="197" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">CIN 1 (LSIL, 1/3)</text>
+              <!-- CIN 2 -->
+              <rect x="270" y="20" width="105" height="86" fill="#fce7f3" stroke="#d97706" stroke-width="1.5" rx="4"/>
+              <rect x="270" y="48" width="105" height="58" fill="#9333ea" opacity="0.78" rx="3"/>
+              <text x="322" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">CIN 2 (HSIL, 2/3)</text>
+              <!-- CIN 3 / CIS -->
+              <rect x="395" y="20" width="105" height="86" fill="#7e22ce" opacity="0.88" stroke="#5b21b6" stroke-width="1.5" rx="4"/>
+              <text x="447" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">CIN 3 / CIS (&gt;2/3)</text>
+              <!-- Invasive -->
+              <rect x="520" y="20" width="110" height="86" fill="#991b1b" opacity="0.88" rx="4"/>
+              <polygon points="545,106 565,126 588,106" fill="#991b1b"/>
+              <text x="575" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Invasive CA</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- CIN & DYSPLASIA CARDS -->
+        <div class="card-grid three-col">
+          <div class="card border-teal">
+            <h3>CIN 1 / LSIL</h3>
+            <div class="badge-row"><span class="pill pill-teal">Lower 1/3 Thickness</span></div>
+            <ul>
+              <li>Abnormal cells confined to <strong>lower 1/3</strong> of epithelium.</li>
+              <li><strong>Rarely becomes cancer</strong>; often regresses spontaneously.</li>
+              <li><strong>Koilocytic atypia:</strong> Bi/multinucleation, irregular nuclear contours, nuclear enlargement &amp; hyperchromasia, and <strong>perinuclear cytoplasmic halo</strong>.</li>
+            </ul>
+          </div>
+          <div class="card border-purple">
+            <h3>CIN 2 &amp; CIN 3 / HSIL</h3>
+            <div class="badge-row"><span class="pill pill-purple">1/3–2/3 &amp; &gt;2/3 Thickness</span></div>
+            <ul>
+              <li><strong>CIN 2:</strong> Moderate dysplasia (lower 1/3 to 2/3).</li>
+              <li><strong>CIN 3:</strong> Severe dysplasia (&gt;2/3) &amp; <strong>Carcinoma in situ (CIS)</strong> (full thickness, basement membrane intact).</li>
+              <li>More likely to progress &rarr; <strong>requires treatment</strong> to prevent invasive cancer.</li>
+            </ul>
+          </div>
+          <div class="card border-amber">
+            <h3>Dysplasia / Dyskaryosis Features</h3>
+            <div class="badge-row"><span class="pill pill-amber">Cytologic Hallmarks</span></div>
+            <ul>
+              <li>Anisocytosis &amp; poikilocytosis (cell size/shape variation).</li>
+              <li><strong>Dyskeratosis &amp; glassy cytoplasm</strong>.</li>
+              <li>Nuclear pleomorphism &amp; <strong>increased N:C ratio</strong>.</li>
+              <li>Increased &amp; <strong>atypical mitotic figures</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3 SCREENING & DIAGNOSTIC CARDS -->
+        <div class="card-grid three-col">
+          <div class="card border-blue">
+            <h3>1. Speculum Examination</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.4rem;">Duck-bill device to inspect vagina &amp; cervix.</p>
+            <ol style="font-size:0.9rem;">
+              <li>Lubricate, warn patient, part labia with left hand.</li>
+              <li>Insert with blades vertical (screw sideways).</li>
+              <li><strong>Rotate 90&deg;</strong> (screw upwards, blades horizontal).</li>
+              <li>Open blades, inspect for <strong>discharge, erosions, ulcerations, growths, inflammation, bleeding, polyps, ectropion</strong>.</li>
+              <li>Undo screw slightly, rotate back 90&deg;, remove gently.</li>
+            </ol>
+          </div>
+          <div class="card border-emerald">
+            <h3>2. Colposcopy</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.4rem;">Lighted magnifying instrument (<strong>Hans Hinselmann, 1925</strong>).</p>
+            <h4>4 Key Indications:</h4>
+            <ol style="font-size:0.9rem;">
+              <li>Abnormal Pap smear result.</li>
+              <li>Positive <strong>high-risk HPV DNA</strong> test.</li>
+              <li>Suspicious-appearing cervix on speculum exam.</li>
+              <li>Post-treatment / post-radiation follow-up of CIN &amp; invasive CC.</li>
+            </ol>
+          </div>
+          <div class="card border-rose">
+            <h3>3. Pap Smear Test</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.4rem;">Cells collected at the <strong>transformation zone</strong> using Ayre spatula / cytobrush.</p>
+            <ul>
+              <li><strong>5 Bethesda components:</strong> Specimen type, adequacy, general category, interpretation, adjunctive testing.</li>
+              <li><strong>Malaysian MOH guidelines:</strong> Every <strong>2–3 years starting at age 20</strong>, after 2 consecutive normal annual smears (<strong>Yr 1 normal &rarr; Yr 2 normal &rarr; Yr 5 &rarr; Yr 8</strong>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished CIN, Bethesda &amp; Screening?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-cin" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-carcinoma" type="button">Next: Carcinoma &amp; Differentials &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: CARCINOMA & DIFFERENTIALS
+           ================================================================= -->
+      <section id="tab-carcinoma" class="tab-section">
+        <div class="section-banner top-crimson">
+          <h2>3. Cervical Carcinoma, FIGO Staging &amp; Differentials</h2>
+          <p>High-risk HPV oncogenesis, clinical spread, 4 histologic subtypes, interactive FIGO staging table, and benign differential diagnoses.</p>
+        </div>
+
+        <div class="card-grid two-col">
+          <div class="card border-crimson">
+            <h3>Etiopathogenesis &amp; High-Risk HPV</h3>
+            <ul>
+              <li>Persistent high-risk <strong>HPV (16, 18, 31, 45)</strong> is present in <strong>&gt;99% of cervical cancers</strong>.</li>
+              <li><strong>Condyloma acuminatum:</strong> Papillomatosis, acanthosis, parakeratosis, hyperkeratosis, fibrovascular core with tiny blood vessel.</li>
+              <li><strong>10 Risk Factors:</strong> Multiple sexual partners, male partner with multiple partners, first intercourse <strong>&lt;17 yrs</strong>, high parity (<strong>&gt;7</strong>), persistent high-risk HPV, immunosuppression, HLA subtypes, OCP use <strong>&gt;10 yrs</strong>, smoking/nicotine, lack of male circumcision / genital infections.</li>
+            </ul>
+          </div>
+          <div class="card border-amber">
+            <h3>Presentation, Spread &amp; Complications</h3>
+            <ul>
+              <li><strong>Symptoms:</strong> Postcoital / intermenstrual / postmenopausal bleeding, foul-smelling discharge, pelvic pain, dysuria, weight loss.</li>
+              <li><strong>Direct spread:</strong> Parametrium, vagina, bladder/rectum (<strong>fistulas</strong>).</li>
+              <li><strong>Ureteral compression</strong> &rarr; hydroureter / hydronephrosis &rarr; bilateral obstruction &rarr; <strong>renal failure (most common cause of death, ~50%)</strong>.</li>
+              <li><strong>Lymphatic spread:</strong> Parametrial, pelvic, para-aortic, hypogastric, external iliac (&rarr; lower limb oedema / DVT).</li>
+              <li><strong>Haematogenous (rare):</strong> Liver, spleen, kidney, lung, brain, bone.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4 HISTOLOGIC SUBTYPES -->
+        <div class="card-grid two-col">
+          <div class="card border-teal">
+            <h3>1. Squamous Cell Carcinoma (Most Common)</h3>
+            <ul>
+              <li>Nests/tongues of malignant squamous epithelium invading stroma.</li>
+              <li><strong>Keratinizing:</strong> Laminated <strong>keratin pearls</strong> &amp; intercellular bridges.</li>
+              <li><strong>Non-keratinizing:</strong> Individual cell keratinization, distinct borders, prominent nucleoli.</li>
+            </ul>
+          </div>
+          <div class="card border-indigo">
+            <h3>2. Adenocarcinoma (2nd Most Common)</h3>
+            <ul>
+              <li>Malignant endocervical glands with cribriform / microacinar architecture.</li>
+              <li>Elongated, hyperchromatic nuclei, loss of polarity, mucin-depleted cytoplasm.</li>
+              <li>Desmoplastic stromal reaction.</li>
+            </ul>
+          </div>
+          <div class="card border-blue">
+            <h3>3. Adenosquamous Carcinoma</h3>
+            <ul>
+              <li>Intermixed malignant <strong>glandular</strong> and <strong>squamous</strong> epithelium.</li>
+            </ul>
+          </div>
+          <div class="card border-purple">
+            <h3>4. Neuroendocrine Carcinoma (Rare, Worst Prognosis)</h3>
+            <ul>
+              <li>Small cells, scant cytoplasm, ill-defined borders.</li>
+              <li><strong>Finely granular "salt-and-pepper" chromatin</strong>; absent/inconspicuous nucleoli.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE FIGO STAGING TABLE -->
+        <div class="card border-crimson">
+          <h3>Interactive FIGO Staging Table (with TNM Equivalents)</h3>
+          <div class="filter-bar" id="figoFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All Stages</button>
+            <button class="filter-btn" data-filter="I" type="button">Stage I</button>
+            <button class="filter-btn" data-filter="II" type="button">Stage II</button>
+            <button class="filter-btn" data-filter="III" type="button">Stage III</button>
+            <button class="filter-btn" data-filter="IV" type="button">Stage IV</button>
+          </div>
+          <div class="table-wrap">
+            <table id="figoTable">
+              <thead>
+                <tr>
+                  <th>TNM</th>
+                  <th>FIGO</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-stage="I"><td>T1</td><td><strong>I</strong></td><td>Strictly confined to the cervix (disregard uterine corpus extension).</td></tr>
+                <tr data-stage="I"><td>T1a1 / T1a2</td><td><strong>IA1 / IA2</strong></td><td>Microscopic only: IA1 stromal invasion &lt;3 mm; IA2 3–&lt;5 mm depth.</td></tr>
+                <tr data-stage="I"><td>T1b1–T1b3</td><td><strong>IB1–IB3</strong></td><td>Deepest invasion &ge;5 mm: IB1 &lt;2 cm; IB2 2–&lt;4 cm; IB3 &ge;4 cm.</td></tr>
+                <tr data-stage="II"><td>T2a1 / T2a2</td><td><strong>IIA1 / IIA2</strong></td><td>Upper 2/3 of vagina, no parametrial involvement (IIA1 &lt;4 cm; IIA2 &ge;4 cm).</td></tr>
+                <tr data-stage="II"><td>T2b</td><td><strong>IIB</strong></td><td>With parametrial involvement, not reaching pelvic wall.</td></tr>
+                <tr data-stage="III"><td>T3a</td><td><strong>IIIA</strong></td><td>Involves lower 1/3 of vagina; no extension to pelvic wall.</td></tr>
+                <tr data-stage="III"><td>T3b</td><td><strong>IIIB</strong></td><td>Extension to <strong>pelvic wall</strong> and/or <strong>hydronephrosis / non-functioning kidney</strong>.</td></tr>
+                <tr data-stage="III"><td>T3c1 / T3c2</td><td><strong>IIIC1 / IIIC2</strong></td><td>Lymph nodes: <strong>IIIC1 pelvic LNs</strong>; <strong>IIIC2 para-aortic LNs</strong>.</td></tr>
+                <tr data-stage="IV"><td>T4a / T4b</td><td><strong>IVA / IVB</strong></td><td>IVA bladder/rectal mucosa (adjacent organs); IVB <strong>distant organ metastases</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pearl-box">
+            <strong>Treatment &amp; Prognosis:</strong> Microinvasive &rarr; <strong>cone biopsy</strong>. Invasive &rarr; <strong>hysterectomy</strong>. Extensive &rarr; <strong>neoadjuvant radiation + cisplatin</strong>. Prognosis depends on <strong>stage</strong> (Stage IV worst) and <strong>cell type</strong> (neuroendocrine worst).
+          </div>
+        </div>
+
+        <!-- DIFFERENTIAL DIAGNOSIS -->
+        <div class="card-grid three-col">
+          <div class="card border-emerald">
+            <h3>1. Nabothian Cyst</h3>
+            <p style="font-size:0.9rem;">Benign, mucus-filled retention cyst from an obstructed cervical gland (preceding infection). Usually asymptomatic; may cause dyspareunia/discharge.</p>
+          </div>
+          <div class="card border-rose">
+            <h3>2. Cervical Polyp</h3>
+            <p style="font-size:0.9rem;">Small fingerlike mucosal growth on a stalk protruding through the os. <strong>Endocervical &gt; ectocervical</strong>; almost always benign. Causes postcoital bleeding/discharge.</p>
+          </div>
+          <div class="card border-amber">
+            <h3>3. Cervicitis</h3>
+            <p style="font-size:0.9rem;">Inflammation of cervical lining. Common STIs (<strong>Chlamydia, Gonorrhea, HSV, HPV, Trichomoniasis</strong>) or devices, spermicide/latex allergy, douches.</p>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Carcinoma &amp; Differentials?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-carcinoma" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-review" type="button">Next: Flashcards &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: RAPID REVIEW FLASHCARDS
+           ================================================================= -->
+      <section id="tab-review" class="tab-section">
+        <div class="section-banner top-amber">
+          <h2>4. Rapid Review Flashcards</h2>
+          <p>Tap any card to reveal the high-yield answer.</p>
+        </div>
+        <div class="card border-amber">
+          <h3>10 High-Yield Buzzwords</h3>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>1. SCJ / Transformation Zone</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Junction where endocervical columnar epithelium undergoes squamous metaplasia &mdash; the <strong>most common site for CIN and cervical SCC</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>2. HPV 16 &amp; 18</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">High-oncogenic-risk HPV types (along with 31, 45) responsible for <strong>&gt;99% of cervical carcinomas</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>3. Koilocyte triad</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Hallmark of HPV/LSIL (CIN 1): <strong>nuclear enlargement &amp; hyperchromasia, irregular contours (bi/multinucleation), and perinuclear halo</strong>.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>4. Bethesda vs CIN</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>CIN 1 = LSIL</strong> (low-grade); <strong>CIN 2, CIN 3 &amp; CIS = HSIL</strong> (high-grade).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>5. Malaysian MOH Pap smear schedule</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Every <strong>2–3 years starting at age 20</strong> after 2 consecutive normal annual smears (Yr 1 &rarr; Yr 2 &rarr; Yr 5 &rarr; Yr 8).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>6. Most common cause of death in CC</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Bilateral ureteric obstruction &rarr; hydronephrosis &rarr; renal failure</strong> (~50% of deaths).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>7. Keratin pearls vs salt-and-pepper chromatin</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Keratin pearls</strong> = keratinizing SCC. <strong>Salt-and-pepper chromatin</strong> = neuroendocrine carcinoma (worst prognosis).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>8. FIGO IIIB vs IIIC</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>IIIB</strong> = pelvic wall extension / hydronephrosis. <strong>IIIC</strong> = pelvic (IIIC1) or para-aortic (IIIC2) lymph node metastasis.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>9. Nabothian cyst vs cervical polyp</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Nabothian cyst</strong> = benign mucus-filled retention cyst. <strong>Cervical polyp</strong> = benign stalked fingerlike mucosal growth (endocervical &gt; ectocervical).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>10. HIV &amp; cervical cancer risk</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Women living with HIV have a <strong>6&times; increased risk</strong> of developing cervical carcinoma.</div></div>
+        </div>
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Ready for the 12 NBME-style MCQs?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-review" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-quiz" type="button">Start NBME Quiz &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 5: 12 NBME-STYLE MCQs
+           ================================================================= -->
+      <section id="tab-quiz" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>5. NBME-Style Clinical Vignette MCQs (12 Questions)</h2>
+          <p>4 options each (A–D) with instant green/red feedback, Robbins 10th Ed. rationales, and safe localStorage persistence.</p>
+        </div>
+        <div id="quizContainer"></div>
+        <div class="score-summary-card">
+          <div style="text-transform:uppercase; letter-spacing:0.08em; font-size:0.85rem; color:#99f6e4; font-weight:700;">Final Performance Summary</div>
+          <div class="score-big" id="finalScoreText">0 / 12</div>
+          <div id="finalPercentText" style="font-size:1.1rem; color:#e2e8f0;">0% Accuracy</div>
+          <div class="mastery-badge" id="masteryBadge">Answer questions above to track your mastery</div>
+          <div><button class="btn-reset" id="btnResetQuiz" type="button" style="background:rgba(255,255,255,0.2);">Reset Quiz Only</button></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <strong>MAHSA University &bull; Faculty of Medicine (MBBS Year 2 Pathology)</strong><br>
+    Source: <em>Robbins &amp; Cotran Pathologic Basis of Disease (10th Edition)</em>. Offline-ready single-file HTML.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      const mem = {};
+      const Storage = {
+        get(k) { try { return window.localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+        remove(k) { try { window.localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+      };
+
+      const KEY_SEC = 'mahsa_cervix_sections_v1';
+      const KEY_ANS = 'mahsa_cervix_answers_v1';
+      let completedSections = [], userAnswers = {};
+      try {
+        completedSections = JSON.parse(Storage.get(KEY_SEC) || '[]');
+        userAnswers = JSON.parse(Storage.get(KEY_ANS) || '{}');
+      } catch (e) { completedSections = []; userAnswers = {}; }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(showToast._tm);
+        showToast._tm = setTimeout(() => t.classList.remove('show'), 2500);
+      }
+
+      const QUESTIONS = [
+        { id: 1, border: 'border-teal', topic: 'Site of Origin',
+          stem: 'A 31-year-old woman undergoes a routine Pap smear. Where do cervical intraepithelial neoplasia (CIN) and squamous cell carcinoma most commonly arise?',
+          options: ['Ectocervix near the vaginal fornix', 'Squamocolumnar junction (Transformation Zone)', 'Internal cervical os', 'Endometrial cavity'],
+          correct: 1, rationale: 'CIN and cervical SCC most commonly arise at the <strong>squamocolumnar junction (Transformation Zone)</strong>, where columnar epithelium undergoes squamous metaplasia.' },
+        { id: 2, border: 'border-teal', topic: 'CIN 1 / LSIL',
+          stem: 'A cervical biopsy from a 25-year-old woman shows atypical cells confined to the lower one-third of the epithelium with binucleated cells, irregular hyperchromatic nuclei, and prominent perinuclear cytoplasmic halos. What is the diagnosis?',
+          options: ['CIN 1 / LSIL (koilocytic atypia)', 'CIN 2 / HSIL', 'Carcinoma in situ', 'Invasive squamous cell carcinoma'],
+          correct: 0, rationale: 'Lower 1/3 atypia + <strong>koilocytic atypia</strong> (bi/multinucleation, hyperchromasia, perinuclear halo) defines <strong>CIN 1 / LSIL</strong>.' },
+        { id: 3, border: 'border-purple', topic: 'Bethesda Correlation',
+          stem: 'A biopsy report states "moderate dysplasia (CIN 2)" involving the lower two-thirds of the cervical epithelium. What is the corresponding Bethesda System category?',
+          options: ['ASCUS', 'LSIL', 'HSIL', 'Invasive carcinoma'],
+          correct: 2, rationale: 'In the Bethesda System, <strong>CIN 2, CIN 3, and CIS</strong> are all grouped as <strong>HSIL (high-grade squamous intraepithelial lesion)</strong>.' },
+        { id: 4, border: 'border-rose', topic: 'Malaysian MOH Screening',
+          stem: 'According to Malaysian Ministry of Health (MOH) guidelines, after a 20-year-old woman has two consecutive normal annual Pap smears (Year 1 and Year 2), how often should she continue routine screening?',
+          options: ['Every 6 months', 'Every 1 year', 'Every 2–3 years (e.g., Year 5, Year 8)', 'Every 10 years'],
+          correct: 2, rationale: 'Malaysian MOH recommends screening every <strong>2–3 years starting at age 20</strong> after 2 consecutive normal annual smears (Year 1 &rarr; Year 2 &rarr; Year 5 &rarr; Year 8).' },
+        { id: 5, border: 'border-crimson', topic: 'High-Risk HPV',
+          stem: 'Persistent infection with which viral subtypes is present in more than 99% of cervical carcinoma cases?',
+          options: ['HPV 6 and 11', 'HPV 16 and 18 (also 31, 45)', 'HSV-2', 'CMV'],
+          correct: 1, rationale: 'High-oncogenic-risk <strong>HPV 16, 18, 31, and 45</strong> are implicated in &gt;99% of cervical cancers.' },
+        { id: 6, border: 'border-emerald', topic: 'Colposcopy Indications',
+          stem: 'Which of the following is a standard indication for referral to colposcopy?',
+          options: ['Single normal Pap smear at age 20', 'Benign Nabothian cyst on routine exam', 'Positive high-risk HPV DNA test or abnormal Pap smear', 'History of oral contraceptive use for 1 year'],
+          correct: 2, rationale: 'Colposcopy is indicated for: <strong>abnormal Pap smear, positive high-risk HPV DNA, suspicious cervix on speculum exam, and post-treatment/post-radiation follow-up</strong>.' },
+        { id: 7, border: 'border-teal', topic: 'Keratinizing SCC',
+          stem: 'A 49-year-old woman has a fungating cervical mass. Biopsy shows irregular nests of malignant squamous cells invading the stroma with concentric laminated keratin pearls and intercellular bridges. What is the histologic subtype?',
+          options: ['Adenocarcinoma', 'Keratinizing squamous cell carcinoma', 'Neuroendocrine carcinoma', 'Adenosquamous carcinoma'],
+          correct: 1, rationale: '<strong>Keratin pearls</strong> and intercellular bridges are classic for <strong>keratinizing squamous cell carcinoma</strong> (the most common histologic type).' },
+        { id: 8, border: 'border-indigo', topic: 'Adenocarcinoma',
+          stem: 'A 45-year-old woman presents with intermenstrual bleeding. Biopsy shows crowded, angulated malignant endocervical glands with cribriform architecture, hyperchromatic nuclei, mucin-depleted cytoplasm, and desmoplastic stroma. What is the diagnosis?',
+          options: ['Cervical adenocarcinoma', 'Non-keratinizing SCC', 'Condyloma acuminatum', 'Nabothian cyst'],
+          correct: 0, rationale: '<strong>Cervical adenocarcinoma</strong> (2nd most common) shows malignant mucin-depleted endocervical glands with cribriform architecture and desmoplasia.' },
+        { id: 9, border: 'border-purple', topic: 'Neuroendocrine Carcinoma',
+          stem: 'A rare, aggressive cervical tumor is composed of small cells with scant cytoplasm, ill-defined borders, finely granular "salt-and-pepper" chromatin, and inconspicuous nucleoli. Which subtype is this?',
+          options: ['Squamous cell carcinoma', 'Adenocarcinoma', 'Adenosquamous carcinoma', 'Neuroendocrine carcinoma'],
+          correct: 3, rationale: '<strong>Neuroendocrine carcinoma</strong> is rare, carries the <strong>worst prognosis</strong>, and shows <strong>salt-and-pepper chromatin</strong>.' },
+        { id: 10, border: 'border-amber', topic: 'Cause of Death',
+          stem: 'What is the most common cause of death (~50%) in patients with advanced cervical carcinoma?',
+          options: ['Haemorrhage from distant brain metastasis', 'Bilateral ureteric obstruction leading to hydronephrosis and renal failure', 'Pulmonary embolism from DVT alone', 'Acute liver failure'],
+          correct: 1, rationale: 'Direct lateral spread compresses the ureters &rarr; hydroureter/hydronephrosis &rarr; <strong>bilateral obstruction and renal failure (~50% of deaths)</strong>.' },
+        { id: 11, border: 'border-crimson', topic: 'FIGO Staging',
+          stem: 'A patient with invasive cervical carcinoma has tumour extension to the pelvic wall and unilateral hydronephrosis on MRI, without lymph node or distant metastases. What is her FIGO stage?',
+          options: ['Stage IIB', 'Stage IIIA', 'Stage IIIB', 'Stage IIIC1'],
+          correct: 2, rationale: '<strong>FIGO Stage IIIB</strong> = extension to the pelvic wall and/or hydronephrosis / non-functioning kidney. (IIIC1 = pelvic LNs; IIIC2 = para-aortic LNs.)' },
+        { id: 12, border: 'border-rose', topic: 'Differential Diagnosis',
+          stem: 'A 38-year-old woman presents with mild postcoital bleeding. Speculum exam reveals a smooth, soft, red fingerlike growth hanging from a stalk through the external os. It is most likely a:',
+          options: ['Benign endocervical polyp', 'Stage IV cervical carcinoma', 'Neuroendocrine carcinoma', 'Nabothian cyst'],
+          correct: 0, rationale: 'A smooth, stalked fingerlike mucosal growth protruding from the os is a classic <strong>cervical polyp</strong> (endocervical &gt; ectocervical; almost always benign).' }
+      ];
+
+      // Filters
+      function bindFilter(barId, tableId, attr) {
+        document.querySelectorAll(`#${barId} .filter-btn`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(`#${barId} .filter-btn`).forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.getAttribute('data-filter');
+            document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
+              const vals = (row.getAttribute(attr) || '').split(' ');
+              row.style.display = (f === 'all' || vals.includes(f)) ? '' : 'none';
+            });
+          });
+        });
+      }
+      bindFilter('termFilters', 'termTable', 'data-cat');
+      bindFilter('figoFilters', 'figoTable', 'data-stage');
+
+      // Accordions
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+      });
+
+      // Tabs
+      function switchTab(id) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === id));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchTab(t.getAttribute('data-tab'))));
+      document.querySelectorAll('.btn-goto').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-target'))));
+
+      // Reading progress
+      function updateReadingUI() {
+        const done = completedSections.length;
+        document.getElementById('readingProgressBar').style.width = `${Math.round((done / 4) * 100)}%`;
+        document.getElementById('readingProgressText').textContent = `${done} / 4 Sections`;
+        document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.toggle('completed', completedSections.includes(tab.getAttribute('data-tab'))));
+        document.querySelectorAll('.btn-complete').forEach(btn => {
+          const sec = btn.getAttribute('data-section');
+          if (completedSections.includes(sec)) { btn.textContent = 'Completed \u2713'; btn.style.background = '#059669'; }
+          else { btn.textContent = 'Mark Section Complete'; btn.style.background = ''; }
+        });
+      }
+      document.querySelectorAll('.btn-complete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-section');
+          if (!completedSections.includes(sec)) {
+            completedSections.push(sec);
+            Storage.set(KEY_SEC, JSON.stringify(completedSections));
+            updateReadingUI();
+            showToast('Section marked complete!');
+          }
+        });
+      });
+
+      // Quiz
+      function renderQuiz() {
+        const c = document.getElementById('quizContainer');
+        c.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        QUESTIONS.forEach(q => {
+          const card = document.createElement('div');
+          card.className = `mcq-card ${q.border}`;
+          const saved = userAnswers[q.id];
+          const answered = saved !== undefined;
+          const optsHtml = q.options.map((opt, idx) => {
+            let cls = 'mcq-option';
+            if (answered) {
+              if (idx === q.correct) cls += ' correct';
+              else if (idx === saved) cls += ' incorrect';
+            }
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>
+                      <span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+          }).join('');
+          card.innerHTML = `
+            <div class="mcq-meta"><span class="mcq-qnum">Question ${q.id} of ${QUESTIONS.length}</span><span class="pill pill-slate">${q.topic}</span></div>
+            <div class="mcq-stem">${q.stem}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-rationale ${answered ? 'show' : ''}"><strong>${answered ? (saved === q.correct ? '&#10003; Correct! ' : '&#10007; Incorrect. ') : ''}Explanation (Robbins 10th Ed.):</strong><br>${q.rationale}</div>`;
+          c.appendChild(card);
+        });
+        c.querySelectorAll('.mcq-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            userAnswers[Number(btn.getAttribute('data-qid'))] = Number(btn.getAttribute('data-idx'));
+            Storage.set(KEY_ANS, JSON.stringify(userAnswers));
+            renderQuiz();
+            updateQuizUI();
+          });
+        });
+        updateQuizUI();
+      }
+
+      function updateQuizUI() {
+        const answeredCount = Object.keys(userAnswers).length;
+        let correctCount = 0;
+        QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.correct) correctCount++; });
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        document.getElementById('quizProgressBar').style.width = `${Math.round((answeredCount / QUESTIONS.length) * 100)}%`;
+        document.getElementById('quizProgressText').textContent = `${answeredCount} / ${QUESTIONS.length} Answered (${pct}%)`;
+        document.getElementById('finalScoreText').textContent = `${correctCount} / ${QUESTIONS.length}`;
+        document.getElementById('finalPercentText').textContent = `${pct}% Accuracy (${answeredCount} answered)`;
+        const badge = document.getElementById('masteryBadge');
+        if (answeredCount === 0) badge.textContent = 'Answer questions above to track your mastery';
+        else if (pct >= 85) badge.textContent = 'Distinction Level — Exam Ready!';
+        else if (pct >= 70) badge.textContent = 'Strong Pass — Solid Cervical Pathology Mastery';
+        else if (pct >= 50) badge.textContent = 'Borderline — Review Missed Vignettes';
+        else badge.textContent = 'Needs Revision — Re-read Tabs 2 & 3';
+        const qTab = document.querySelector('.nav-tab[data-tab="tab-quiz"]');
+        if (qTab) qTab.classList.toggle('completed', answeredCount === QUESTIONS.length);
+      }
+
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        userAnswers = {}; Storage.remove(KEY_ANS); renderQuiz(); showToast('Quiz answers reset.');
+      });
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        completedSections = []; userAnswers = {};
+        Storage.remove(KEY_SEC); Storage.remove(KEY_ANS);
+        updateReadingUI(); renderQuiz(); showToast('All reading and quiz progress cleared.');
+      });
+
+      updateReadingUI();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
