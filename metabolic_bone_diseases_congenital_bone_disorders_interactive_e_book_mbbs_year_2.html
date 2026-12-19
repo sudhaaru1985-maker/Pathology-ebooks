@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metabolic Bone Diseases &amp; Congenital Bone Disorders | MBBS Year 2 | MAHSA University</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       Zero external dependencies for reliable offline/iFrame/LMS rendering.
+       ========================================================================= */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-50: #f0fdfa;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+
+      /* Distinct Accent Borders */
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-crimson: #dc2626;
+      --accent-emerald: #059669;
+      --accent-purple: #7c3aed;
+      --accent-blue: #2563eb;
+      --accent-rose: #e11d48;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       HEADER & STICKY PROGRESS BAR
+       ========================================================================= */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(20, 184, 166, 0.55);
+      color: #99f6e4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .app-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: rgba(220, 38, 38, 0.88);
+      border-color: #ef4444;
+    }
+
+    .sticky-progress {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.6rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .progress-track {
+      width: 130px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-600), var(--accent-indigo));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+      width: 0%;
+    }
+
+    /* =========================================================================
+       NAVIGATION TABS (Responsive)
+       ========================================================================= */
+    .app-shell {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 270px 1fr;
+        align-items: start;
+      }
+    }
+
+    .nav-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 960px) {
+      .nav-panel {
+        flex-direction: column;
+        position: sticky;
+        top: 64px;
+        padding: 1rem;
+      }
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--navy-700);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      background: #f1f5f9;
+      color: var(--navy-900);
+    }
+
+    .nav-tab.active {
+      background: var(--teal-50);
+      color: #0f766e;
+      border-color: #99f6e4;
+      border-left: 4px solid var(--teal-600);
+    }
+
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .nav-tab.active .nav-num {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .nav-done {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--accent-emerald);
+      display: none;
+    }
+
+    .nav-tab.completed .nav-done { display: inline; }
+
+    /* =========================================================================
+       SECTIONS & CARDS
+       ========================================================================= */
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.26s ease;
+    }
+
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h2 {
+      font-size: 1.45rem;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-banner p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+      .card-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+      .card-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-grid .card { margin-bottom: 0; }
+
+    .border-teal { border-left: 6px solid var(--accent-teal); }
+    .border-indigo { border-left: 6px solid var(--accent-indigo); }
+    .border-amber { border-left: 6px solid var(--accent-amber); }
+    .border-crimson { border-left: 6px solid var(--accent-crimson); }
+    .border-emerald { border-left: 6px solid var(--accent-emerald); }
+    .border-purple { border-left: 6px solid var(--accent-purple); }
+    .border-blue { border-left: 6px solid var(--accent-blue); }
+    .border-rose { border-left: 6px solid var(--accent-rose); }
+
+    .top-teal { border-top: 5px solid var(--accent-teal); }
+    .top-indigo { border-top: 5px solid var(--accent-indigo); }
+    .top-amber { border-top: 5px solid var(--accent-amber); }
+    .top-crimson { border-top: 5px solid var(--accent-crimson); }
+    .top-purple { border-top: 5px solid var(--accent-purple); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-teal { background: #ccfbf1; color: #115e59; }
+    .pill-indigo { background: #e0e7ff; color: #3730a3; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-crimson { background: #fee2e2; color: #991b1b; }
+    .pill-emerald { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-rose { background: #ffe4e6; color: #9f1239; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+
+    .card h3 { font-size: 1.2rem; color: var(--navy-900); margin-bottom: 0.3rem; }
+    .card h4 { font-size: 1rem; color: var(--navy-800); margin: 0.75rem 0 0.3rem; }
+    .card ul { padding-left: 1.25rem; margin-bottom: 0.5rem; }
+    .card li { margin-bottom: 0.32rem; font-size: 0.95rem; }
+
+    .pearl-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: #134e4a;
+    }
+
+    .warning-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: #7f1d1d;
+    }
+
+    /* =========================================================================
+       TABLES & FILTERS
+       ========================================================================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:hover { background: #f8fafc; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--navy-700);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover { background: #f1f5f9; }
+    .filter-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    /* =========================================================================
+       FLASHCARDS (ACCORDIONS)
+       ========================================================================= */
+    .accordion-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.6rem;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      background: #f8fafc;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-header:hover { background: #f1f5f9; }
+    .accordion-icon { color: var(--teal-600); transition: transform 0.25s ease; }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-body {
+      display: none;
+      padding: 0.95rem 1.1rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.94rem;
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* Buttons */
+    .mark-complete-wrap {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-primary {
+      background: var(--teal-600);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #0f766e; }
+
+    .btn-secondary {
+      background: var(--navy-800);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--navy-900); }
+
+    /* =========================================================================
+       NBME MCQs
+       ========================================================================= */
+    .mcq-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mcq-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mcq-qnum {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-700);
+    }
+
+    .mcq-stem {
+      font-size: 1rem;
+      color: var(--navy-900);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .mcq-options { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .mcq-option:hover:not(:disabled) {
+      border-color: var(--teal-500);
+      background: var(--teal-50);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--navy-800);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .mcq-option.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .mcq-option.correct .opt-letter { background: #10b981; color: #ffffff; }
+
+    .mcq-option.incorrect {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+    .mcq-option.incorrect .opt-letter { background: #ef4444; color: #ffffff; }
+
+    .mcq-rationale {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--navy-800);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .mcq-rationale.show { display: block; }
+
+    .score-summary-card {
+      background: linear-gradient(135deg, var(--navy-900), #1e3a8a);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .score-big { font-size: 2.8rem; font-weight: 900; line-height: 1.1; margin: 0.4rem 0; }
+    .mastery-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 0.6rem 0 1rem;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      background: #ffffff;
+      margin-top: 2rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      text-align: center;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <span class="brand-badge">MAHSA University &bull; MBBS Year 2 Pathology</span>
+        <h1 class="app-title">Metabolic Bone Diseases &amp; Congenital Bone Disorders</h1>
+        <p class="app-subtitle">MBBS Year 2 | MAHSA University | Robbins &amp; Cotran 10th Edition</p>
+      </div>
+      <button class="btn-reset" id="btnResetAll" type="button">Reset All Progress</button>
+    </div>
+  </header>
+
+  <!-- STICKY PROGRESS BAR -->
+  <div class="sticky-progress">
+    <div class="progress-inner">
+      <div class="progress-group">
+        <span>Reading Progress:</span>
+        <div class="progress-track"><div class="progress-fill" id="readingProgressBar"></div></div>
+        <span id="readingProgressText">0 / 4 Sections</span>
+      </div>
+      <div class="progress-group">
+        <span>NBME Quiz Score:</span>
+        <div class="progress-track"><div class="progress-fill" id="quizProgressBar"></div></div>
+        <span id="quizProgressText">0 / 12 Answered (0%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="app-shell">
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-panel" aria-label="E-book Sections">
+      <button class="nav-tab active" data-tab="tab-overview" type="button">
+        <span class="nav-num">1</span>
+        <span>Overview &amp; Matrix</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-congenital" type="button">
+        <span class="nav-num">2</span>
+        <span>Normal Bone &amp; Congenital</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-metabolic" type="button">
+        <span class="nav-num">3</span>
+        <span>Metabolic Bone Diseases</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-review" type="button">
+        <span class="nav-num">4</span>
+        <span>High-Yield Review</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-quiz" type="button">
+        <span class="nav-num">5</span>
+        <span>NBME-Style MCQs (12)</span>
+        <span class="nav-done">&#10003;</span>
+      </button>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+
+      <!-- =================================================================
+           TAB 1: OVERVIEW & COMPARISON MATRIX
+           ================================================================= -->
+      <section id="tab-overview" class="tab-section active">
+        <div class="section-banner top-teal">
+          <h2>1. Overview &amp; Comparison Matrix</h2>
+          <p>Core learning outcomes and an interactive comparison of <strong>Congenital</strong> and <strong>Metabolic Bone Diseases</strong>, including serum biochemistry (Ca<sup>2+</sup>, PO<sub>4</sub>, PTH, ALP) and histologic hallmarks.</p>
+        </div>
+
+        <div class="card border-teal">
+          <h3>Learning Outcomes</h3>
+          <ul>
+            <li>Describe normal bone structure, cells, woven vs lamellar bone, and ossification pathways.</li>
+            <li>Explain the effects of <strong>Vitamin D</strong>, <strong>Calcitonin</strong>, and <strong>PTH</strong> on bone and mineral homeostasis.</li>
+            <li>Compare and contrast the pathogenesis of <strong>osteoporosis</strong> and <strong>osteomalacia / rickets</strong>.</li>
+            <li>Describe the pathogenesis, 3 phases, and morphology of <strong>Paget's disease</strong>.</li>
+            <li>List the effects and multifactorial pathogenesis of <strong>renal osteodystrophy</strong> on bone.</li>
+          </ul>
+        </div>
+
+        <div class="card border-indigo">
+          <h3>Interactive Bone Disorders Comparison Matrix</h3>
+          <div class="filter-bar" id="boneFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="congenital" type="button">Congenital</button>
+            <button class="filter-btn" data-filter="metabolic" type="button">Metabolic</button>
+            <button class="filter-btn" data-filter="biochem" type="button">Biochemistry Focus</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="boneTable">
+              <thead>
+                <tr>
+                  <th>Disorder</th>
+                  <th>Primary Defect / Pathogenesis</th>
+                  <th>Ca<sup>2+</sup></th>
+                  <th>PO<sub>4</sub></th>
+                  <th>PTH</th>
+                  <th>ALP</th>
+                  <th>Radiographic / Histologic Hallmark</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="congenital">
+                  <td><strong>Osteogenesis Imperfecta</strong></td>
+                  <td>Type I collagen defect (AD / spontaneous)</td>
+                  <td>N</td>
+                  <td>N</td>
+                  <td>N</td>
+                  <td>N</td>
+                  <td>Thin cortices, multiple fractures, blue sclera, dentinogenesis imperfecta</td>
+                </tr>
+                <tr data-cat="congenital">
+                  <td><strong>Osteopetrosis (Marble Bones)</strong></td>
+                  <td>Carbonic anhydrase II mutation &rarr; osteoclast dysfunction</td>
+                  <td>N / &darr;</td>
+                  <td>N / &darr;</td>
+                  <td>N / &uarr;</td>
+                  <td>N</td>
+                  <td>Thick dense bones obliterating medullary cavity; fractures; RTA</td>
+                </tr>
+                <tr data-cat="congenital">
+                  <td><strong>Achondroplasia</strong></td>
+                  <td>AD activating <strong>FGFR3</strong> mutation &rarr; &darr; chondrocyte proliferation</td>
+                  <td>N</td>
+                  <td>N</td>
+                  <td>N</td>
+                  <td>N</td>
+                  <td>Short extremities, premature growth plate ossification, spinal stenosis</td>
+                </tr>
+                <tr data-cat="metabolic biochem">
+                  <td><strong>Osteoporosis</strong></td>
+                  <td>&darr; bone mass, <strong>NORMAL mineralisation</strong> (postmenopausal / senile)</td>
+                  <td><strong>N</strong></td>
+                  <td><strong>N</strong></td>
+                  <td><strong>N</strong></td>
+                  <td><strong>N</strong></td>
+                  <td>Thin trabeculae, compression fractures; DEXA T-score; X-ray &gt;30–40% loss</td>
+                </tr>
+                <tr data-cat="metabolic biochem">
+                  <td><strong>Rickets / Osteomalacia</strong></td>
+                  <td><strong>Vit D deficiency</strong> &rarr; inadequate mineralisation, normal osteoid</td>
+                  <td><strong>&darr;</strong></td>
+                  <td><strong>&darr;</strong></td>
+                  <td><strong>&uarr;&uarr;</strong></td>
+                  <td><strong>&uarr;</strong></td>
+                  <td>Wide unmineralised osteoid seams; Rickets deformities / Looser's zones</td>
+                </tr>
+                <tr data-cat="metabolic biochem">
+                  <td><strong>Primary Hyperparathyroidism</strong></td>
+                  <td>Parathyroid adenoma/hyperplasia &rarr; PTH-driven osteoclast resorption</td>
+                  <td><strong>&uarr;</strong></td>
+                  <td><strong>&darr;</strong></td>
+                  <td><strong>&uarr;</strong></td>
+                  <td><strong>&uarr;</strong></td>
+                  <td><strong>Osteitis fibrosa cystica</strong> / brown tumors / trabecular cavities</td>
+                </tr>
+                <tr data-cat="metabolic biochem">
+                  <td><strong>Renal Osteodystrophy</strong></td>
+                  <td>CRF: &darr;1,25(OH)<sub>2</sub>D, PO<sub>4</sub> retention, &uarr;PTH, Al toxicity, acidosis</td>
+                  <td><strong>&darr; / N</strong></td>
+                  <td><strong>&uarr;</strong></td>
+                  <td><strong>&uarr;&uarr;</strong></td>
+                  <td><strong>&uarr;</strong></td>
+                  <td>Combined osteitis fibrosa cystica + osteomalacia + osteosclerosis</td>
+                </tr>
+                <tr data-cat="metabolic biochem">
+                  <td><strong>Paget's Disease</strong></td>
+                  <td>Disordered remodeling ("collagen matrix madness"; ? paramyxovirus, 18q)</td>
+                  <td><strong>N</strong></td>
+                  <td><strong>N</strong></td>
+                  <td><strong>N</strong></td>
+                  <td><strong>&uarr;&uarr; (isolated)</strong></td>
+                  <td><strong>Mosaic pattern</strong> of haphazard birefringent collagen; thickened trabeculae</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished reviewing the Overview &amp; Matrix?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-overview" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-congenital" type="button">Next: Normal Bone &amp; Congenital &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: NORMAL BONE & CONGENITAL DISORDERS
+           ================================================================= -->
+      <section id="tab-congenital" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>2. Normal Bone &amp; Congenital Bone Disorders</h2>
+          <p>Structure, ossification, hormonal control (Vitamin D, PTH, Calcitonin), and classic inherited skeletal disorders.</p>
+        </div>
+
+        <div class="card-grid two-col">
+          <div class="card border-teal">
+            <h3>Normal Bone Composition &amp; Cells</h3>
+            <ul>
+              <li><strong>Organic matrix (osteoid):</strong> Type I collagen + proteoglycans.</li>
+              <li><strong>Inorganic component:</strong> Calcium hydroxyapatite crystals.</li>
+              <li><strong>Cells:</strong> Osteoprogenitor cells, <strong>osteoblasts</strong> (form osteoid), <strong>osteocytes</strong> (mechanosensors), and <strong>osteoclasts</strong> (multinucleated bone-resorbing cells derived from monocytes).</li>
+              <li><strong>Woven bone:</strong> Haphazard collagen; normal in <strong>foetal skeleton</strong>, <strong>pathologic in adults</strong> (fracture callus, Paget's, tumours).</li>
+              <li><strong>Lamellar bone:</strong> Parallel birefringent collagen; <strong>compact (cortical)</strong> and <strong>cancellous (trabecular)</strong>.</li>
+            </ul>
+          </div>
+          <div class="card border-blue">
+            <h3>Bone Growth &amp; Ossification</h3>
+            <ul>
+              <li><strong>Enchondral ossification:</strong> Bone formed from a <strong>cartilage model</strong>; gradual replacement &amp; calcification. Occurs in <strong>epiphyses of long bones, facial bones, and vertebrae</strong>.</li>
+              <li><strong>Intramembranous (periosteal) ossification:</strong> Bone formed directly from connective tissue (periosteal fibroblasts &rarr; osteoblasts). Occurs in <strong>cranial bones</strong> and beneath the periosteum postnatally.</li>
+              <li><strong>Long bone regions:</strong> Diaphysis, metaphysis (growth plate), epiphysis, medullary canal (marrow).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- HORMONE REGULATION CARDS -->
+        <div class="card-grid three-col">
+          <div class="card border-amber">
+            <h3>Vitamin D</h3>
+            <ul>
+              <li><strong>&uarr; GI absorption</strong> of Ca<sup>2+</sup> and PO<sub>4</sub><sup>2&minus;</sup>.</li>
+              <li>Required for <strong>normal mineralisation</strong> of osteoid.</li>
+              <li>&uarr; distal renal tubule Ca<sup>2+</sup> reabsorption.</li>
+              <li>Very high levels stimulate osteoclastic resorption.</li>
+              <li><strong>Net effect:</strong> &uarr; serum Ca<sup>2+</sup>.</li>
+            </ul>
+          </div>
+          <div class="card border-crimson">
+            <h3>Parathyroid Hormone (PTH)</h3>
+            <ul>
+              <li>Secreted in response to <strong>&darr; serum Ca<sup>2+</sup></strong>.</li>
+              <li>Stimulates osteoclastic bone resorption.</li>
+              <li>&uarr; renal tubular Ca<sup>2+</sup> reabsorption.</li>
+              <li>&uarr; renal synthesis of <strong>1,25(OH)<sub>2</sub>D</strong>.</li>
+              <li><strong>&uarr; urinary PO<sub>4</sub><sup>2&minus;</sup> excretion</strong> &amp; &uarr; GI Ca<sup>2+</sup> absorption.</li>
+            </ul>
+          </div>
+          <div class="card border-emerald">
+            <h3>Calcitonin</h3>
+            <ul>
+              <li>Produced by <strong>parafollicular (C) cells</strong> of the thyroid.</li>
+              <li>Released in response to <strong>&uarr; plasma Ca<sup>2+</sup></strong>.</li>
+              <li><strong>Reduces bone resorption</strong> by suppressing osteoclast activity.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INLINE SVG SCHEMATIC: LAMELLAR vs WOVEN vs OSTEOPETROSIS -->
+        <div class="card border-purple">
+          <h3>Microscopic Schematic: Lamellar vs Woven vs Osteopetrosis</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 660 175" width="660" height="175" aria-label="Comparison of normal lamellar bone, woven bone, and osteopetrosis">
+              <!-- Lamellar -->
+              <rect x="10" y="10" width="200" height="125" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+              <line x1="25" y1="35" x2="195" y2="35" stroke="#0f766e" stroke-width="4"/>
+              <line x1="25" y1="53" x2="195" y2="53" stroke="#14b8a6" stroke-width="4"/>
+              <line x1="25" y1="71" x2="195" y2="71" stroke="#0f766e" stroke-width="4"/>
+              <line x1="25" y1="89" x2="195" y2="89" stroke="#14b8a6" stroke-width="4"/>
+              <line x1="25" y1="107" x2="195" y2="107" stroke="#0f766e" stroke-width="4"/>
+              <text x="110" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Normal Lamellar Bone</text>
+              <text x="110" y="169" text-anchor="middle" font-size="9.5" fill="#475569">Parallel birefringent fibers</text>
+
+              <!-- Woven -->
+              <rect x="230" y="10" width="200" height="125" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <line x1="248" y1="32" x2="310" y2="95" stroke="#b45309" stroke-width="4"/>
+              <line x1="255" y1="108" x2="345" y2="28" stroke="#d97706" stroke-width="4"/>
+              <line x1="305" y1="115" x2="408" y2="42" stroke="#92400e" stroke-width="4"/>
+              <line x1="328" y1="30" x2="412" y2="108" stroke="#b45309" stroke-width="4"/>
+              <line x1="245" y1="68" x2="380" y2="74" stroke="#d97706" stroke-width="3.5"/>
+              <text x="330" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Woven Bone</text>
+              <text x="330" y="169" text-anchor="middle" font-size="9.5" fill="#475569">Haphazard fibers (foetal / pathologic)</text>
+
+              <!-- Osteopetrosis -->
+              <rect x="450" y="10" width="200" height="125" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+              <rect x="470" y="25" width="160" height="95" rx="6" fill="#6d28d9" opacity="0.82"/>
+              <circle cx="520" cy="60" r="5" fill="#ede9fe"/>
+              <circle cx="580" cy="85" r="4" fill="#ede9fe"/>
+              <circle cx="545" cy="95" r="3" fill="#ede9fe"/>
+              <text x="550" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">DENSE MARBLE BONE</text>
+              <text x="550" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Osteopetrosis</text>
+              <text x="550" y="169" text-anchor="middle" font-size="9.5" fill="#475569">Obliterated medullary cavity</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- CONGENITAL BONE DISORDERS -->
+        <div class="card-grid three-col">
+          <div class="card border-indigo">
+            <h3>Achondroplasia</h3>
+            <div class="badge-row"><span class="pill pill-indigo">AD &bull; FGFR3 Activating Mutation</span></div>
+            <ul>
+              <li>&darr; chondrocyte proliferation in growth plate &rarr; premature ossification &rarr; dwarfism.</li>
+              <li><strong>Short extremities</strong>; normal skull, chest, mental function, lifespan &amp; fertility.</li>
+              <li>Severe <strong>spinal canal stenosis</strong> with pain.</li>
+              <li>Homozygotes die shortly after birth.</li>
+            </ul>
+          </div>
+          <div class="card border-rose">
+            <h3>Osteogenesis Imperfecta</h3>
+            <div class="badge-row"><span class="pill pill-rose">Type I Collagen Defect &bull; Brittle Bones</span></div>
+            <ul>
+              <li>Autosomal dominant (most) or spontaneous mutations; <strong>Types I–IV</strong>.</li>
+              <li>Multiple recurrent fractures (some lethal in utero).</li>
+              <li><strong>Blue sclera</strong>, dental abnormalities (dentinogenesis imperfecta), <strong>hearing loss</strong>.</li>
+            </ul>
+          </div>
+          <div class="card border-purple">
+            <h3>Osteopetrosis (Marble Bones)</h3>
+            <div class="badge-row"><span class="pill pill-purple">Carbonic Anhydrase II Mutation</span></div>
+            <ul>
+              <li>Lack of acidic environment &rarr; <strong>osteoclast dysfunction</strong> &rarr; failure of bone resorption.</li>
+              <li>Thick heavy "marble bones" fill medullary cavity &rarr; fractures, <strong>anaemia/neutropenia</strong>, <strong>hepatosplenomegaly</strong> (extramedullary haematopoiesis).</li>
+              <li>Hydrocephalus, <strong>cranial nerve palsies</strong> (vision/hearing loss), <strong>renal tubular acidosis</strong>.</li>
+              <li><strong>Treatment:</strong> Bone marrow transplant (osteoclasts derive from monocytes).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Normal Bone &amp; Congenital Disorders?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-congenital" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-metabolic" type="button">Next: Metabolic Bone Diseases &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: METABOLIC BONE DISEASES
+           ================================================================= -->
+      <section id="tab-metabolic" class="tab-section">
+        <div class="section-banner top-crimson">
+          <h2>3. Metabolic Bone Diseases</h2>
+          <p>Osteoporosis, Rickets &amp; Osteomalacia, Hyperparathyroidism, Renal Osteodystrophy, Paget's Disease, and the "Soft Bones" summary.</p>
+        </div>
+
+        <!-- OSTEOPOROSIS -->
+        <div class="card border-teal">
+          <h3>Osteoporosis (&darr; Bone Mass, NORMAL Mineralisation)</h3>
+          <div class="badge-row">
+            <span class="pill pill-teal">Normal Ca / PO4 / PTH / ALP</span>
+            <span class="pill pill-amber">DEXA Scan</span>
+            <span class="pill pill-crimson">Steroids Contraindicated</span>
+          </div>
+          <ul>
+            <li><strong>Primary:</strong> Postmenopausal (oestrogen deficiency), senile, genetic (Vit D receptor polymorphism), idiopathic.</li>
+            <li><strong>Secondary:</strong> Immobility, insufficient Ca<sup>2+</sup> intake, hormones, drugs (<strong>steroids</strong>), neoplasia.</li>
+            <li><strong>Bone loss rate:</strong> Women lose <strong>0.5–1%/yr</strong> before age 50/menopause; up to <strong>6.5%/yr</strong> after menopause.</li>
+            <li><strong>Complications:</strong> Bone pain, compression fractures, loss of height, deformity.</li>
+            <li><strong>Diagnosis:</strong> <strong>DEXA scan</strong>; X-ray only detects after <strong>30–40% bone mass is lost</strong>. Serum Ca<sup>2+</sup>, PO<sub>4</sub>, PTH, ALP are <strong>NORMAL</strong>.</li>
+            <li><strong>Prevention/Treatment:</strong> Exercise, oral Ca<sup>2+</sup> + Vit D, HRT, calcitonin, bisphosphonates. Glucocorticoids are <strong>contraindicated</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- RICKETS & OSTEOMALACIA -->
+        <div class="card border-amber">
+          <h3>Rickets &amp; Osteomalacia (Inadequate Mineralisation, NORMAL Osteoid)</h3>
+          <div class="badge-row">
+            <span class="pill pill-crimson">&darr; Ca2+ &bull; &darr; PO4 &bull; &uarr;&uarr; PTH &bull; &uarr; ALP</span>
+            <span class="pill pill-emerald">Treatment: Vitamin D</span>
+          </div>
+          <div class="card-grid two-col" style="margin-bottom:0;">
+            <div>
+              <ul>
+                <li><strong>Causes:</strong> Vit D deficiency (dietary lack, &darr; sunlight, malabsorption), CRF, liver disease, end-organ resistance, drugs.</li>
+                <li><strong>Morphology:</strong> <strong>Wide unmineralised osteoid seams</strong>, prominent osteoblasts, <strong>rare osteoclasts</strong>.</li>
+                <li><strong>Osteomalacia (Adults):</strong> Bone pain, <strong>microfractures (Looser's zones)</strong>.</li>
+                <li><strong>Rickets (Children):</strong> Inadequate mineralisation of epiphyseal cartilage &rarr; craniotabes, frontal bossing, delayed fontanelle closure, wide sutures, dental hypoplasia, <strong>rachitic rosary</strong>, <strong>pectus carinatum (pigeon-breast)</strong>, <strong>Harrison's sulcus/groove</strong>, swollen wrists/ankles, <strong>bowing of legs</strong>.</li>
+              </ul>
+            </div>
+            <!-- Inline SVG Rickets Deformities -->
+            <div class="svg-box" style="margin-top:0;">
+              <svg viewBox="0 0 260 225" width="260" height="225" aria-label="Classic deformities in Rickets">
+                <!-- Head -->
+                <circle cx="130" cy="40" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <path d="M114 25 Q130 16 146 25" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                <!-- Torso -->
+                <rect x="108" y="68" width="44" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <!-- Rachitic rosary dots -->
+                <circle cx="122" cy="84" r="3" fill="#dc2626"/><circle cx="122" cy="95" r="3" fill="#dc2626"/><circle cx="122" cy="106" r="3" fill="#dc2626"/>
+                <circle cx="138" cy="84" r="3" fill="#dc2626"/><circle cx="138" cy="95" r="3" fill="#dc2626"/><circle cx="138" cy="106" r="3" fill="#dc2626"/>
+                <!-- Harrison sulcus -->
+                <line x1="112" y1="118" x2="148" y2="118" stroke="#7c3aed" stroke-width="2.5"/>
+                <!-- Arms -->
+                <line x1="108" y1="74" x2="86" y2="122" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                <line x1="152" y1="74" x2="174" y2="122" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="86" cy="122" r="5" fill="#0d9488"/><circle cx="174" cy="122" r="5" fill="#0d9488"/>
+                <!-- Bowed legs -->
+                <path d="M118 136 Q98 168 118 200" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                <path d="M142 136 Q162 168 142 200" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="118" cy="200" r="5" fill="#0d9488"/><circle cx="142" cy="200" r="5" fill="#0d9488"/>
+                <!-- Labels -->
+                <text x="10" y="28" font-size="9" font-weight="700" fill="#991b1b">Frontal bossing</text>
+                <text x="165" y="28" font-size="9" font-weight="700" fill="#991b1b">Craniotabes</text>
+                <text x="10" y="96" font-size="9" font-weight="700" fill="#991b1b">Rachitic rosary</text>
+                <text x="165" y="118" font-size="9" font-weight="700" fill="#5b21b6">Harrison sulcus</text>
+                <text x="8" y="136" font-size="9" font-weight="700" fill="#0f766e">Wide wrists</text>
+                <text x="172" y="176" font-size="9" font-weight="700" fill="#92400e">Bowed legs</text>
+                <text x="130" y="219" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Classic Rickets Deformities</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- HYPERPARATHYROIDISM + RENAL OSTEODYSTROPHY -->
+        <div class="card-grid two-col">
+          <div class="card border-crimson">
+            <h3>Hyperparathyroidism</h3>
+            <ul>
+              <li><strong>Primary:</strong> Parathyroid adenoma or hyperplasia &rarr; <strong>high Ca<sup>2+</sup></strong>.</li>
+              <li><strong>Secondary:</strong> Prolonged hypocalcaemia &rarr; <strong>low or normal Ca<sup>2+</sup></strong>.</li>
+              <li><strong>Bone effect:</strong> PTH-driven osteoclast resorption &rarr; trabecular cavities, fibrosis, microfractures &amp; haemorrhage = <strong>osteitis fibrosa cystica / brown tumors / von Recklinghausen disease of bone</strong>.</li>
+              <li>Changes <strong>regress</strong> after control of hyperparathyroidism.</li>
+            </ul>
+          </div>
+          <div class="card border-blue">
+            <h3>Renal Osteodystrophy (CRF)</h3>
+            <ul>
+              <li>Encompasses <strong>osteitis fibrosa cystica, osteomalacia, osteosclerosis, osteoporosis</strong>.</li>
+              <li><strong>Hypocalcaemia + PO<sub>4</sub> retention</strong> &rarr; compensatory &uarr; PTH &rarr; osteitis fibrosa cystica.</li>
+              <li>Loss of renal mass &rarr; &darr; 1,25(OH)<sub>2</sub>D &rarr; osteomalacia.</li>
+              <li><strong>Aluminum</strong> in dialysate inhibits mineralisation; <strong>metabolic acidosis</strong> releases Ca hydroxyapatite.</li>
+              <li>Steroid therapy (&rarr; osteoporosis) &amp; <strong>&beta;<sub>2</sub>-microglobulin amyloid</strong> deposition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PAGET'S DISEASE -->
+        <div class="card border-purple">
+          <h3>Paget's Disease (Osteitis Deformans)</h3>
+          <div class="badge-row">
+            <span class="pill pill-purple">~5% Elderly &bull; Monostotic 15% / Polyostotic 85%</span>
+            <span class="pill pill-indigo">Isolated &uarr;&uarr; ALP</span>
+            <span class="pill pill-crimson">Mosaic Pattern</span>
+          </div>
+          <p style="font-size:0.94rem; margin-bottom:0.5rem;"><em>"Collagen matrix madness"</em> — unknown cause (? <strong>paramyxovirus</strong> inclusions in osteoclasts; hereditary locus on <strong>chromosome 18q</strong>).</p>
+
+          <!-- Inline SVG 3-Phase Diagram -->
+          <div class="svg-box">
+            <svg viewBox="0 0 600 90" width="600" height="90" aria-label="Paget disease 3 phases">
+              <rect x="10" y="15" width="170" height="58" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="95" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">1. Osteolytic Phase</text>
+              <text x="95" y="55" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Osteoclast bone resorption</text>
+
+              <line x1="180" y1="44" x2="210" y2="44" stroke="#334155" stroke-width="2.5"/>
+              <polygon points="210,39 220,44 210,49" fill="#334155"/>
+
+              <rect x="220" y="15" width="170" height="58" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="305" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">2. Mixed Phase</text>
+              <text x="305" y="55" text-anchor="middle" font-size="9.5" fill="#78350f">Haphazard bone + fibrosis</text>
+
+              <line x1="390" y1="44" x2="420" y2="44" stroke="#334155" stroke-width="2.5"/>
+              <polygon points="420,39 430,44 420,49" fill="#334155"/>
+
+              <rect x="430" y="15" width="160" height="58" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+              <text x="510" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">3. Osteosclerotic</text>
+              <text x="510" y="55" text-anchor="middle" font-size="9.5" fill="#4c1d95">Coarse thick trabeculae</text>
+            </svg>
+          </div>
+
+          <ul style="margin-top:0.75rem;">
+            <li><strong>Clinical features:</strong> Bone pain, <strong>&uarr; hat size</strong>, <strong>deafness / nerve impingement</strong>, lion-like facies (leontiasis ossea), fractures, deformity, <strong>isolated elevated ALP</strong>.</li>
+            <li><strong>Complications:</strong> Osteoarthritis, <strong>high-output heart failure</strong>, <strong>malignant transformation (osteosarcoma)</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SOFT BONES SUMMARY GRID -->
+        <div class="card border-emerald">
+          <h3>"Soft Bones" Quick-Reference Summary</h3>
+          <div class="card-grid three-col" style="margin-top:0.5rem; margin-bottom:0;">
+            <div style="background:#f0fdfa; padding:0.9rem; border-radius:8px; border-left:4px solid #0d9488;">
+              <strong>Abnormal Matrix</strong><br>Osteogenesis imperfecta<br>Osteoporosis
+            </div>
+            <div style="background:#fef3c7; padding:0.9rem; border-radius:8px; border-left:4px solid #d97706;">
+              <strong>Abnormal Mineralisation</strong><br>Rickets / Osteomalacia<br>Hyperparathyroidism<br>Renal osteodystrophy
+            </div>
+            <div style="background:#ede9fe; padding:0.9rem; border-radius:8px; border-left:4px solid #7c3aed;">
+              <strong>Abnormal Osteoclasts</strong><br>Paget's disease<br>Osteopetrosis
+            </div>
+          </div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Finished Metabolic Bone Diseases?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-metabolic" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-review" type="button">Next: High-Yield Review &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: HIGH-YIELD RAPID REVIEW
+           ================================================================= -->
+      <section id="tab-review" class="tab-section">
+        <div class="section-banner top-amber">
+          <h2>4. High-Yield Rapid Review</h2>
+          <p>Tap any flashcard to reveal the classic Robbins 10th Ed. buzzword association.</p>
+        </div>
+
+        <div class="card border-amber">
+          <h3>10 High-Yield Flashcards</h3>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Mosaic pattern</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Hallmark of <strong>Paget's disease (osteitis deformans)</strong> — haphazard arrangement of birefringent collagen under polarised light.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Looser's zone</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Radiographic microfracture / pseudofracture classic for <strong>osteomalacia</strong> in adults.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Blue sclera</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Classic finding in <strong>Osteogenesis imperfecta</strong> (type I collagen defect) due to thin sclera revealing underlying choroid.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Marble bones</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Osteopetrosis</strong> — thick, dense, brittle bones filling the medullary cavity due to failed osteoclastic resorption.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Brown tumor</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body"><strong>Osteitis fibrosa cystica</strong> (von Recklinghausen disease of bone) in hyperparathyroidism — haemosiderin-laden haemorrhage &amp; fibrosis.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Rachitic rosary</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Enlargement of costochondral junctions in <strong>rickets</strong> (children with Vit D deficiency).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>FGFR3 activating mutation</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Causes <strong>achondroplasia</strong> (autosomal dominant) — &darr; chondrocyte proliferation in growth plate &rarr; short extremities.</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Isolated elevated ALP</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Classic lab pattern in <strong>Paget's disease</strong> (normal Ca<sup>2+</sup>, PO<sub>4</sub>, and PTH; marked osteoblast activation).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Normal labs in osteoporosis</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Serum <strong>Ca<sup>2+</sup>, PO<sub>4</sub>, PTH, and ALP are ALL NORMAL</strong> in osteoporosis (&darr; bone mass with normal mineralisation).</div></div>
+          <div class="accordion-item"><button class="accordion-header" type="button"><span>Carbonic anhydrase II mutation</span><span class="accordion-icon">&#9662;</span></button><div class="accordion-body">Causes <strong>osteopetrosis</strong> with <strong>renal tubular acidosis</strong> (lack of acidic environment needed for osteoclastic resorption).</div></div>
+        </div>
+
+        <div class="mark-complete-wrap">
+          <span style="font-size:0.92rem; color:var(--text-muted);">Ready for the 12 NBME-style MCQs?</span>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <button class="btn-primary btn-complete" data-section="tab-review" type="button">Mark Section Complete</button>
+            <button class="btn-secondary btn-goto" data-target="tab-quiz" type="button">Start NBME Quiz &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 5: 12 NBME-STYLE MCQs
+           ================================================================= -->
+      <section id="tab-quiz" class="tab-section">
+        <div class="section-banner top-indigo">
+          <h2>5. NBME-Style Clinical Vignette MCQs (12 Questions)</h2>
+          <p>Instant visual feedback, Robbins 10th Ed. explanations, live score tracking, and safe localStorage persistence.</p>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="score-summary-card">
+          <div style="text-transform:uppercase; letter-spacing:0.08em; font-size:0.85rem; color:#99f6e4; font-weight:700;">Final Performance Summary</div>
+          <div class="score-big" id="finalScoreText">0 / 12</div>
+          <div id="finalPercentText" style="font-size:1.1rem; color:#e2e8f0;">0% Accuracy</div>
+          <div class="mastery-badge" id="masteryBadge">Answer questions above to track your mastery</div>
+          <div>
+            <button class="btn-reset" id="btnResetQuiz" type="button" style="background:rgba(255,255,255,0.2);">Reset Quiz Only</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <strong>MAHSA University &bull; Faculty of Medicine (MBBS Year 2 Pathology)</strong><br>
+    Source: <em>Robbins &amp; Cotran Pathologic Basis of Disease (10th Edition)</em>. Offline-ready single-file HTML.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      const mem = {};
+      const Storage = {
+        get(k) {
+          try { return window.localStorage.getItem(k); }
+          catch (e) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }
+        },
+        set(k, v) {
+          try { window.localStorage.setItem(k, v); }
+          catch (e) { mem[k] = v; }
+        },
+        remove(k) {
+          try { window.localStorage.removeItem(k); }
+          catch (e) { delete mem[k]; }
+        }
+      };
+
+      const KEY_SEC = 'mahsa_bone_sections_v1';
+      const KEY_ANS = 'mahsa_bone_answers_v1';
+      let completedSections = [];
+      let userAnswers = {};
+
+      try {
+        completedSections = JSON.parse(Storage.get(KEY_SEC) || '[]');
+        userAnswers = JSON.parse(Storage.get(KEY_ANS) || '{}');
+      } catch (e) {
+        completedSections = [];
+        userAnswers = {};
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._tm);
+        showToast._tm = setTimeout(() => t.classList.remove('show'), 2500);
+      }
+
+      const QUESTIONS = [
+        {
+          id: 1, border: 'border-teal', topic: 'Osteoporosis',
+          stem: 'A 67-year-old postmenopausal woman presents with sudden-onset mid-back pain after lifting a grocery bag. Spine X-ray shows a T12 vertebral compression fracture and generalised osteopenia. Serum calcium, phosphate, PTH, and alkaline phosphatase are all within normal limits. What is the primary underlying defect?',
+          options: [
+            'Inadequate mineralisation of normal osteoid',
+            'Progressive reduction in bone mass with normal mineralisation',
+            'Autosomal dominant type I collagen defect',
+            'Osteoclast failure due to carbonic anhydrase II deficiency',
+            'Uncontrolled parathyroid hormone secretion'
+          ],
+          correct: 1,
+          rationale: '<strong>Osteoporosis</strong> causes progressive reduction in bone mass with <strong>normal mineralisation</strong> and <strong>normal serum Ca<sup>2+</sup>, PO<sub>4</sub>, PTH, and ALP</strong>.'
+        },
+        {
+          id: 2, border: 'border-amber', topic: 'Rickets',
+          stem: 'A 2-year-old exclusively breastfed child with limited sunlight exposure presents with bowed legs, frontal bossing, craniotabes, widened wrists, and bead-like enlargement of the costochondral junctions (rachitic rosary). What is the fundamental histologic defect?',
+          options: [
+            'Excessive resorption with mosaic collagen',
+            'Inadequate mineralisation of epiphyseal cartilage and osteoid',
+            'Premature ossification from FGFR3 activation',
+            'Thick cortical bone obliterating the marrow',
+            'Normal mineralisation with decreased bone mass'
+          ],
+          correct: 1,
+          rationale: '<strong>Rickets</strong> (Vitamin D deficiency in children) causes <strong>inadequate mineralisation of epiphyseal cartilage and osteoid</strong>, resulting in skeletal deformities.'
+        },
+        {
+          id: 3, border: 'border-amber', topic: 'Osteomalacia',
+          stem: 'A 52-year-old woman with chronic malabsorption presents with diffuse bone pain and proximal muscle weakness. Radiographs show transverse radiolucent microfractures (Looser zones) in the femoral necks. Which serum biochemical profile is expected?',
+          options: [
+            'Normal Ca, normal PO4, normal PTH, normal ALP',
+            'High Ca, low PO4, high PTH, high ALP',
+            'Low Ca, low PO4, markedly high PTH, high ALP',
+            'Normal Ca, normal PO4, normal PTH, isolated high ALP',
+            'Low Ca, high PO4, low PTH, normal ALP'
+          ],
+          correct: 2,
+          rationale: '<strong>Osteomalacia</strong> classically demonstrates <strong>&darr; Ca<sup>2+</sup>, &darr; PO<sub>4</sub>, &uarr;&uarr; PTH, and &uarr; ALP</strong>.'
+        },
+        {
+          id: 4, border: 'border-crimson', topic: 'Primary Hyperparathyroidism',
+          stem: 'A 54-year-old woman presents with hypercalcaemia, hypophosphataemia, elevated PTH, and a lytic mandibular lesion. Biopsy shows trabecular bone resorption cavities replaced by fibrous tissue, microfractures, and haemosiderin-laden haemorrhage (brown tumor). What is this bone lesion called?',
+          options: [
+            'Osteitis fibrosa cystica',
+            'Osteitis deformans',
+            'Osteopetrosis',
+            'Osteogenesis imperfecta',
+            'Osteomalacia'
+          ],
+          correct: 0,
+          rationale: '<strong>Osteitis fibrosa cystica</strong> (brown tumors / von Recklinghausen disease of bone) results from PTH-driven osteoclast resorption in hyperparathyroidism.'
+        },
+        {
+          id: 5, border: 'border-purple', topic: 'Paget Disease Morphology',
+          stem: 'A 71-year-old European man notices his hat no longer fits and reports progressive bilateral hearing loss and deep bone pain. Serum Ca2+ and PO4 are normal, but alkaline phosphatase is markedly elevated (isolated). Bone biopsy under polarised light shows haphazard birefringent collagen fibers forming a "mosaic pattern." What is the diagnosis?',
+          options: [
+            'Osteomalacia',
+            'Osteoporosis',
+            'Paget disease (osteitis deformans)',
+            'Primary hyperparathyroidism',
+            'Renal osteodystrophy'
+          ],
+          correct: 2,
+          rationale: '<strong>Paget disease</strong> affects ~5% of elderly (more common in Europe/USA) with <strong>&uarr; hat size, deafness, isolated &uarr; ALP, and the hallmark mosaic pattern</strong>.'
+        },
+        {
+          id: 6, border: 'border-purple', topic: 'Paget Disease Complication',
+          stem: 'A 74-year-old man with long-standing polyostotic Paget disease develops a rapidly enlarging, painful mass in his distal femur. Radiographs show cortical destruction and a sunburst periosteal reaction. Which serious complication has developed?',
+          options: [
+            'Osteosarcoma',
+            'Chondrosarcoma',
+            'Multiple myeloma',
+            'Osteopetrosis',
+            'Osteoarthritis'
+          ],
+          correct: 0,
+          rationale: 'Major complications of Paget disease include osteoarthritis, <strong>high-output heart failure</strong>, and malignant transformation to <strong>osteosarcoma</strong>.'
+        },
+        {
+          id: 7, border: 'border-blue', topic: 'Renal Osteodystrophy',
+          stem: 'A 60-year-old man on chronic haemodialysis for end-stage renal disease presents with bone pain and fractures. Which factor in chronic renal failure directly inhibits mineralisation of osteoid and contributes to osteomalacia in renal osteodystrophy?',
+          options: [
+            'Calcitonin excess',
+            'Aluminium in dialysis solutions',
+            'Hypercalcaemia',
+            'Excess 1,25(OH)2D',
+            'FGFR3 mutation'
+          ],
+          correct: 1,
+          rationale: 'In <strong>renal osteodystrophy</strong>, &darr; 1,25(OH)<sub>2</sub>D, metabolic acidosis, and <strong>aluminium in dialysate</strong> inhibit osteoid mineralisation and cause osteomalacia.'
+        },
+        {
+          id: 8, border: 'border-rose', topic: 'Osteogenesis Imperfecta',
+          stem: 'A 6-year-old boy presents with his fifth long-bone fracture after minimal trauma. Physical exam reveals blue sclerae, brittle discoloured teeth, and conductive hearing loss. What is the primary molecular defect?',
+          options: [
+            'FGFR3 activating mutation',
+            'Carbonic anhydrase II deficiency',
+            'Type I collagen defect',
+            'Vitamin D receptor defect',
+            'Paramyxovirus infection'
+          ],
+          correct: 2,
+          rationale: '<strong>Osteogenesis imperfecta (brittle bone disease)</strong> is caused by a hereditary (usually AD) defect in <strong>type I collagen</strong>.'
+        },
+        {
+          id: 9, border: 'border-purple', topic: 'Osteopetrosis',
+          stem: 'An infant presents with hepatosplenomegaly, anaemia, neutropenia, cranial nerve palsies, and dense "marble bones" filling the medullary cavity on X-ray. Blood gas shows renal tubular acidosis. Which enzyme mutation explains this syndrome?',
+          options: [
+            'Carbonic anhydrase II',
+            'Alkaline phosphatase',
+            'Type I collagenase',
+            '1-alpha-hydroxylase',
+            'FGFR3'
+          ],
+          correct: 0,
+          rationale: '<strong>Carbonic anhydrase II mutation</strong> causes osteoclast failure (no acidic environment) &rarr; <strong>osteopetrosis (marble bones)</strong> + <strong>renal tubular acidosis</strong>.'
+        },
+        {
+          id: 10, border: 'border-indigo', topic: 'Achondroplasia',
+          stem: 'A newborn has markedly shortened proximal extremities, a normal-sized trunk and skull, and normal cognitive potential. Genetic testing shows an autosomal dominant activating mutation in FGFR3. What is the mechanism of the shortened limbs?',
+          options: [
+            'Increased osteoclast resorption',
+            'Reduced chondrocyte proliferation in the growth plate with premature ossification',
+            'Defective type I collagen synthesis',
+            'Inadequate mineralisation of osteoid',
+            'Carbonic anhydrase II deficiency'
+          ],
+          correct: 1,
+          rationale: '<strong>Achondroplasia</strong> (AD activating <strong>FGFR3</strong> mutation) causes <strong>&darr; chondrocyte proliferation in the growth plate</strong> with premature ossification.'
+        },
+        {
+          id: 11, border: 'border-emerald', topic: 'Hormone Physiology',
+          stem: 'Which hormone is secreted by parafollicular (C) cells of the thyroid gland in response to elevated plasma calcium and lowers serum calcium by directly suppressing osteoclast activity?',
+          options: [
+            'Parathyroid hormone (PTH)',
+            'Calcitonin',
+            '1,25-dihydroxyvitamin D',
+            'Oestrogen',
+            'Glucocorticoid'
+          ],
+          correct: 1,
+          rationale: '<strong>Calcitonin</strong> is produced by thyroid parafollicular cells in response to hypercalcaemia and suppresses osteoclast-mediated bone resorption.'
+        },
+        {
+          id: 12, border: 'border-teal', topic: 'Bone Histology',
+          stem: 'On polarised light microscopy of an adult bone biopsy, sheets of collagen fibers are arranged haphazardly rather than in parallel lamellae. What is the significance of this finding in an adult?',
+          options: [
+            'Normal compact cortical bone',
+            'Normal cancellous trabecular bone',
+            'Woven bone, indicative of a pathologic state in adults',
+            'Normal periosteum',
+            'Normal articular cartilage'
+          ],
+          correct: 2,
+          rationale: '<strong>Woven bone</strong> is normal in the foetal skeleton but is <strong>indicative of a pathologic state in adults</strong> (e.g., fracture callus, Paget disease, tumours).'
+        }
+      ];
+
+      // Table Filter
+      document.querySelectorAll('#boneFilters .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#boneFilters .filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.getAttribute('data-filter');
+          document.querySelectorAll('#boneTable tbody tr').forEach(row => {
+            const cats = (row.getAttribute('data-cat') || '').split(' ');
+            row.style.display = (f === 'all' || cats.includes(f)) ? '' : 'none';
+          });
+        });
+      });
+
+      // Accordions
+      document.querySelectorAll('.accordion-header').forEach(h => {
+        h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+      });
+
+      // Tabs
+      function switchTab(id) {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === id));
+        document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchTab(t.getAttribute('data-tab'))));
+      document.querySelectorAll('.btn-goto').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-target'))));
+
+      // Reading Progress
+      function updateReadingUI() {
+        const done = completedSections.length;
+        document.getElementById('readingProgressBar').style.width = `${Math.round((done / 4) * 100)}%`;
+        document.getElementById('readingProgressText').textContent = `${done} / 4 Sections`;
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          tab.classList.toggle('completed', completedSections.includes(tab.getAttribute('data-tab')));
+        });
+        document.querySelectorAll('.btn-complete').forEach(btn => {
+          const sec = btn.getAttribute('data-section');
+          if (completedSections.includes(sec)) {
+            btn.textContent = 'Completed \u2713';
+            btn.style.background = '#059669';
+          } else {
+            btn.textContent = 'Mark Section Complete';
+            btn.style.background = '';
+          }
+        });
+      }
+
+      document.querySelectorAll('.btn-complete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = btn.getAttribute('data-section');
+          if (!completedSections.includes(sec)) {
+            completedSections.push(sec);
+            Storage.set(KEY_SEC, JSON.stringify(completedSections));
+            updateReadingUI();
+            showToast('Section marked complete!');
+          }
+        });
+      });
+
+      // Quiz
+      function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        QUESTIONS.forEach(q => {
+          const card = document.createElement('div');
+          card.className = `mcq-card ${q.border}`;
+          const saved = userAnswers[q.id];
+          const answered = saved !== undefined;
+
+          const optsHtml = q.options.map((opt, idx) => {
+            let cls = 'mcq-option';
+            if (answered) {
+              if (idx === q.correct) cls += ' correct';
+              else if (idx === saved) cls += ' incorrect';
+            }
+            return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>
+                      <span class="opt-letter">${letters[idx]}</span>
+                      <span>${opt}</span>
+                    </button>`;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="mcq-meta">
+              <span class="mcq-qnum">Question ${q.id} of ${QUESTIONS.length}</span>
+              <span class="pill pill-slate">${q.topic}</span>
+            </div>
+            <div class="mcq-stem">${q.stem}</div>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="mcq-rationale ${answered ? 'show' : ''}">
+              <strong>${answered ? (saved === q.correct ? '&#10003; Correct! ' : '&#10007; Incorrect. ') : ''}Explanation (Robbins 10th Ed.):</strong><br>${q.rationale}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('.mcq-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            userAnswers[Number(btn.getAttribute('data-qid'))] = Number(btn.getAttribute('data-idx'));
+            Storage.set(KEY_ANS, JSON.stringify(userAnswers));
+            renderQuiz();
+            updateQuizUI();
+          });
+        });
+        updateQuizUI();
+      }
+
+      function updateQuizUI() {
+        const answeredCount = Object.keys(userAnswers).length;
+        let correctCount = 0;
+        QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.correct) correctCount++; });
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        const progPct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+        document.getElementById('quizProgressBar').style.width = `${progPct}%`;
+        document.getElementById('quizProgressText').textContent = `${answeredCount} / ${QUESTIONS.length} Answered (${pct}%)`;
+        document.getElementById('finalScoreText').textContent = `${correctCount} / ${QUESTIONS.length}`;
+        document.getElementById('finalPercentText').textContent = `${pct}% Accuracy (${answeredCount} answered)`;
+
+        const badge = document.getElementById('masteryBadge');
+        if (answeredCount === 0) badge.textContent = 'Answer questions above to track your mastery';
+        else if (pct >= 85) badge.textContent = 'Distinction Level — Exam Ready!';
+        else if (pct >= 70) badge.textContent = 'Strong Pass — Solid Bone Pathology Mastery';
+        else if (pct >= 50) badge.textContent = 'Borderline — Review Missed Vignettes';
+        else badge.textContent = 'Needs Revision — Re-read Tabs 2 & 3';
+
+        const qTab = document.querySelector('.nav-tab[data-tab="tab-quiz"]');
+        if (qTab) qTab.classList.toggle('completed', answeredCount === QUESTIONS.length);
+      }
+
+      document.getElementById('btnResetQuiz').addEventListener('click', () => {
+        userAnswers = {};
+        Storage.remove(KEY_ANS);
+        renderQuiz();
+        showToast('Quiz answers reset.');
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        completedSections = [];
+        userAnswers = {};
+        Storage.remove(KEY_SEC);
+        Storage.remove(KEY_ANS);
+        updateReadingUI();
+        renderQuiz();
+        showToast('All reading and quiz progress cleared.');
+      });
+
+      updateReadingUI();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
